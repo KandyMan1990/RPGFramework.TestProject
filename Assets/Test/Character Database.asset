@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eaa793fbaefa04f91ac52a8d9391b936, type: 3}
+  m_Name: Character Database
+  m_EditorClassIdentifier: RPGFramework.Core::RPGFramework.Core.Databases.CharacterDatabase
+  m_Characters:
+  - m_Name: TestCharacterSquall
+    m_NameKey: Characters/TestCharacterSquall
+    m_Portrait: {fileID: 0}
+  - m_Name: TestCharacterQuistis
+    m_NameKey: Characters/TestCharacterQuistis
+    m_Portrait: {fileID: 0}
+  - m_Name: TestCharacterZell
+    m_NameKey: Characters/TestCharacterZell
+    m_Portrait: {fileID: 0}
+  - m_Name: TestCharacterSelphie
+    m_NameKey: Characters/TestCharacterSelphie
+    m_Portrait: {fileID: 0}
+  - m_Name: TestCharacterRinoa
+    m_NameKey: Characters/TestCharacterRinoa
+    m_Portrait: {fileID: 0}
+  - m_Name: TestCharacterIrvine
+    m_NameKey: Characters/TestCharacterIrvine
+    m_Portrait: {fileID: 0}
+  - m_Name: TestCharacterCloud
+    m_NameKey: Characters/TestCharacterCloud
+    m_Portrait: {fileID: 0}
+  - m_Name: TestCharacterTifa
+    m_NameKey: Characters/TestCharacterTifa
+    m_Portrait: {fileID: 0}
+  - m_Name: TestCharacterTerra
+    m_NameKey: Characters/TestCharacterTerra
+    m_Portrait: {fileID: 0}
+  - m_Name: TestCharacterLocke
+    m_NameKey: Characters/TestCharacterLocke
+    m_Portrait: {fileID: 0}
+  - m_Name: TestCharacterBartz
+    m_NameKey: Characters/TestCharacterBartz
+    m_Portrait: {fileID: 0}
+  - m_Name: TestCharacterTidus
+    m_NameKey: Characters/TestCharacterTidus
+    m_Portrait: {fileID: 0}
+  - m_Name: TestCharacterSeifer
+    m_NameKey: Characters/TestCharacterSeifer
+    m_Portrait: {fileID: 0}
