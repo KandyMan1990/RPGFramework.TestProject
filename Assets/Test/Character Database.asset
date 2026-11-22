@@ -15,13 +15,13 @@ MonoBehaviour:
   m_Characters:
   - m_Name: TestCharacterSquall
     m_NameKey: Characters/TestCharacterSquall
-    m_Portrait: {fileID: 0}
+    m_Portrait: {fileID: 21300000, guid: 0bdebb0ac28df4b018d43be7108802c3, type: 3}
   - m_Name: TestCharacterQuistis
     m_NameKey: Characters/TestCharacterQuistis
-    m_Portrait: {fileID: 0}
+    m_Portrait: {fileID: 21300000, guid: 7f464661d882c47b3915792cff1f5ab1, type: 3}
   - m_Name: TestCharacterZell
     m_NameKey: Characters/TestCharacterZell
-    m_Portrait: {fileID: 0}
+    m_Portrait: {fileID: 21300000, guid: 6a264e74834a6423ab32b586c684edf1, type: 3}
   - m_Name: TestCharacterSelphie
     m_NameKey: Characters/TestCharacterSelphie
     m_Portrait: {fileID: 0}
