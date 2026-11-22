@@ -4,7 +4,7 @@ namespace Test.PlayModeTests
 {
     /// <summary>
     /// What differs between the two projects' use cases: the game's installer and actions, the variables their scripts
-    /// store into, and which way is up.
+    /// store into, the characters they name, and which way is up.
     /// </summary>
     internal static class UseCaseProject
     {
@@ -23,6 +23,11 @@ namespace Test.PlayModeTests
         internal const string STAND_Z         = "TestStandZ";
         internal const string STAND_DIRECTION = "TestStandDirection";
         internal const string IN_RANGE        = "TestInRange";
+        internal const string PARTY_SLOT         = "TestPartySlot";
+        internal const string CHARACTER_JOINED   = "TestCharacterJoined";
+        internal const string FIRST_CHARACTER    = "TestCharacterSquall";
+        internal const string SECOND_CHARACTER   = "TestCharacterQuistis";
+        internal const string UNJOINED_CHARACTER = "TestCharacterSelphie";
 
         // Which way an entity faces, as GET_ENTITY_DIRECTION reads it: a 2D turn is anticlockwise from up the screen.
         internal const float FACING_RIGHT  = 90f;

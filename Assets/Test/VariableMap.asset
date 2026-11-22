@@ -811,4 +811,26 @@ MonoBehaviour:
       m_Field: 
       m_FieldIndex: 0
       m_Value: 2
-  m_LastVariableId: 56
+  - m_Id: 57
+    m_Name: TestPartySlot
+    m_Bank: 1
+    m_Width: 2
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 64
+    m_Description: The party slot UseCasePartySlot's GET_PARTY_SLOT stores
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  - m_Id: 58
+    m_Name: TestCharacterJoined
+    m_Bank: 1
+    m_Width: 0
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 65
+    m_Description: Whether UseCaseCharacterJoins' GET_CHARACTER_JOINED found its character joined
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 58
