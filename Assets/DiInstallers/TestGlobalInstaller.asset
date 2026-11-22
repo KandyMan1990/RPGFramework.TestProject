@@ -52,6 +52,7 @@ MonoBehaviour:
   m_SystemSoundConfig: {fileID: 11400000, guid: 5fb39932a43f04a7292290ed1af90baa, type: 2}
   m_DialogueWindowUIProvider: {fileID: 11400000, guid: 2b92f48173859644a87bdfd476c2854f, type: 2}
   m_VariableMap: {fileID: 11400000, guid: 9447ce4c9d8ac48b082314a480f6c717, type: 2}
+  m_CharacterDatabase: {fileID: 11400000, guid: 3961d948a2d8143c3880c963f9e7c4a1, type: 2}
   m_TransitionConfig: {fileID: 11400000, guid: 2284afcebe0b54694baf10f092f6d861, type: 2}
   m_TransitionDatabase: {fileID: 11400000, guid: 54c4407ce3ea3437d9e13121f4c2c955, type: 2}
   m_ModuleRouterConfig: {fileID: 11400000, guid: 9a9db953483bf494cb1e192608be4800, type: 2}
