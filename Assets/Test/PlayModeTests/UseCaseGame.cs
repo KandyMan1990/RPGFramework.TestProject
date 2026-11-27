@@ -8,6 +8,7 @@ using RPGFramework.Field.SharedTypes;
 using RPGFramework.Field.SharedTypes.Constants;
 using RPGFramework.Field.SharedTypes.Stores;
 using RPGFramework.DI;
+using RPGFramework.Field;
 using RPGFramework.Hashing;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
@@ -46,11 +47,32 @@ namespace Test.PlayModeTests
         /// <summary>A new playthrough, entering <paramref name="field" /> at <paramref name="spawn" />, once it takes the player's input.</summary>
         internal static IEnumerator Enter(string field, int spawn)
         {
-            yield return Wait.For(EnterAsync(field, spawn));
+            return Enter(field, spawn, null);
+        }
+
+        /// <summary>
+        /// As <see cref="Enter(string,int)" />, the party following by <paramref name="followers" />, bound globally as a
+        /// game's own would be; null for the field module's own.
+        /// </summary>
+        internal static IEnumerator Enter(string field, int spawn, IFollowerDriver followers)
+        {
+            yield return Wait.For(EnterAsync(field, spawn, followers));
 
             InputAction confirm = Action(UseCaseProject.CONFIRM);
 
             yield return Wait.Until(() => UseCaseField.Loaded() != null && confirm.enabled, 10f, $"{field} took the player's input");
+        }
+
+        /// <summary>The playthrough a save holds, begun as Load Game begins it and its field entered, once it takes the player's input.</summary>
+        internal static IEnumerator Load(string file)
+        {
+            Resolve<ISaveDataService>().BeginSave(file);
+
+            yield return Wait.For(m_Core.RequestModuleChangeAsync(UseCaseRouter.ENTER_FIELD));
+
+            InputAction confirm = Action(UseCaseProject.CONFIRM);
+
+            yield return Wait.Until(() => UseCaseField.Loaded() != null && confirm.enabled, 10f, $"{file}'s field took the player's input");
         }
 
         /// <summary>Cancel pressed until the menu has closed, as a player backs out of it.</summary>
@@ -124,19 +146,21 @@ namespace Test.PlayModeTests
             return definition;
         }
 
-        private static async Task EnterAsync(string field, int spawn)
+        private static async Task EnterAsync(string field, int spawn, IFollowerDriver followers)
         {
             if (m_Core == null)
             {
                 m_Installer = UseCaseGlobalInstaller.Create(LoadAsset<GlobalInstallerBase>(UseCaseProject.GAME_INSTALLER));
                 m_Core      = await CoreModuleFactory.Create(m_Installer, FieldConstants.MODULE_ID);
 
+                m_Installer.UseFollowers(followers);
                 BeginPlaythrough(field, spawn);
 
                 await m_Core.StartAsync();
                 return;
             }
 
+            m_Installer.UseFollowers(followers);
             BeginPlaythrough(field, spawn);
 
             await m_Core.RequestModuleChangeAsync(UseCaseRouter.ENTER_FIELD);

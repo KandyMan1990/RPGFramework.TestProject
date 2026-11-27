@@ -68,50 +68,6 @@ MonoBehaviour:
     m_Description: Which answer the choice in TestField2 picked
     m_DefaultValue: 0
     m_ElementDefaults: []
-  - m_Id: 6
-    m_Name: PlayerPositionX
-    m_Bank: 0
-    m_Width: 9
-    m_Count: 1
-    m_Fields: []
-    m_LastFieldId: 0
-    m_Offset: 20
-    m_Description: Where the player stood when the game was saved. Its default is not used
-    m_DefaultValue: 0
-    m_ElementDefaults: []
-  - m_Id: 7
-    m_Name: PlayerPositionY
-    m_Bank: 0
-    m_Width: 9
-    m_Count: 1
-    m_Fields: []
-    m_LastFieldId: 0
-    m_Offset: 24
-    m_Description: Where the player stood when the game was saved. Its default is not used
-    m_DefaultValue: 0
-    m_ElementDefaults: []
-  - m_Id: 8
-    m_Name: PlayerPositionZ
-    m_Bank: 0
-    m_Width: 9
-    m_Count: 1
-    m_Fields: []
-    m_LastFieldId: 0
-    m_Offset: 28
-    m_Description: Where the player stood when the game was saved. Its default is not used
-    m_DefaultValue: 0
-    m_ElementDefaults: []
-  - m_Id: 9
-    m_Name: PlayerFacing
-    m_Bank: 0
-    m_Width: 9
-    m_Count: 1
-    m_Fields: []
-    m_LastFieldId: 0
-    m_Offset: 32
-    m_Description: Which way the player faced when the game was saved, in degrees around the field's up axis. Its default is not used
-    m_DefaultValue: 0
-    m_ElementDefaults: []
   - m_Id: 10
     m_Name: LoadedFromSave
     m_Bank: 1
@@ -833,4 +789,35 @@ MonoBehaviour:
     m_Description: Whether UseCaseCharacterJoins' GET_CHARACTER_JOINED found its character joined
     m_DefaultValue: 0
     m_ElementDefaults: []
-  m_LastVariableId: 58
+  - m_Id: 59
+    m_Name: PartyPoses
+    m_Bank: 0
+    m_Width: 0
+    m_Count: 3
+    m_Fields:
+    - m_Id: 1
+      m_Name: X
+      m_Width: 9
+      m_Count: 1
+      m_DefaultValue: 0
+    - m_Id: 2
+      m_Name: Y
+      m_Width: 9
+      m_Count: 1
+      m_DefaultValue: 0
+    - m_Id: 3
+      m_Name: Z
+      m_Width: 9
+      m_Count: 1
+      m_DefaultValue: 0
+    - m_Id: 4
+      m_Name: Facing
+      m_Width: 9
+      m_Count: 1
+      m_DefaultValue: 0
+    m_LastFieldId: 4
+    m_Offset: 288
+    m_Description: 'Where each member of the party stood when the game was saved, and which way they faced in degrees around the field''s up axis: a record a party slot, slot 0 the leader, as many as Party has. Its defaults are not used'
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 59

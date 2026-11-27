@@ -47,5 +47,11 @@ namespace Test.PlayModeTests
         }
 
         internal static uint Money => UseCaseGame.ReadUint("Money");
+
+        /// <summary>Whether the body is seen: a renderer of it is active.</summary>
+        internal static bool IsShown(Transform body)
+        {
+            return body.GetComponentsInChildren<Renderer>(false).Length > 0;
+        }
     }
 }
