@@ -41,3 +41,5 @@ MonoBehaviour:
   - ConfigMenu/Sfx_Volume_Help
   - ConfigMenu/Battle_Message_Speed_Help
   - ConfigMenu/Field_Message_Speed_Help
+  - ConfigMenu/Control_PreviousMember
+  - ConfigMenu/Control_NextMember

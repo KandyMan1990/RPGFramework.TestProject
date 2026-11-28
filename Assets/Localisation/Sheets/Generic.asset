@@ -22,3 +22,6 @@ MonoBehaviour:
   - Generic/Yes
   - Generic/No
   - Generic/Money
+  - Generic/Level
+  - Generic/Hp
+  - Generic/Exp

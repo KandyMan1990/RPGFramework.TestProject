@@ -22,3 +22,5 @@ MonoBehaviour:
   - PartyMenu/ConfigHelp
   - PartyMenu/SaveHelp
   - PartyMenu/LoadHelp
+  - PartyMenu/Status
+  - PartyMenu/StatusHelp
