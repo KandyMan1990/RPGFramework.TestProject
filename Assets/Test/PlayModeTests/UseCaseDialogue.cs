@@ -71,8 +71,8 @@ namespace Test.PlayModeTests
 
         /// <summary>
         /// Which answer has the focus, or -1 while none does: a question focuses its starting answer once it and its
-        /// answers have typed, a press before then only finishing the typing, and Cancel moves the focus to its cancel
-        /// answer.
+        /// answers have typed, a press before then doing nothing unless it finishes the typing, and Cancel moves the focus
+        /// to its cancel answer.
         /// </summary>
         internal static int FocusedAnswer(VisualElement window)
         {
@@ -93,7 +93,7 @@ namespace Test.PlayModeTests
             return index;
         }
 
-        /// <summary>Confirm pressed until no window shows: the first press may only finish the typing.</summary>
+        /// <summary>Confirm pressed until no window shows: a press while a window types does nothing, or finishes it.</summary>
         internal static IEnumerator Dismiss(UseCaseInput input)
         {
             float end = Time.realtimeSinceStartup + 8f;

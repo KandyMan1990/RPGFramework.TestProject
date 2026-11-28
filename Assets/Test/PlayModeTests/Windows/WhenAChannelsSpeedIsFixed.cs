@@ -39,7 +39,7 @@ namespace Test.PlayModeTests.Windows
         }
 
         [UnityTest]
-        public IEnumerator ThenAPressASecondInOnlyFinishesTheLine()
+        public IEnumerator ThenAPressASecondInLeavesItTyping()
         {
             yield return Enter();
 
@@ -54,7 +54,7 @@ namespace Test.PlayModeTests.Windows
             yield return m_Input.Talk();
             yield return Wait.Seconds(0.5f);
 
-            Assert.AreSame(first, UseCaseDialogue.Shown(), "a press a second in finished the line rather than closing it");
+            Assert.AreSame(first, UseCaseDialogue.Shown(), "a press a second in closed the line, which the game leaves typing");
 
             yield return Finish(before);
         }

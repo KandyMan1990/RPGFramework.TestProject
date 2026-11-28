@@ -139,6 +139,13 @@ namespace Test.PlayModeTests
             return Resolve<IMemoryService>().ReadBool(definition.Bank, (ushort)definition.Offset);
         }
 
+        internal static void WriteBool(string variable, bool value)
+        {
+            VariableDefinition definition = Find(variable);
+
+            Resolve<IMemoryService>().WriteBool(definition.Bank, (ushort)definition.Offset, value);
+        }
+
         private static VariableDefinition Find(string variable)
         {
             Resolve<IVariableMap>().TryGetVariable(variable, out VariableDefinition definition);

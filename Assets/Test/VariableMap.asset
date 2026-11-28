@@ -820,4 +820,15 @@ MonoBehaviour:
     m_Description: 'Where each member of the party stood when the game was saved, and which way they faced in degrees around the field''s up axis: a record a party slot, slot 0 the leader, as many as Party has. Its defaults are not used'
     m_DefaultValue: 0
     m_ElementDefaults: []
-  m_LastVariableId: 59
+  - m_Id: 60
+    m_Name: PressFinishesTyping
+    m_Bank: 1
+    m_Width: 0
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 66
+    m_Description: 'Whether a press finishes a message''s typing early, up to its next wait, where a script has not said otherwise. Only its default is used: the game''s policy, false to leave the typing to its speed'
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 60
