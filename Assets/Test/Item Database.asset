@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: daa16652b870841cda0dc50dedf306af, type: 3}
+  m_Name: Item Database
+  m_EditorClassIdentifier: RPGFramework.Core.Editor::RPGFramework.Core.Editor.ItemDatabaseAsset
+  m_Kinds:
+  - m_Name: Recovery
+    m_Icon: {fileID: 21300000, guid: e61021e1ca6644b1dacf828fa7ea894d, type: 3}
+  - m_Name: Camp
+    m_Icon: {fileID: 21300000, guid: 7304ad6854db749c9ba514a07b2aa2a7, type: 3}
+  - m_Name: Key
+    m_Icon: {fileID: 21300000, guid: eae95cea570d04a7791b5e62a008fcb1, type: 3}
+  m_Items:
+  - m_Name: Potion
+    m_NameKey: Items/Potion
+    m_DescriptionKey: Items/PotionHelp
+    m_Kind: Recovery
+    m_UsableInMenu: 1
+    m_UsableInBattle: 1
+  - m_Name: Antidote
+    m_NameKey: Items/Antidote
+    m_DescriptionKey: Items/AntidoteHelp
+    m_Kind: Recovery
+    m_UsableInMenu: 1
+    m_UsableInBattle: 1
+  - m_Name: Tent
+    m_NameKey: Items/Tent
+    m_DescriptionKey: Items/TentHelp
+    m_Kind: Camp
+    m_UsableInMenu: 1
+    m_UsableInBattle: 0
+  - m_Name: GateKey
+    m_NameKey: Items/GateKey
+    m_DescriptionKey: Items/GateKeyHelp
+    m_Kind: Key
+    m_UsableInMenu: 0
+    m_UsableInBattle: 0

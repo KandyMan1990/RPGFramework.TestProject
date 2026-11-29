@@ -841,4 +841,60 @@ MonoBehaviour:
     m_Description: 'Whether a press finishes a message''s typing early, up to its next wait, where a script has not said otherwise. Only its default is used: the game''s policy, false to leave the typing to its speed'
     m_DefaultValue: 0
     m_ElementDefaults: []
-  m_LastVariableId: 60
+  - m_Id: 61
+    m_Name: Inventory
+    m_Bank: 0
+    m_Width: 0
+    m_Count: 100
+    m_Fields:
+    - m_Id: 1
+      m_Name: Item
+      m_Width: 8
+      m_Count: 1
+      m_DefaultValue: 0
+    - m_Id: 2
+      m_Name: Count
+      m_Width: 4
+      m_Count: 1
+      m_DefaultValue: 0
+    m_LastFieldId: 2
+    m_Offset: 408
+    m_Description: 'The party''s items, a slot each in the player''s order: the item, as its name''s hash, zero for an empty slot, and how many. Its count is the game''s, and its defaults a new game''s items'
+    m_DefaultValue: 0
+    m_ElementDefaults:
+    - m_Index: 0
+      m_Field: Item
+      m_FieldIndex: 0
+      m_Value: 8675829110150029354
+    - m_Index: 0
+      m_Field: Count
+      m_FieldIndex: 0
+      m_Value: 3
+    - m_Index: 1
+      m_Field: Item
+      m_FieldIndex: 0
+      m_Value: 13940213911330903575
+    - m_Index: 1
+      m_Field: Count
+      m_FieldIndex: 0
+      m_Value: 2
+    - m_Index: 2
+      m_Field: Item
+      m_FieldIndex: 0
+      m_Value: 2652587174154289280
+    - m_Index: 2
+      m_Field: Count
+      m_FieldIndex: 0
+      m_Value: 1
+  - m_Id: 62
+    m_Name: ItemCountMaximum
+    m_Bank: 1
+    m_Width: 4
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 68
+    m_Description: 'The most of one item an inventory slot holds. Only its default is used: the game''s own limit, zero for none'
+    m_DefaultValue: 100
+    m_ElementDefaults: []
+  m_LastVariableId: 62

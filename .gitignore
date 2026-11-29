@@ -114,3 +114,7 @@ InitTestScene*.unity*
 /Assets/StreamingAssets/Battle.meta
 /Assets/StreamingAssets/Field/
 /Assets/StreamingAssets/Field.meta
+
+# The item database's file, written by its Export
+/Assets/StreamingAssets/Items.bin
+/Assets/StreamingAssets/Items.bin.meta
