@@ -29,4 +29,7 @@ MonoBehaviour:
     m_Layout: {fileID: 9197481963319205126, guid: f121a2550404042269bbc584ab344ce1, type: 3}
   - m_Menu: Status
     m_Layout: {fileID: 9197481963319205126, guid: 07b11dc7943ca481e9079aec22920bfe, type: 3}
+  - m_Menu: Item
+    m_Layout: {fileID: 9197481963319205126, guid: a816ef1f5b9d647feb55b85d6ae440b9, type: 3}
   m_SaveSlot: {fileID: 9197481963319205126, guid: 35acb17d092c64b37be0f597104535a5, type: 3}
+  m_ItemSlot: {fileID: 9197481963319205126, guid: 45f571fd8fb884f10a5d82ece80f4377, type: 3}

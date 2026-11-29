@@ -24,3 +24,5 @@ MonoBehaviour:
   - PartyMenu/LoadHelp
   - PartyMenu/Status
   - PartyMenu/StatusHelp
+  - PartyMenu/Item
+  - PartyMenu/ItemHelp
