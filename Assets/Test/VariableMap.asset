@@ -897,4 +897,15 @@ MonoBehaviour:
     m_Description: 'The most of one item an inventory slot holds. Only its default is used: the game''s own limit, zero for none'
     m_DefaultValue: 100
     m_ElementDefaults: []
-  m_LastVariableId: 62
+  - m_Id: 63
+    m_Name: TestItemCount
+    m_Bank: 1
+    m_Width: 4
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 70
+    m_Description: How many of an item UseCaseItems counted with GET_ITEM_COUNT
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 63

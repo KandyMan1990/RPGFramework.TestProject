@@ -104,6 +104,13 @@ namespace Test.PlayModeTests
             return Resolve<IMemoryService>().ReadByte(definition.Bank, (ushort)definition.Offset);
         }
 
+        internal static ushort ReadUshort(string variable)
+        {
+            VariableDefinition definition = Find(variable);
+
+            return Resolve<IMemoryService>().ReadUshort(definition.Bank, (ushort)definition.Offset);
+        }
+
         internal static int ReadInt(string variable)
         {
             VariableDefinition definition = Find(variable);
