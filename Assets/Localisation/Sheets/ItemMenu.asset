@@ -23,3 +23,5 @@ MonoBehaviour:
   - ItemMenu/RearrangeHelp
   - ItemMenu/Sort
   - ItemMenu/SortHelp
+  - ItemMenu/KeyItems
+  - ItemMenu/KeyItemsHelp

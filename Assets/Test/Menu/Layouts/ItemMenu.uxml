@@ -10,21 +10,26 @@
             </ui:Label>
         </ui:VisualElement>
         <ui:VisualElement name="Commands" class="rpg-item-commands">
-            <RPGFramework.Menu.UI.MenuEntry command="Use" help="ItemMenu/UseHelp" text="Use">
+            <RPGFramework.Menu.UI.ItemMenuEntry command="Use" except-kinds="Key" help="ItemMenu/UseHelp" text="Use">
                 <Bindings>
                     <RPGFramework.Localisation.StaticLocalisedText property="text" key="ItemMenu/Use"/>
                 </Bindings>
-            </RPGFramework.Menu.UI.MenuEntry>
-            <RPGFramework.Menu.UI.MenuEntry command="Rearrange" help="ItemMenu/RearrangeHelp" text="Rearrange">
+            </RPGFramework.Menu.UI.ItemMenuEntry>
+            <RPGFramework.Menu.UI.ItemMenuEntry command="Rearrange" except-kinds="Key" help="ItemMenu/RearrangeHelp" text="Rearrange">
                 <Bindings>
                     <RPGFramework.Localisation.StaticLocalisedText property="text" key="ItemMenu/Rearrange"/>
                 </Bindings>
-            </RPGFramework.Menu.UI.MenuEntry>
+            </RPGFramework.Menu.UI.ItemMenuEntry>
             <RPGFramework.Menu.UI.MenuEntry command="Sort" help="ItemMenu/SortHelp" text="Sort">
                 <Bindings>
                     <RPGFramework.Localisation.StaticLocalisedText property="text" key="ItemMenu/Sort"/>
                 </Bindings>
             </RPGFramework.Menu.UI.MenuEntry>
+            <RPGFramework.Menu.UI.ItemMenuEntry command="Use" kinds="Key" help="ItemMenu/KeyItemsHelp" text="Key Items">
+                <Bindings>
+                    <RPGFramework.Localisation.StaticLocalisedText property="text" key="ItemMenu/KeyItems"/>
+                </Bindings>
+            </RPGFramework.Menu.UI.ItemMenuEntry>
         </ui:VisualElement>
         <ui:Label name="HelpLine" class="rpg-ui-label rpg-help-line"/>
         <ui:VisualElement name="ContentContainer" class="rpg-menu-content">

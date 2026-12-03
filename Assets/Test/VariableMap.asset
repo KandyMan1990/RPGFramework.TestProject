@@ -886,6 +886,22 @@ MonoBehaviour:
       m_Field: Count
       m_FieldIndex: 0
       m_Value: 1
+    - m_Index: 4
+      m_Field: Item
+      m_FieldIndex: 0
+      m_Value: 8600721750637971201
+    - m_Index: 4
+      m_Field: Count
+      m_FieldIndex: 0
+      m_Value: 1
+    - m_Index: 7
+      m_Field: Item
+      m_FieldIndex: 0
+      m_Value: 12931887204874236426
+    - m_Index: 7
+      m_Field: Count
+      m_FieldIndex: 0
+      m_Value: 1
   - m_Id: 62
     m_Name: ItemCountMaximum
     m_Bank: 1

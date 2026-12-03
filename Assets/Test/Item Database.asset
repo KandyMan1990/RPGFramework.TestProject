@@ -44,3 +44,15 @@ MonoBehaviour:
     m_Kind: Key
     m_UsableInMenu: 0
     m_UsableInBattle: 0
+  - m_Name: CellarKey
+    m_NameKey: Items/CellarKey
+    m_DescriptionKey: Items/CellarKeyHelp
+    m_Kind: Key
+    m_UsableInMenu: 0
+    m_UsableInBattle: 0
+  - m_Name: OldLetter
+    m_NameKey: Items/OldLetter
+    m_DescriptionKey: Items/OldLetterHelp
+    m_Kind: Key
+    m_UsableInMenu: 0
+    m_UsableInBattle: 0
