@@ -8,7 +8,8 @@ namespace Test.PlayModeTests.SystemAndModules
 {
     /// <summary>
     /// UseCaseItemUse: talked to, the Horn given; in the Item menu the Horn is chosen and used, its effect asking for a
-    /// battle; the placeholder battle wins after three seconds.
+    /// battle; the placeholder battle wins after three seconds. Every test waits for the field to take the player back,
+    /// as a battle still running would report its end into the next test.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]
     internal sealed class WhenAnItemStartsABattle
@@ -32,13 +33,18 @@ namespace Test.PlayModeTests.SystemAndModules
         {
             yield return UseTheHorn();
 
-            Assert.That(UseCaseGame.IsMenuOpen || SceneManager.GetSceneByName(UseCaseGame.FIELD_SCENE).isLoaded, Is.False, "the menu and the field gone from under the battle");
+            bool underBattle = UseCaseGame.IsMenuOpen || SceneManager.GetSceneByName(UseCaseGame.FIELD_SCENE).isLoaded;
+
+            yield return FieldComesBack();
+
+            Assert.That(underBattle, Is.False, "the menu and the field gone from under the battle");
         }
 
         [UnityTest]
         public IEnumerator ThenTheItemIsGone()
         {
             yield return UseTheHorn();
+            yield return FieldComesBack();
 
             Assert.That(UseCaseItems.Count(UseCaseItems.HORN), Is.EqualTo(0), "the Horn taken away as it was used");
         }
@@ -47,10 +53,7 @@ namespace Test.PlayModeTests.SystemAndModules
         public IEnumerator ThenTheFieldComesBack()
         {
             yield return UseTheHorn();
-
-            InputAction confirm = UseCaseGame.Action(UseCaseProject.CONFIRM);
-
-            yield return Wait.Until(() => UseCaseField.IsLoaded(UseCaseField.SYSTEM) && confirm.enabled, 15f, "the battle won and UseCaseSystem took the player back");
+            yield return FieldComesBack();
         }
 
         private IEnumerator UseTheHorn()
@@ -62,6 +65,13 @@ namespace Test.PlayModeTests.SystemAndModules
             UseCaseMenu.Submit();
 
             yield return Wait.Until(() => UseCaseGame.Scene == UseCaseGame.BATTLE_SCENE, 10f, "the battle started");
+        }
+
+        private static IEnumerator FieldComesBack()
+        {
+            InputAction confirm = UseCaseGame.Action(UseCaseProject.CONFIRM);
+
+            yield return Wait.Until(() => UseCaseField.IsLoaded(UseCaseField.SYSTEM) && confirm.enabled, 15f, "the battle won and UseCaseSystem took the player back");
         }
     }
 }

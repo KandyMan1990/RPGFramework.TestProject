@@ -26,13 +26,13 @@ MonoBehaviour:
       m_Label: Amount
       m_Kind: 1
     m_Second:
-      m_Label: 
-      m_Kind: 0
+      m_Label: Percent
+      m_Kind: 1
   - m_Name: Camp
     m_Sound: 4826419420261722300
     m_First:
-      m_Label: 
-      m_Kind: 0
+      m_Label: Anywhere
+      m_Kind: 3
     m_Second:
       m_Label: 
       m_Kind: 0
@@ -44,6 +44,14 @@ MonoBehaviour:
     m_Second:
       m_Label: Arena
       m_Kind: 2
+  - m_Name: Revive
+    m_Sound: 4826419420261722300
+    m_First:
+      m_Label: Share
+      m_Kind: 1
+    m_Second:
+      m_Label: Of
+      m_Kind: 1
   m_Items:
   - m_Name: Potion
     m_NameKey: Items/Potion
@@ -74,6 +82,21 @@ MonoBehaviour:
       m_Name: 
     m_SecondArgument:
       m_Number: 0
+      m_Name: 
+  - m_Name: Salts
+    m_NameKey: Items/Salts
+    m_DescriptionKey: Items/SaltsHelp
+    m_Kind: Recovery
+    m_UsableInMenu: 1
+    m_UsableInBattle: 1
+    m_Effect: Revive
+    m_Target: 1
+    m_FindsTarget: 1
+    m_FirstArgument:
+      m_Number: 1
+      m_Name: 
+    m_SecondArgument:
+      m_Number: 8
       m_Name: 
   - m_Name: Tent
     m_NameKey: Items/Tent

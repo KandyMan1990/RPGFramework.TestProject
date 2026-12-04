@@ -2328,17 +2328,21 @@ MonoBehaviour:
       m_Slot: 0
     - m_Type: 3
       m_Name: Talk
-      m_Text: 'SET_USHORT $Roster[0].Hp 1
+      m_Text: 'SET_UINT $Roster[0].Hp 1
+
+        SET_UINT $Roster[1].Hp 0
 
         SET_CHARACTER_JOINED TestCharacterSelphie true
 
-        SET_USHORT $Roster[3].Hp 1
+        SET_UINT $Roster[3].Hp 1
 
         ADD_ITEM Potion 1
 
         ADD_ITEM Tent 1
 
         ADD_ITEM Horn 1
+
+        ADD_ITEM Salts 1
 
         RETURN'
       m_Slot: 0

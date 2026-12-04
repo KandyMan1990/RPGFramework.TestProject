@@ -13,8 +13,8 @@ namespace Test.PlayModeTests
     /// <summary>
     /// UseCaseItemUse and the Item menu as its tests use them. A new game holds three Potions in the first slot and a Tent
     /// in the third, every member's HP at its maximum, 100; talked to, the use case brings the leader's HP and the
-    /// unjoined character's to 1, joins that character, and adds a Potion, a Tent and the Horn, which lands in the fourth
-    /// slot.
+    /// unjoined character's to 1, knocks out the second member, joins that character, and adds a Potion, a Tent, the
+    /// Horn, which lands in the fourth slot, and Salts, which lands in the first empty slot after it.
     /// </summary>
     internal static class UseCaseItems
     {
@@ -23,26 +23,32 @@ namespace Test.PlayModeTests
         internal const string POTION = "Potion";
         internal const string TENT   = "Tent";
         internal const string HORN   = "Horn";
+        internal const string SALTS  = "Salts";
 
-        // The leader's roster record.
-        internal const int LEADER = 0;
+        // The leader's roster record, and the second member's, knocked out, in the party's second place.
+        internal const int LEADER      = 0;
+        internal const int KNOCKED_OUT = 1;
 
         // The Potions' and the Tent's rows, in the list the Item menu opens on.
         internal const int POTION_ROW = 0;
         internal const int TENT_ROW   = 2;
 
-        // A member's HP at its maximum, and on 1 after a Potion's 50.
-        internal const ushort FULL   = 100;
-        internal const ushort HEALED = 51;
+        // A member's HP at its maximum, on 1 after a Potion's 50, and back from 0 with Salts' eighth.
+        internal const uint FULL    = 100;
+        internal const uint HEALED  = 51;
+        internal const uint REVIVED = 12;
 
         // The Horn's row where one list holds every slot: its slot's.
         private const int HORN_ROW = 3;
+
+        // Salts' row: after the Tent's where key items are listed apart, its slot's where one list holds every slot.
+        internal static int SaltsRow => UseCaseProject.KeyItemsApart ? TENT_ROW + 1 : HORN_ROW + 1;
 
         private const string HP = "Hp";
 
         internal static int Count(string item) => UseCaseGame.Resolve<IInventoryStore>().GetItemCount(Fnv1a64.Hash(item));
 
-        internal static ushort Hp(int record) => UseCaseGame.ReadUshort(CoreVariables.ROSTER, record, HP);
+        internal static uint Hp(int record) => UseCaseGame.ReadUint(CoreVariables.ROSTER, record, HP);
 
         /// <summary>A new playthrough at UseCaseItemUse, talked to, once the field takes the player's input again.</summary>
         internal static IEnumerator Enter(UseCaseInput input)
