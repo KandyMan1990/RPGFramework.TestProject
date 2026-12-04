@@ -1,0 +1,87 @@
+using System.Collections;
+using NUnit.Framework;
+using RPGFramework.Core.Memory;
+using RPGFramework.Core.Store;
+using RPGFramework.Hashing;
+using RPGFramework.Menu.UI;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+
+namespace Test.PlayModeTests
+{
+    /// <summary>
+    /// UseCaseItemUse and the Item menu as its tests use them. A new game holds three Potions in the first slot and a Tent
+    /// in the third, every member's HP at its maximum, 100; talked to, the use case brings the leader's HP and the
+    /// unjoined character's to 1, joins that character, and adds a Potion, a Tent and the Horn, which lands in the fourth
+    /// slot.
+    /// </summary>
+    internal static class UseCaseItems
+    {
+        internal const int SPAWN = 22;
+
+        internal const string POTION = "Potion";
+        internal const string TENT   = "Tent";
+        internal const string HORN   = "Horn";
+
+        // The leader's roster record.
+        internal const int LEADER = 0;
+
+        // The Potions' and the Tent's rows, in the list the Item menu opens on.
+        internal const int POTION_ROW = 0;
+        internal const int TENT_ROW   = 2;
+
+        // A member's HP at its maximum, and on 1 after a Potion's 50.
+        internal const ushort FULL   = 100;
+        internal const ushort HEALED = 51;
+
+        // The Horn's row where one list holds every slot: its slot's.
+        private const int HORN_ROW = 3;
+
+        private const string HP = "Hp";
+
+        internal static int Count(string item) => UseCaseGame.Resolve<IInventoryStore>().GetItemCount(Fnv1a64.Hash(item));
+
+        internal static ushort Hp(int record) => UseCaseGame.ReadUshort(CoreVariables.ROSTER, record, HP);
+
+        /// <summary>A new playthrough at UseCaseItemUse, talked to, once the field takes the player's input again.</summary>
+        internal static IEnumerator Enter(UseCaseInput input)
+        {
+            yield return UseCaseGame.Enter(UseCaseField.SYSTEM, SPAWN);
+
+            yield return input.Talk();
+
+            InputAction confirm = UseCaseGame.Action(UseCaseProject.CONFIRM);
+
+            yield return Wait.Until(() => Count(HORN) == 1 && confirm.enabled, 5f, "UseCaseItemUse gave the Horn and the field took the player's input again");
+        }
+
+        /// <summary>
+        /// The cursor on the Horn's row from the Item menu's first: the first row of the key items, chosen from their
+        /// entry, where the menu lists them apart, else its slot's row in the one list.
+        /// </summary>
+        internal static IEnumerator FocusHorn(UseCaseInput input)
+        {
+            if (!UseCaseProject.KeyItemsApart)
+            {
+                yield return UseCaseMenu.MoveUntil(NavigationMoveEvent.Direction.Down, () => UseCaseMenu.FocusedItemRow == HORN_ROW, "the cursor reached the Horn");
+                yield break;
+            }
+
+            float end = Time.realtimeSinceStartup + 10f;
+
+            while (UseCaseMenu.FocusedItemRow >= 0)
+            {
+                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "cancel took the cursor back to Use");
+
+                yield return input.Tap(input.Keyboard.escapeKey);
+                yield return Wait.Seconds(0.3f);
+            }
+
+            yield return UseCaseMenu.MoveUntil(NavigationMoveEvent.Direction.Left, IsOnKeyItems, "the cursor reached Key Items");
+            yield return UseCaseMenu.SubmitUntil(() => UseCaseMenu.FocusedItemRow == 0, "Key Items listed the Horn first");
+        }
+
+        private static bool IsOnKeyItems() => UseCaseMenu.Focused() is ItemMenuEntry entry && entry.Kinds != null && entry.Kinds.Length > 0;
+    }
+}

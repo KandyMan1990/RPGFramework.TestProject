@@ -2,18 +2,18 @@
     <ui:VisualElement name="SaveSlot" style="flex-grow: 1; flex-direction: row; align-items: center;">
         <RPGFramework.Menu.UI.SaveSlotDetails name="Details" style="flex-grow: 1; flex-direction: row; align-items: center;">
             <ui:VisualElement name="Party" style="flex-direction: row; margin-right: 24px;">
-                <RPGFramework.Menu.UI.PartyMember party-slot="0">
+                <RPGFramework.Menu.UI.PartyMember place="0">
                     <RPGFramework.Menu.UI.PartyMemberPortrait style="width: 64px; height: 64px; margin-right: 8px;"/>
                 </RPGFramework.Menu.UI.PartyMember>
-                <RPGFramework.Menu.UI.PartyMember party-slot="1">
+                <RPGFramework.Menu.UI.PartyMember place="1">
                     <RPGFramework.Menu.UI.PartyMemberPortrait style="width: 64px; height: 64px; margin-right: 8px;"/>
                 </RPGFramework.Menu.UI.PartyMember>
-                <RPGFramework.Menu.UI.PartyMember party-slot="2">
+                <RPGFramework.Menu.UI.PartyMember place="2">
                     <RPGFramework.Menu.UI.PartyMemberPortrait style="width: 64px; height: 64px; margin-right: 8px;"/>
                 </RPGFramework.Menu.UI.PartyMember>
             </ui:VisualElement>
             <RPGFramework.Menu.UI.SaveSlotText variable="LocationName" sheet="Locations" name="Location" class="rpg-ui-label" style="flex-grow: 1;"/>
-            <RPGFramework.Menu.UI.PartyMember party-slot="0" name="Leader" style="flex-direction: row; align-items: center;">
+            <RPGFramework.Menu.UI.PartyMember place="0" name="Leader" style="flex-direction: row; align-items: center;">
                 <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label" style="margin-left: 40px;"/>
                 <ui:Label text="Lv" name="LevelCaption" class="rpg-ui-label" style="margin-left: 24px;"/>
                 <RPGFramework.Menu.UI.PartyMemberNumber field="Level" name="Level" class="rpg-ui-label" style="margin-left: 8px;"/>

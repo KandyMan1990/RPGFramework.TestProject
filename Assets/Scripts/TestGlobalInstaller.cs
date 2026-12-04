@@ -8,6 +8,7 @@ using RPGFramework.Core;
 using RPGFramework.Core.Audio;
 using RPGFramework.Core.Databases;
 using RPGFramework.Core.Dialogue.UI;
+using RPGFramework.Core.Items;
 using RPGFramework.Core.Memory;
 using RPGFramework.Core.SharedTypes;
 using RPGFramework.Core.Transitions;
@@ -18,6 +19,7 @@ using RPGFramework.Localisation;
 using RPGFramework.Menu;
 using RPGFramework.Menu.SharedTypes.Stores;
 using RPGFramework.ModuleRouter;
+using Test.Items;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -108,6 +110,8 @@ namespace Test
             container.BindSingletonFromInstance<ICharacterDatabase>(m_CharacterDatabase);
 
             container.BindSingleton<IBattleCompleteStateStore, BattleCompleteStateStore>();
+
+            container.BindSingleton<IItemEffectDatabase, TestItemEffectDatabase>();
 
             container.BindSingleton<ISceneDatabase, SceneDatabase>();
         }

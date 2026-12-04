@@ -18,6 +18,7 @@
         "RPGFramework.ModuleRouter",
         "Unity.Mathematics",
         "Unity.RenderPipelines.Universal.Runtime",
+        "Test.Items",
         "Test.SplashScreen"
     ],
     "includePlatforms": [],

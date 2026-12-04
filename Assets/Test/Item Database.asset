@@ -19,6 +19,31 @@ MonoBehaviour:
     m_Icon: {fileID: 21300000, guid: 7304ad6854db749c9ba514a07b2aa2a7, type: 3}
   - m_Name: Key
     m_Icon: {fileID: 21300000, guid: eae95cea570d04a7791b5e62a008fcb1, type: 3}
+  m_Effects:
+  - m_Name: Heal
+    m_Sound: 4826419420261722300
+    m_First:
+      m_Label: Amount
+      m_Kind: 1
+    m_Second:
+      m_Label: 
+      m_Kind: 0
+  - m_Name: Camp
+    m_Sound: 4826419420261722300
+    m_First:
+      m_Label: 
+      m_Kind: 0
+    m_Second:
+      m_Label: 
+      m_Kind: 0
+  - m_Name: Battle
+    m_Sound: 4826419420261722300
+    m_First:
+      m_Label: Encounter
+      m_Kind: 2
+    m_Second:
+      m_Label: Arena
+      m_Kind: 2
   m_Items:
   - m_Name: Potion
     m_NameKey: Items/Potion
@@ -26,33 +51,102 @@ MonoBehaviour:
     m_Kind: Recovery
     m_UsableInMenu: 1
     m_UsableInBattle: 1
+    m_Effect: Heal
+    m_Target: 1
+    m_FindsTarget: 0
+    m_FirstArgument:
+      m_Number: 50
+      m_Name: 
+    m_SecondArgument:
+      m_Number: 0
+      m_Name: 
   - m_Name: Antidote
     m_NameKey: Items/Antidote
     m_DescriptionKey: Items/AntidoteHelp
     m_Kind: Recovery
-    m_UsableInMenu: 1
+    m_UsableInMenu: 0
     m_UsableInBattle: 1
+    m_Effect: 
+    m_Target: 0
+    m_FindsTarget: 0
+    m_FirstArgument:
+      m_Number: 0
+      m_Name: 
+    m_SecondArgument:
+      m_Number: 0
+      m_Name: 
   - m_Name: Tent
     m_NameKey: Items/Tent
     m_DescriptionKey: Items/TentHelp
     m_Kind: Camp
     m_UsableInMenu: 1
     m_UsableInBattle: 0
+    m_Effect: Camp
+    m_Target: 2
+    m_FindsTarget: 0
+    m_FirstArgument:
+      m_Number: 0
+      m_Name: 
+    m_SecondArgument:
+      m_Number: 0
+      m_Name: 
   - m_Name: GateKey
     m_NameKey: Items/GateKey
     m_DescriptionKey: Items/GateKeyHelp
     m_Kind: Key
     m_UsableInMenu: 0
     m_UsableInBattle: 0
+    m_Effect: 
+    m_Target: 0
+    m_FindsTarget: 0
+    m_FirstArgument:
+      m_Number: 0
+      m_Name: 
+    m_SecondArgument:
+      m_Number: 0
+      m_Name: 
   - m_Name: CellarKey
     m_NameKey: Items/CellarKey
     m_DescriptionKey: Items/CellarKeyHelp
     m_Kind: Key
     m_UsableInMenu: 0
     m_UsableInBattle: 0
+    m_Effect: 
+    m_Target: 0
+    m_FindsTarget: 0
+    m_FirstArgument:
+      m_Number: 0
+      m_Name: 
+    m_SecondArgument:
+      m_Number: 0
+      m_Name: 
   - m_Name: OldLetter
     m_NameKey: Items/OldLetter
     m_DescriptionKey: Items/OldLetterHelp
     m_Kind: Key
     m_UsableInMenu: 0
     m_UsableInBattle: 0
+    m_Effect: 
+    m_Target: 0
+    m_FindsTarget: 0
+    m_FirstArgument:
+      m_Number: 0
+      m_Name: 
+    m_SecondArgument:
+      m_Number: 0
+      m_Name: 
+  - m_Name: Horn
+    m_NameKey: Items/Horn
+    m_DescriptionKey: Items/HornHelp
+    m_Kind: Key
+    m_UsableInMenu: 1
+    m_UsableInBattle: 0
+    m_Effect: Battle
+    m_Target: 0
+    m_FindsTarget: 0
+    m_FirstArgument:
+      m_Number: 0
+      m_Name: Slimes
+    m_SecondArgument:
+      m_Number: 0
+      m_Name: Arena0

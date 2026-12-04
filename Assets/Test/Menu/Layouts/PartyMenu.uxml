@@ -5,7 +5,7 @@
         <ui:Label name="HelpLine" class="rpg-ui-label rpg-help-line"/>
         <ui:VisualElement name="ContentContainer" class="rpg-menu-content">
             <ui:VisualElement name="Party" class="rpg-party">
-                <RPGFramework.Menu.UI.PartyMember party-slot="0" class="rpg-party-member">
+                <RPGFramework.Menu.UI.PartyMember place="0" class="rpg-party-member">
                     <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
                     <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
                     <ui:Label text="Lv" class="rpg-ui-label rpg-party-caption"/>
@@ -13,7 +13,7 @@
                     <ui:Label text="HP" class="rpg-ui-label rpg-party-caption"/>
                     <RPGFramework.Menu.UI.PartyMemberNumber field="Hp" class="rpg-ui-label rpg-party-number"/>
                 </RPGFramework.Menu.UI.PartyMember>
-                <RPGFramework.Menu.UI.PartyMember party-slot="1" class="rpg-party-member">
+                <RPGFramework.Menu.UI.PartyMember place="1" class="rpg-party-member">
                     <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
                     <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
                     <ui:Label text="Lv" class="rpg-ui-label rpg-party-caption"/>
@@ -21,7 +21,7 @@
                     <ui:Label text="HP" class="rpg-ui-label rpg-party-caption"/>
                     <RPGFramework.Menu.UI.PartyMemberNumber field="Hp" class="rpg-ui-label rpg-party-number"/>
                 </RPGFramework.Menu.UI.PartyMember>
-                <RPGFramework.Menu.UI.PartyMember party-slot="2" class="rpg-party-member">
+                <RPGFramework.Menu.UI.PartyMember place="2" class="rpg-party-member">
                     <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
                     <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
                     <ui:Label text="Lv" class="rpg-ui-label rpg-party-caption"/>

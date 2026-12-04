@@ -4,7 +4,7 @@ namespace Test.PlayModeTests
 {
     /// <summary>
     /// What differs between the two projects' use cases: the game's installer and actions, the variables their scripts
-    /// store into, the characters they name, and which way is up.
+    /// store into, the characters they name, how their Item menus list key items, and which way is up.
     /// </summary>
     internal static class UseCaseProject
     {
@@ -30,6 +30,11 @@ namespace Test.PlayModeTests
         internal const string UNJOINED_CHARACTER = "TestCharacterSelphie";
         internal const string ITEM_COUNT         = "TestItemCount";
 
+        // UseCaseItemUse's member out of the party: the unjoined character, roster record 3, joined and shown fourth among
+        // the Item menu's members.
+        internal const int RESERVE_RECORD = 3;
+        internal const int RESERVE_PLACE  = 3;
+
         // Which way an entity faces, as GET_ENTITY_DIRECTION reads it: a 2D turn is anticlockwise from up the screen.
         internal const float FACING_RIGHT  = 90f;
         internal const float MARKER_FACING = 90f;
@@ -38,6 +43,9 @@ namespace Test.PlayModeTests
 
         // The way an unturned spawn point faces the player.
         internal static Vector3 Ahead => Vector3.forward;
+
+        // Whether the Item menu lists key items apart, under an entry of their own after Sort.
+        internal static bool KeyItemsApart => true;
 
         // Where UseCaseScrollToPoint scrolls the view.
         internal static Vector3 ScrollPoint => new Vector3(-2f, 0f, 7f);

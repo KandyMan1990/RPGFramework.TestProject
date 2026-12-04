@@ -16,6 +16,11 @@ namespace Test.PlayModeTests
         internal const string NEW_GAME  = "NewGame";
         internal const string LOAD_GAME = "Load";
 
+        // The party menu's entry opening the Item menu, by the menu it opens, and the Item menu's list, by its name.
+        internal const string ITEM = "Item";
+
+        private const string ITEMS = "Items";
+
         internal static VisualElement Focused()
         {
             UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
@@ -53,6 +58,21 @@ namespace Test.PlayModeTests
             }
         }
 
+        /// <summary>The Item menu's row with the cursor, counted from the top of its list; -1 off the list.</summary>
+        internal static int FocusedItemRow
+        {
+            get
+            {
+                VisualElement focused = Focused();
+                ScrollView    list    = focused?.GetFirstAncestorOfType<ScrollView>();
+
+                return list != null && list.name == ITEMS ? list.contentContainer.IndexOf(focused) : -1;
+            }
+        }
+
+        /// <summary>The place of the party member with the cursor, as the layout numbers it; -1 off the party.</summary>
+        internal static int FocusedMember => Focused() is PartyMember member ? member.Place : -1;
+
         internal static void Submit()
         {
             using (NavigationSubmitEvent submit = NavigationSubmitEvent.GetPooled())
@@ -67,6 +87,53 @@ namespace Test.PlayModeTests
             {
                 Focused().SendEvent(move);
             }
+        }
+
+        /// <summary>
+        /// Submit sent to what has the cursor until <paramref name="done" /> holds. A menu drops every key while it fades,
+        /// so a press is sent again only while nothing has come of the last.
+        /// </summary>
+        internal static IEnumerator SubmitUntil(System.Func<bool> done, string what)
+        {
+            float end = Time.realtimeSinceStartup + 10f;
+
+            while (!done())
+            {
+                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), what);
+
+                if (Focused() != null)
+                {
+                    Submit();
+                }
+
+                yield return Wait.Seconds(0.3f);
+            }
+        }
+
+        /// <summary>The cursor moved until <paramref name="done" /> holds, a move sent again only while the last was dropped or fell short.</summary>
+        internal static IEnumerator MoveUntil(NavigationMoveEvent.Direction direction, System.Func<bool> done, string what)
+        {
+            float end = Time.realtimeSinceStartup + 10f;
+
+            while (!done())
+            {
+                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), what);
+
+                if (Focused() != null)
+                {
+                    Move(direction);
+                }
+
+                yield return Wait.Seconds(0.3f);
+            }
+        }
+
+        /// <summary>The party menu opened over the field and Item chosen, once the Item menu's list has the cursor.</summary>
+        internal static IEnumerator OpenItemMenu(UseCaseInput input)
+        {
+            yield return input.Tap(input.Keyboard.qKey);
+            yield return Wait.Until(() => UseCaseGame.IsMenuOpen && FocusedName == ITEM, 5f, "the party menu opened on Item");
+            yield return SubmitUntil(() => FocusedItemRow >= 0, "the Item menu opened on its list");
         }
 
         /// <summary>
