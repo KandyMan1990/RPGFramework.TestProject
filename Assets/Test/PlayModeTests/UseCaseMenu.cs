@@ -48,8 +48,9 @@ namespace Test.PlayModeTests
             get
             {
                 VisualElement focused = Focused();
+                MenuEntry     entry   = focused as MenuEntry;
 
-                if (focused is MenuEntry entry && (!string.IsNullOrEmpty(entry.Command) || !string.IsNullOrEmpty(entry.Opens)))
+                if (entry != null && (!string.IsNullOrEmpty(entry.Command) || !string.IsNullOrEmpty(entry.Opens)))
                 {
                     return string.IsNullOrEmpty(entry.Command) ? entry.Opens : entry.Command;
                 }
@@ -71,7 +72,15 @@ namespace Test.PlayModeTests
         }
 
         /// <summary>The place of the party member with the cursor, as the layout numbers it; -1 off the party.</summary>
-        internal static int FocusedMember => Focused() is PartyMember member ? member.Place : -1;
+        internal static int FocusedMember
+        {
+            get
+            {
+                PartyMember member = Focused() as PartyMember;
+
+                return member != null ? member.Place : -1;
+            }
+        }
 
         internal static void Submit()
         {

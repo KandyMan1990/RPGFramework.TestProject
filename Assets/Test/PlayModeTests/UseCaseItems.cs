@@ -88,6 +88,11 @@ namespace Test.PlayModeTests
             yield return UseCaseMenu.SubmitUntil(() => UseCaseMenu.FocusedItemRow == 0, "Key Items listed the Horn first");
         }
 
-        private static bool IsOnKeyItems() => UseCaseMenu.Focused() is ItemMenuEntry entry && entry.Kinds != null && entry.Kinds.Length > 0;
+        private static bool IsOnKeyItems()
+        {
+            ItemMenuEntry entry = UseCaseMenu.Focused() as ItemMenuEntry;
+
+            return entry != null && entry.Kinds != null && entry.Kinds.Length > 0;
+        }
     }
 }

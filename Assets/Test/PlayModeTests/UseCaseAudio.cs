@@ -105,7 +105,9 @@ namespace Test.PlayModeTests
         // The web plays the clip on the source itself, with no generator.
         private static AudioClip ClipOf(AudioSource source)
         {
-            return source.generator is IStemGenerator stem ? stem.Clip : source.clip;
+            IStemGenerator stem = source.generator as IStemGenerator;
+
+            return stem != null ? stem.Clip : source.clip;
         }
     }
 }
