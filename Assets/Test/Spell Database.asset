@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e261415c98a2a4e609dab0213ee36d0f, type: 3}
+  m_Name: Spell Database
+  m_EditorClassIdentifier: RPGFramework.Core.Editor::RPGFramework.Core.Editor.SpellDatabaseAsset
+  m_Effects:
+  - m_Name: Heal
+    m_Sound: 4826419420261722300
+    m_First:
+      m_Label: Amount
+      m_Kind: 1
+    m_Second:
+      m_Label: Percent
+      m_Kind: 1
+  m_Spells:
+  - m_Name: Mend
+    m_NameKey: Spells/Mend
+    m_DescriptionKey: Spells/MendHelp
+    m_UsableInMenu: 1
+    m_UsableInBattle: 1
+    m_Effect: Heal
+    m_Target: 1
+    m_FindsTarget: 0
+    m_FirstArgument:
+      m_Number: 60
+      m_Name: 
+    m_SecondArgument:
+      m_Number: 0
+      m_Name: 
+  - m_Name: Soothe
+    m_NameKey: Spells/Soothe
+    m_DescriptionKey: Spells/SootheHelp
+    m_UsableInMenu: 1
+    m_UsableInBattle: 1
+    m_Effect: Heal
+    m_Target: 2
+    m_FindsTarget: 0
+    m_FirstArgument:
+      m_Number: 30
+      m_Name: 
+    m_SecondArgument:
+      m_Number: 0
+      m_Name: 
+  - m_Name: Ember
+    m_NameKey: Spells/Ember
+    m_DescriptionKey: Spells/EmberHelp
+    m_UsableInMenu: 0
+    m_UsableInBattle: 1
+    m_Effect: 
+    m_Target: 1
+    m_FindsTarget: 0
+    m_FirstArgument:
+      m_Number: 0
+      m_Name: 
+    m_SecondArgument:
+      m_Number: 0
+      m_Name: 

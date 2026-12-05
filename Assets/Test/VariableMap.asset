@@ -411,9 +411,19 @@ MonoBehaviour:
       m_Width: 6
       m_Count: 1
       m_DefaultValue: 0
-    m_LastFieldId: 6
+    - m_Id: 7
+      m_Name: Spell
+      m_Width: 8
+      m_Count: 32
+      m_DefaultValue: 0
+    - m_Id: 8
+      m_Name: Stock
+      m_Width: 2
+      m_Count: 32
+      m_DefaultValue: 0
+    m_LastFieldId: 8
     m_Offset: 96
-    m_Description: 'Every playable character, a record each: who it is, whether they have joined, and the test project''s own Level, Hp, MaxHp and Exp, which its save slot and Status menu show. The first three start in the party'
+    m_Description: 'Every playable character, a record each: who it is, whether they have joined, and the test project''s own Level, Hp, MaxHp and Exp, which its save slot and Status menu show, and its spells by place, Spell and Stock, which its Magic menu lists. The first three start in the party'
     m_DefaultValue: 0
     m_ElementDefaults:
     - m_Index: 0
@@ -478,6 +488,46 @@ MonoBehaviour:
       m_Value: 1
     - m_Index: 2
       m_Field: Joined
+      m_FieldIndex: 0
+      m_Value: 1
+    - m_Index: 0
+      m_Field: Spell
+      m_FieldIndex: 0
+      m_Value: 7893670704380417533
+    - m_Index: 0
+      m_Field: Stock
+      m_FieldIndex: 0
+      m_Value: 10
+    - m_Index: 0
+      m_Field: Spell
+      m_FieldIndex: 1
+      m_Value: 9022779262193539011
+    - m_Index: 0
+      m_Field: Stock
+      m_FieldIndex: 1
+      m_Value: 5
+    - m_Index: 0
+      m_Field: Spell
+      m_FieldIndex: 5
+      m_Value: 14613655338212328708
+    - m_Index: 0
+      m_Field: Stock
+      m_FieldIndex: 5
+      m_Value: 3
+    - m_Index: 1
+      m_Field: Spell
+      m_FieldIndex: 0
+      m_Value: 7893670704380417533
+    - m_Index: 1
+      m_Field: Stock
+      m_FieldIndex: 0
+      m_Value: 2
+    - m_Index: 2
+      m_Field: Spell
+      m_FieldIndex: 0
+      m_Value: 7893670704380417533
+    - m_Index: 2
+      m_Field: Stock
       m_FieldIndex: 0
       m_Value: 1
   - m_Id: 31
@@ -574,7 +624,7 @@ MonoBehaviour:
     m_Count: 8
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 1408
+    m_Offset: 4126
     m_Description: How many of each of eight things the test collection holds (Test.Field CollectionOpCode)
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -585,7 +635,7 @@ MonoBehaviour:
     m_Count: 1
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 404
+    m_Offset: 4134
     m_Description: Which thing the collection test NPC adds, read by ADD_TO_COLLECTION from a variable
     m_DefaultValue: 3
     m_ElementDefaults: []
@@ -695,7 +745,7 @@ MonoBehaviour:
     m_Count: 1
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 1416
+    m_Offset: 4136
     m_Description: 'Multiplies every field''s rate of random battles: 0.5 half as often, 0 none. Its default is a new game''s'
     m_DefaultValue: 1065353216
     m_ElementDefaults: []
@@ -750,7 +800,7 @@ MonoBehaviour:
     m_Count: 1
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 405
+    m_Offset: 4135
     m_Description: 'Whether the party menu offers Save, beside the save flag: a script clears it to seal saving for a stretch of the story. It greys the Save entry, proving a menu entry greyed by a variable'
     m_DefaultValue: 1
     m_ElementDefaults: []
@@ -761,7 +811,7 @@ MonoBehaviour:
     m_Count: 3
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 1420
+    m_Offset: 4140
     m_Description: 'Who is in the party, in order: each a Roster record''s index, 255 for an empty slot, slot 0 the leader. Its count is the game''s party size, and its defaults a new game''s party'
     m_DefaultValue: 255
     m_ElementDefaults:
@@ -826,7 +876,7 @@ MonoBehaviour:
       m_Count: 1
       m_DefaultValue: 0
     m_LastFieldId: 4
-    m_Offset: 1424
+    m_Offset: 4144
     m_Description: 'Where each member of the party stood when the game was saved, and which way they faced in degrees around the field''s up axis: a record a party slot, slot 0 the leader, as many as Party has. Its defaults are not used'
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -858,7 +908,7 @@ MonoBehaviour:
       m_Count: 1
       m_DefaultValue: 0
     m_LastFieldId: 2
-    m_Offset: 408
+    m_Offset: 4192
     m_Description: 'The party''s items, a slot each in the player''s order: the item, as its name''s hash, zero for an empty slot, and how many. Its count is the game''s, and its defaults a new game''s items'
     m_DefaultValue: 0
     m_ElementDefaults:

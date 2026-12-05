@@ -11,6 +11,7 @@ using RPGFramework.Core.Dialogue.UI;
 using RPGFramework.Core.Items;
 using RPGFramework.Core.Memory;
 using RPGFramework.Core.SharedTypes;
+using RPGFramework.Core.Spells;
 using RPGFramework.Core.Transitions;
 using RPGFramework.DI;
 using RPGFramework.Field;
@@ -112,6 +113,7 @@ namespace Test
             container.BindSingleton<IBattleCompleteStateStore, BattleCompleteStateStore>();
 
             container.BindSingleton<IItemEffectDatabase, TestItemEffectDatabase>();
+            container.BindSingleton<ISpellProvider, TestSpellProvider>();
 
             container.BindSingleton<ISceneDatabase, SceneDatabase>();
         }

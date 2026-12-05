@@ -1,7 +1,9 @@
 using System.Collections;
+using System.Text;
 using NUnit.Framework;
 using RPGFramework.Menu.UI;
 using UnityEngine;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.UIElements;
 
 namespace Test.PlayModeTests
@@ -16,10 +18,13 @@ namespace Test.PlayModeTests
         internal const string NEW_GAME  = "NewGame";
         internal const string LOAD_GAME = "Load";
 
-        // The party menu's entry opening the Item menu, by the menu it opens, and the Item menu's list, by its name.
-        internal const string ITEM = "Item";
+        // The party menu's entries opening the Item and Magic menus, by the menus they open, and the menus' lists, by
+        // their names.
+        internal const string ITEM  = "Item";
+        internal const string MAGIC = "Magic";
 
-        private const string ITEMS = "Items";
+        private const string ITEMS  = "Items";
+        private const string SPELLS = "Spells";
 
         internal static VisualElement Focused()
         {
@@ -60,14 +65,30 @@ namespace Test.PlayModeTests
         }
 
         /// <summary>The Item menu's row with the cursor, counted from the top of its list; -1 off the list.</summary>
-        internal static int FocusedItemRow
+        internal static int FocusedItemRow => FocusedRowOf(ITEMS);
+
+        /// <summary>The Magic menu's row with the cursor, counted from the top of its list; -1 off the list.</summary>
+        internal static int FocusedSpellRow => FocusedRowOf(SPELLS);
+
+        /// <summary>The number each row the Magic menu lists shows, in order, an empty place's empty, joined by commas.</summary>
+        internal static string ListedSpellNumbers
         {
             get
             {
-                VisualElement focused = Focused();
-                ScrollView    list    = focused?.GetFirstAncestorOfType<ScrollView>();
+                VisualElement rows    = FindList(SPELLS).contentContainer;
+                StringBuilder numbers = new StringBuilder();
 
-                return list != null && list.name == ITEMS ? list.contentContainer.IndexOf(focused) : -1;
+                for (int i = 0; i < rows.childCount && rows[i].focusable; i++)
+                {
+                    if (i > 0)
+                    {
+                        numbers.Append(',');
+                    }
+
+                    numbers.Append(rows[i].Q<SpellNumber>().text);
+                }
+
+                return numbers.ToString();
             }
         }
 
@@ -80,6 +101,31 @@ namespace Test.PlayModeTests
 
                 return member != null ? member.Place : -1;
             }
+        }
+
+        private static int FocusedRowOf(string listName)
+        {
+            VisualElement focused = Focused();
+            ScrollView    list    = focused?.GetFirstAncestorOfType<ScrollView>();
+
+            return list != null && list.name == listName ? list.contentContainer.IndexOf(focused) : -1;
+        }
+
+        private static ScrollView FindList(string listName)
+        {
+            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+
+            for (int i = 0; i < documents.Length; i++)
+            {
+                ScrollView list = documents[i].rootVisualElement?.Q<ScrollView>(listName);
+
+                if (list != null)
+                {
+                    return list;
+                }
+            }
+
+            return null;
         }
 
         internal static void Submit()
@@ -119,6 +165,23 @@ namespace Test.PlayModeTests
             }
         }
 
+        /// <summary>
+        /// A key tapped until <paramref name="done" /> holds. A menu takes keys of its own only once it has shown, after
+        /// its cursor is placed, so a tap is sent again only while nothing has come of the last.
+        /// </summary>
+        internal static IEnumerator TapUntil(UseCaseInput input, ButtonControl key, System.Func<bool> done, string what)
+        {
+            float end = Time.realtimeSinceStartup + 10f;
+
+            while (!done())
+            {
+                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), what);
+
+                yield return input.Tap(key);
+                yield return Wait.Seconds(0.3f);
+            }
+        }
+
         /// <summary>The cursor moved until <paramref name="done" /> holds, a move sent again only while the last was dropped or fell short.</summary>
         internal static IEnumerator MoveUntil(NavigationMoveEvent.Direction direction, System.Func<bool> done, string what)
         {
@@ -143,6 +206,47 @@ namespace Test.PlayModeTests
             yield return input.Tap(input.Keyboard.qKey);
             yield return Wait.Until(() => UseCaseGame.IsMenuOpen && FocusedName == ITEM, 5f, "the party menu opened on Item");
             yield return SubmitUntil(() => FocusedItemRow >= 0, "the Item menu opened on its list");
+        }
+
+        /// <summary>
+        /// The party menu opened over the field, Magic chosen and then the member in this place of the party, once the
+        /// Magic menu's list has the cursor.
+        /// </summary>
+        internal static IEnumerator OpenMagicMenu(UseCaseInput input, int place)
+        {
+            yield return input.Tap(input.Keyboard.qKey);
+            yield return Wait.Until(() => UseCaseGame.IsMenuOpen && FocusedName == ITEM, 5f, "the party menu opened on Item");
+            yield return MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedName == MAGIC, "the cursor reached Magic");
+            yield return SubmitUntil(() => FocusedMember >= 0, "Magic chosen, the cursor on the party");
+            yield return MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedMember == place, "the cursor reached the caster");
+            yield return SubmitUntil(() => FocusedSpellRow >= 0, "the Magic menu opened on its list");
+        }
+
+        /// <summary>
+        /// The cursor moved down the Magic menu's list to a row: down wraps within a page, so where it comes back to the
+        /// page's first row, right takes it to the next page's.
+        /// </summary>
+        internal static IEnumerator FocusSpellRow(int row)
+        {
+            float end = Time.realtimeSinceStartup + 10f;
+
+            while (FocusedSpellRow != row)
+            {
+                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "the cursor reached the spell's row");
+
+                int from = FocusedSpellRow;
+
+                Move(NavigationMoveEvent.Direction.Down);
+
+                yield return Wait.Seconds(0.3f);
+
+                if (FocusedSpellRow < from)
+                {
+                    Move(NavigationMoveEvent.Direction.Right);
+
+                    yield return Wait.Seconds(0.3f);
+                }
+            }
         }
 
         /// <summary>
