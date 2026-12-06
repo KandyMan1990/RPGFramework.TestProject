@@ -135,6 +135,15 @@ namespace Test.PlayModeTests
             return Resolve<IMemoryService>().ReadUint(definition.Bank, (ushort)offset);
         }
 
+        /// <summary>A field of one record of a record variable, as a script names it <c>$Roster[0].Attack</c>.</summary>
+        internal static ushort ReadUshort(string variable, int record, string field)
+        {
+            VariableDefinition definition = Find(variable);
+            int                offset     = definition.GetElementOffset(record) + definition.GetFieldOffset(field);
+
+            return Resolve<IMemoryService>().ReadUshort(definition.Bank, (ushort)offset);
+        }
+
         internal static float ReadFloat(string variable)
         {
             VariableDefinition definition = Find(variable);

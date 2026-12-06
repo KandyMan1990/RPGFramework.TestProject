@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a320d42246cc47d7835ad1ef6cd3b30, type: 3}
+  m_Name: Equipment Database
+  m_EditorClassIdentifier: RPGFramework.Core.Editor::RPGFramework.Core.Editor.EquipmentDatabaseAsset
+  m_Kinds:
+  - m_Name: Sword
+    m_Icon: {fileID: 21300000, guid: 6253f06569f0043278d7b401949389b1, type: 3}
+  - m_Name: Rod
+    m_Icon: {fileID: 21300000, guid: 37552eb38d3294407b253dd230d1c263, type: 3}
+  - m_Name: Armour
+    m_Icon: {fileID: 21300000, guid: 5e6ab829ff6a445e8a1a307c4de772b3, type: 3}
+  - m_Name: Accessory
+    m_Icon: {fileID: 21300000, guid: 627eaa5ac865342c1a022199be3918ad, type: 3}
+  m_Slots:
+  - m_Name: Weapon
+    m_NameKey: Equipment/Weapon
+    m_Kinds:
+    - Sword
+    - Rod
+    m_CanBeEmpty: 0
+    m_Sound: 0
+  - m_Name: Armour
+    m_NameKey: Equipment/Armour
+    m_Kinds:
+    - Armour
+    m_CanBeEmpty: 0
+    m_Sound: 0
+  - m_Name: Accessory
+    m_NameKey: Equipment/Accessory
+    m_Kinds:
+    - Accessory
+    m_CanBeEmpty: 1
+    m_Sound: 0
+  m_Pieces:
+  - m_Name: BronzeSword
+    m_NameKey: Equipment/BronzeSword
+    m_DescriptionKey: Equipment/BronzeSwordHelp
+    m_Kind: Sword
+    m_WornBy:
+    - TestCharacterSquall
+  - m_Name: IronSword
+    m_NameKey: Equipment/IronSword
+    m_DescriptionKey: Equipment/IronSwordHelp
+    m_Kind: Sword
+    m_WornBy:
+    - TestCharacterSquall
+  - m_Name: OakRod
+    m_NameKey: Equipment/OakRod
+    m_DescriptionKey: Equipment/OakRodHelp
+    m_Kind: Rod
+    m_WornBy:
+    - TestCharacterQuistis
+  - m_Name: LeatherVest
+    m_NameKey: Equipment/LeatherVest
+    m_DescriptionKey: Equipment/LeatherVestHelp
+    m_Kind: Armour
+    m_WornBy: []
+  - m_Name: ChainMail
+    m_NameKey: Equipment/ChainMail
+    m_DescriptionKey: Equipment/ChainMailHelp
+    m_Kind: Armour
+    m_WornBy: []
+  - m_Name: Charm
+    m_NameKey: Equipment/Charm
+    m_DescriptionKey: Equipment/CharmHelp
+    m_Kind: Accessory
+    m_WornBy: []

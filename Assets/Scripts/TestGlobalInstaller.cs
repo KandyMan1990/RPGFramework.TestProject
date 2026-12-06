@@ -8,6 +8,7 @@ using RPGFramework.Core;
 using RPGFramework.Core.Audio;
 using RPGFramework.Core.Databases;
 using RPGFramework.Core.Dialogue.UI;
+using RPGFramework.Core.Equipment;
 using RPGFramework.Core.Items;
 using RPGFramework.Core.Memory;
 using RPGFramework.Core.SharedTypes;
@@ -114,6 +115,7 @@ namespace Test
 
             container.BindSingleton<IItemEffectDatabase, TestItemEffectDatabase>();
             container.BindSingleton<ISpellProvider, TestSpellProvider>();
+            container.BindSingleton<IEquipmentProvider, TestEquipmentProvider>();
 
             container.BindSingleton<ISceneDatabase, SceneDatabase>();
         }

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Text;
 using NUnit.Framework;
 using RPGFramework.Menu.UI;
@@ -18,13 +19,18 @@ namespace Test.PlayModeTests
         internal const string NEW_GAME  = "NewGame";
         internal const string LOAD_GAME = "Load";
 
-        // The party menu's entries opening the Item and Magic menus, by the menus they open, and the menus' lists, by
-        // their names.
+        // The party menu's entries opening the Item, Magic and Equip menus, by the menus they open, and the menus' lists,
+        // by their names.
         internal const string ITEM  = "Item";
         internal const string MAGIC = "Magic";
+        internal const string EQUIP = "Equip";
 
         private const string ITEMS  = "Items";
         private const string SPELLS = "Spells";
+        private const string PIECES = "Pieces";
+
+        // The element the Equip menu makes its slots in.
+        private const string SLOTS = "Slots";
 
         internal static VisualElement Focused()
         {
@@ -69,6 +75,59 @@ namespace Test.PlayModeTests
 
         /// <summary>The Magic menu's row with the cursor, counted from the top of its list; -1 off the list.</summary>
         internal static int FocusedSpellRow => FocusedRowOf(SPELLS);
+
+        /// <summary>The Equip menu's slot with the cursor, in the order the database declares them; -1 off the slots.</summary>
+        internal static int FocusedEquipSlot
+        {
+            get
+            {
+                VisualElement focused = Focused();
+                VisualElement slots   = focused?.parent;
+
+                return slots != null && slots.name == SLOTS ? slots.IndexOf(focused) : -1;
+            }
+        }
+
+        /// <summary>The Equip menu's row with the cursor, counted from the top of its list; -1 off the list.</summary>
+        internal static int FocusedPieceRow => FocusedRowOf(PIECES);
+
+        /// <summary>How many rows the Equip menu lists for the slot the list is for.</summary>
+        internal static int ListedPieces
+        {
+            get
+            {
+                VisualElement rows  = FindList(PIECES).contentContainer;
+                int           count = 0;
+
+                while (count < rows.childCount && rows[count].focusable)
+                {
+                    count++;
+                }
+
+                return count;
+            }
+        }
+
+        /// <summary>The element showing a field of the chosen member as a piece tried on would make it; null with none.</summary>
+        internal static PartyMemberNumberChange ShownChange(string field)
+        {
+            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+
+            for (int i = 0; i < documents.Length; i++)
+            {
+                List<PartyMemberNumberChange> changes = documents[i].rootVisualElement?.Query<PartyMemberNumberChange>().ToList();
+
+                for (int c = 0; changes != null && c < changes.Count; c++)
+                {
+                    if (changes[c].Field == field)
+                    {
+                        return changes[c];
+                    }
+                }
+            }
+
+            return null;
+        }
 
         /// <summary>The number each row the Magic menu lists shows, in order, an empty place's empty, joined by commas.</summary>
         internal static string ListedSpellNumbers
@@ -220,6 +279,35 @@ namespace Test.PlayModeTests
             yield return SubmitUntil(() => FocusedMember >= 0, "Magic chosen, the cursor on the party");
             yield return MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedMember == place, "the cursor reached the caster");
             yield return SubmitUntil(() => FocusedSpellRow >= 0, "the Magic menu opened on its list");
+        }
+
+        /// <summary>
+        /// The party menu opened over the field, Equip chosen and then the member in this place of the party, once the
+        /// Equip menu's first slot has the cursor.
+        /// </summary>
+        internal static IEnumerator OpenEquipMenu(UseCaseInput input, int place)
+        {
+            yield return input.Tap(input.Keyboard.qKey);
+            yield return Wait.Until(() => UseCaseGame.IsMenuOpen && FocusedName == ITEM, 5f, "the party menu opened on Item");
+            yield return MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedName == EQUIP, "the cursor reached Equip");
+            yield return SubmitUntil(() => FocusedMember >= 0, "Equip chosen, the cursor on the party");
+            yield return MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedMember == place, "the cursor reached the member");
+            yield return SubmitUntil(() => FocusedEquipSlot >= 0, "the Equip menu opened on its slots");
+        }
+
+        /// <summary>The cursor moved to one of the Equip menu's slots, from another: the slots are a column.</summary>
+        internal static IEnumerator FocusEquipSlot(int slot)
+        {
+            NavigationMoveEvent.Direction direction = FocusedEquipSlot < slot ? NavigationMoveEvent.Direction.Down : NavigationMoveEvent.Direction.Up;
+
+            yield return MoveUntil(direction, () => FocusedEquipSlot == slot, "the cursor reached the slot");
+        }
+
+        /// <summary>The slot with the cursor chosen, and the cursor moved down its list to a row of what it could take.</summary>
+        internal static IEnumerator FocusEquipCandidate(int row)
+        {
+            yield return SubmitUntil(() => FocusedPieceRow >= 0, "the slot chosen, the cursor on its list");
+            yield return MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedPieceRow == row, "the cursor reached the piece");
         }
 
         /// <summary>

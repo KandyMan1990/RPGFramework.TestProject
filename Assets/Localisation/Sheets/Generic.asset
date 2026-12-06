@@ -26,3 +26,5 @@ MonoBehaviour:
   - Generic/Hp
   - Generic/Exp
   - Generic/Mp
+  - Generic/Attack
+  - Generic/Defence
