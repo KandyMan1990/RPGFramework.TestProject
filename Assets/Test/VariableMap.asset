@@ -1074,4 +1074,15 @@ MonoBehaviour:
       m_Field: Count
       m_FieldIndex: 0
       m_Value: 1
-  m_LastVariableId: 64
+  - m_Id: 65
+    m_Name: MessageWindowSeconds
+    m_Bank: 1
+    m_Width: 9
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 72
+    m_Description: 'The seconds a dialogue window takes to open, and to close. Only its default is used: the game''s own, zero for at once'
+    m_DefaultValue: 1048576000
+    m_ElementDefaults: []
+  m_LastVariableId: 65
