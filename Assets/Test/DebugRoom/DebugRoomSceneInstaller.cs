@@ -1,6 +1,5 @@
 using RPGFramework.Battle.Databases;
 using RPGFramework.Battle.SharedTypes;
-using RPGFramework.DebugRoom.SharedTypes;
 using RPGFramework.DI;
 using RPGFramework.Field;
 using RPGFramework.Field.SharedTypes;

@@ -1,8 +1,6 @@
 using System.Collections;
 using NUnit.Framework;
-using RPGFramework.Field;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.TestTools;
 
 namespace Test.PlayModeTests.SystemAndModules

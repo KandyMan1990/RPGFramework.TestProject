@@ -1,8 +1,6 @@
 using System.Collections;
 using NUnit.Framework;
-using UnityEngine.InputSystem;
 using UnityEngine.TestTools;
-using UnityEngine.UIElements;
 
 namespace Test.PlayModeTests.Windows
 {

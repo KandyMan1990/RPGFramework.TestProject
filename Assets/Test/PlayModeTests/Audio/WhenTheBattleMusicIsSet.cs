@@ -1,7 +1,6 @@
 using System.Collections;
 using NUnit.Framework;
 using RPGFramework.Hashing;
-using UnityEngine;
 using UnityEngine.TestTools;
 
 namespace Test.PlayModeTests.Audio
