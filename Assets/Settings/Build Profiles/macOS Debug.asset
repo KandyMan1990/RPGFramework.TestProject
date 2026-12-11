@@ -18,8 +18,7 @@ MonoBehaviour:
   m_PlatformId: 0d2129357eac403d8b359c2dcbf82502
   m_PlatformBuildProfile:
     rid: 5592760968009482332
-  m_ActivePlatformGuid: 
-  m_AdditionalPlatformBuildSettings: []
+  m_SelectedPlatformGuid: 
   m_OverrideGlobalSceneList: 1
   m_Scenes:
   - m_enabled: 1
@@ -52,7 +51,7 @@ MonoBehaviour:
     - rid: 5592760968009482332
       type: {class: OSXStandaloneBuildProfile, ns: UnityEditor.OSXStandalone, asm: UnityEditor.OSXStandalone.Extensions}
       data:
-        m_Development: 0
+        m_Development: 1
         m_ConnectProfiler: 0
         m_BuildWithDeepProfilingSupport: 0
         m_BuildWithCodeCoverage: 0
