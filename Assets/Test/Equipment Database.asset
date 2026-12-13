@@ -46,32 +46,44 @@ MonoBehaviour:
     m_NameKey: Equipment/BronzeSword
     m_DescriptionKey: Equipment/BronzeSwordHelp
     m_Kind: Sword
+    m_Price: 180
+    m_SellPrice: 90
     m_WornBy:
     - TestCharacterSquall
   - m_Name: IronSword
     m_NameKey: Equipment/IronSword
     m_DescriptionKey: Equipment/IronSwordHelp
     m_Kind: Sword
+    m_Price: 900
+    m_SellPrice: 450
     m_WornBy:
     - TestCharacterSquall
   - m_Name: OakRod
     m_NameKey: Equipment/OakRod
     m_DescriptionKey: Equipment/OakRodHelp
     m_Kind: Rod
+    m_Price: 360
+    m_SellPrice: 180
     m_WornBy:
     - TestCharacterQuistis
   - m_Name: LeatherVest
     m_NameKey: Equipment/LeatherVest
     m_DescriptionKey: Equipment/LeatherVestHelp
     m_Kind: Armour
+    m_Price: 220
+    m_SellPrice: 110
     m_WornBy: []
   - m_Name: ChainMail
     m_NameKey: Equipment/ChainMail
     m_DescriptionKey: Equipment/ChainMailHelp
     m_Kind: Armour
+    m_Price: 1250
+    m_SellPrice: 625
     m_WornBy: []
   - m_Name: Charm
     m_NameKey: Equipment/Charm
     m_DescriptionKey: Equipment/CharmHelp
     m_Kind: Accessory
+    m_Price: 520
+    m_SellPrice: 260
     m_WornBy: []

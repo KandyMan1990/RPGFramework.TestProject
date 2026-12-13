@@ -57,6 +57,8 @@ MonoBehaviour:
     m_NameKey: Items/Potion
     m_DescriptionKey: Items/PotionHelp
     m_Kind: Recovery
+    m_Price: 40
+    m_SellPrice: 20
     m_UsableInMenu: 1
     m_UsableInBattle: 1
     m_Effect: Heal
@@ -72,6 +74,8 @@ MonoBehaviour:
     m_NameKey: Items/Antidote
     m_DescriptionKey: Items/AntidoteHelp
     m_Kind: Recovery
+    m_Price: 60
+    m_SellPrice: 30
     m_UsableInMenu: 0
     m_UsableInBattle: 1
     m_Effect: 
@@ -87,6 +91,8 @@ MonoBehaviour:
     m_NameKey: Items/Salts
     m_DescriptionKey: Items/SaltsHelp
     m_Kind: Recovery
+    m_Price: 240
+    m_SellPrice: 120
     m_UsableInMenu: 1
     m_UsableInBattle: 1
     m_Effect: Revive
@@ -102,6 +108,8 @@ MonoBehaviour:
     m_NameKey: Items/Tent
     m_DescriptionKey: Items/TentHelp
     m_Kind: Camp
+    m_Price: 1500
+    m_SellPrice: 750
     m_UsableInMenu: 1
     m_UsableInBattle: 0
     m_Effect: Camp
@@ -117,6 +125,8 @@ MonoBehaviour:
     m_NameKey: Items/GateKey
     m_DescriptionKey: Items/GateKeyHelp
     m_Kind: Key
+    m_Price: 0
+    m_SellPrice: 0
     m_UsableInMenu: 0
     m_UsableInBattle: 0
     m_Effect: 
@@ -132,6 +142,8 @@ MonoBehaviour:
     m_NameKey: Items/CellarKey
     m_DescriptionKey: Items/CellarKeyHelp
     m_Kind: Key
+    m_Price: 0
+    m_SellPrice: 0
     m_UsableInMenu: 0
     m_UsableInBattle: 0
     m_Effect: 
@@ -147,6 +159,8 @@ MonoBehaviour:
     m_NameKey: Items/OldLetter
     m_DescriptionKey: Items/OldLetterHelp
     m_Kind: Key
+    m_Price: 0
+    m_SellPrice: 0
     m_UsableInMenu: 0
     m_UsableInBattle: 0
     m_Effect: 
@@ -162,6 +176,8 @@ MonoBehaviour:
     m_NameKey: Items/Horn
     m_DescriptionKey: Items/HornHelp
     m_Kind: Key
+    m_Price: 0
+    m_SellPrice: 0
     m_UsableInMenu: 1
     m_UsableInBattle: 0
     m_Effect: Battle

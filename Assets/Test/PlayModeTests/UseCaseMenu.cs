@@ -4,6 +4,7 @@ using System.Text;
 using NUnit.Framework;
 using RPGFramework.Menu.UI;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.UIElements;
 
@@ -28,6 +29,9 @@ namespace Test.PlayModeTests
         private const string ITEMS  = "Items";
         private const string SPELLS = "Spells";
         private const string PIECES = "Pieces";
+
+        // The party menu's and the Shop menu's money.
+        private const string MONEY_LABEL = "MoneyLabel";
 
         // The element the Equip menu makes its slots in.
         private const string SLOTS = "Slots";
@@ -92,21 +96,7 @@ namespace Test.PlayModeTests
         internal static int FocusedPieceRow => FocusedRowOf(PIECES);
 
         /// <summary>How many rows the Equip menu lists for the slot the list is for.</summary>
-        internal static int ListedPieces
-        {
-            get
-            {
-                VisualElement rows  = FindList(PIECES).contentContainer;
-                int           count = 0;
-
-                while (count < rows.childCount && rows[count].focusable)
-                {
-                    count++;
-                }
-
-                return count;
-            }
-        }
+        internal static int ListedPieces => ListedRowsOf(PIECES);
 
         /// <summary>The element showing a field of the chosen member as a piece tried on would make it; null with none.</summary>
         internal static PartyMemberNumberChange ShownChange(string field)
@@ -162,7 +152,8 @@ namespace Test.PlayModeTests
             }
         }
 
-        private static int FocusedRowOf(string listName)
+        /// <summary>The row of a menu's list with the cursor, counted from the top of the list; -1 off it.</summary>
+        internal static int FocusedRowOf(string listName)
         {
             VisualElement focused = Focused();
             ScrollView    list    = focused?.GetFirstAncestorOfType<ScrollView>();
@@ -170,17 +161,54 @@ namespace Test.PlayModeTests
             return list != null && list.name == listName ? list.contentContainer.IndexOf(focused) : -1;
         }
 
-        private static ScrollView FindList(string listName)
+        /// <summary>How many rows of a menu's list hold something, as those alone take the cursor.</summary>
+        internal static int ListedRowsOf(string listName)
+        {
+            VisualElement rows  = FindList(listName).contentContainer;
+            int           count = 0;
+
+            while (count < rows.childCount && rows[count].focusable)
+            {
+                count++;
+            }
+
+            return count;
+        }
+
+        internal static ScrollView FindList(string listName) => Find<ScrollView>(listName);
+
+        /// <summary>The money the menu shows, the party menu's or a shop's, whatever its digits are grouped by.</summary>
+        internal static uint ShownMoney => ShownNumber(MONEY_LABEL);
+
+        /// <summary>The whole number a label shows, whatever its digits are grouped by.</summary>
+        internal static uint ShownNumber(string labelName)
+        {
+            string text   = Find<Label>(labelName).text;
+            uint   number = 0;
+
+            for (int i = 0; i < text.Length; i++)
+            {
+                if (text[i] >= '0' && text[i] <= '9')
+                {
+                    number = number * 10 + (uint)(text[i] - '0');
+                }
+            }
+
+            return number;
+        }
+
+        // The open menu's element of a type and a name; null where it has none.
+        private static T Find<T>(string name) where T : VisualElement
         {
             UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
 
             for (int i = 0; i < documents.Length; i++)
             {
-                ScrollView list = documents[i].rootVisualElement?.Q<ScrollView>(listName);
+                T element = documents[i].rootVisualElement?.Q<T>(name);
 
-                if (list != null)
+                if (element != null)
                 {
-                    return list;
+                    return element;
                 }
             }
 
@@ -259,11 +287,23 @@ namespace Test.PlayModeTests
             }
         }
 
+        /// <summary>
+        /// The party menu opened over the field, once its first entry has the cursor. A field takes the player's input again
+        /// as a menu over it closes, but drops Menu until the screen has faded back in, so a tap is sent again until the
+        /// field gives its input up.
+        /// </summary>
+        internal static IEnumerator OpenPartyMenu(UseCaseInput input)
+        {
+            InputAction confirm = UseCaseGame.Action(UseCaseProject.CONFIRM);
+
+            yield return TapUntil(input, input.Keyboard.qKey, () => !confirm.enabled, "the field took Menu");
+            yield return Wait.Until(() => UseCaseGame.IsMenuOpen && FocusedName == ITEM, 5f, "the party menu opened on Item");
+        }
+
         /// <summary>The party menu opened over the field and Item chosen, once the Item menu's list has the cursor.</summary>
         internal static IEnumerator OpenItemMenu(UseCaseInput input)
         {
-            yield return input.Tap(input.Keyboard.qKey);
-            yield return Wait.Until(() => UseCaseGame.IsMenuOpen && FocusedName == ITEM, 5f, "the party menu opened on Item");
+            yield return OpenPartyMenu(input);
             yield return SubmitUntil(() => FocusedItemRow >= 0, "the Item menu opened on its list");
         }
 
@@ -273,8 +313,7 @@ namespace Test.PlayModeTests
         /// </summary>
         internal static IEnumerator OpenMagicMenu(UseCaseInput input, int place)
         {
-            yield return input.Tap(input.Keyboard.qKey);
-            yield return Wait.Until(() => UseCaseGame.IsMenuOpen && FocusedName == ITEM, 5f, "the party menu opened on Item");
+            yield return OpenPartyMenu(input);
             yield return MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedName == MAGIC, "the cursor reached Magic");
             yield return SubmitUntil(() => FocusedMember >= 0, "Magic chosen, the cursor on the party");
             yield return MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedMember == place, "the cursor reached the caster");
@@ -287,8 +326,7 @@ namespace Test.PlayModeTests
         /// </summary>
         internal static IEnumerator OpenEquipMenu(UseCaseInput input, int place)
         {
-            yield return input.Tap(input.Keyboard.qKey);
-            yield return Wait.Until(() => UseCaseGame.IsMenuOpen && FocusedName == ITEM, 5f, "the party menu opened on Item");
+            yield return OpenPartyMenu(input);
             yield return MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedName == EQUIP, "the cursor reached Equip");
             yield return SubmitUntil(() => FocusedMember >= 0, "Equip chosen, the cursor on the party");
             yield return MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedMember == place, "the cursor reached the member");
@@ -310,25 +348,28 @@ namespace Test.PlayModeTests
             yield return MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedPieceRow == row, "the cursor reached the piece");
         }
 
+        /// <summary>The cursor moved down the Magic menu's list to a row.</summary>
+        internal static IEnumerator FocusSpellRow(int row) => FocusRowOf(SPELLS, row);
+
         /// <summary>
-        /// The cursor moved down the Magic menu's list to a row: down wraps within a page, so where it comes back to the
-        /// page's first row, right takes it to the next page's.
+        /// The cursor moved down a menu's list to a row: down wraps within a page, so where it comes back to the page's
+        /// first row, right takes it to the next page's.
         /// </summary>
-        internal static IEnumerator FocusSpellRow(int row)
+        internal static IEnumerator FocusRowOf(string listName, int row)
         {
             float end = Time.realtimeSinceStartup + 10f;
 
-            while (FocusedSpellRow != row)
+            while (FocusedRowOf(listName) != row)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "the cursor reached the spell's row");
+                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), $"the cursor reached row {row}");
 
-                int from = FocusedSpellRow;
+                int from = FocusedRowOf(listName);
 
                 Move(NavigationMoveEvent.Direction.Down);
 
                 yield return Wait.Seconds(0.3f);
 
-                if (FocusedSpellRow < from)
+                if (FocusedRowOf(listName) < from)
                 {
                     Move(NavigationMoveEvent.Direction.Right);
 

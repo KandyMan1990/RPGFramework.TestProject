@@ -25,6 +25,8 @@ MonoBehaviour:
   - m_Name: Mend
     m_NameKey: Spells/Mend
     m_DescriptionKey: Spells/MendHelp
+    m_Price: 20
+    m_SellPrice: 0
     m_UsableInMenu: 1
     m_UsableInBattle: 1
     m_Effect: Heal
@@ -39,6 +41,8 @@ MonoBehaviour:
   - m_Name: Soothe
     m_NameKey: Spells/Soothe
     m_DescriptionKey: Spells/SootheHelp
+    m_Price: 70
+    m_SellPrice: 0
     m_UsableInMenu: 1
     m_UsableInBattle: 1
     m_Effect: Heal
@@ -53,6 +57,8 @@ MonoBehaviour:
   - m_Name: Ember
     m_NameKey: Spells/Ember
     m_DescriptionKey: Spells/EmberHelp
+    m_Price: 45
+    m_SellPrice: 0
     m_UsableInMenu: 0
     m_UsableInBattle: 1
     m_Effect: 

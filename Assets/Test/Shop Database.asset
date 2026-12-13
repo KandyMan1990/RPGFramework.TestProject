@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c4978e39086845679aad0ce103d3aae, type: 3}
+  m_Name: Shop Database
+  m_EditorClassIdentifier: RPGFramework.Core.Editor::RPGFramework.Core.Editor.ShopDatabaseAsset
+  m_TradeSound: 3050062012289639731
+  m_Shops:
+  - m_Name: GeneralStore
+    m_NameKey: Shops/GeneralStore
+    m_Wares:
+    - m_Source: Items
+      m_Name: Potion
+      m_ShownWhen: []
+    - m_Source: Items
+      m_Name: Antidote
+      m_ShownWhen: []
+    - m_Source: Items
+      m_Name: Salts
+      m_ShownWhen: []
+    - m_Source: Items
+      m_Name: Tent
+      m_ShownWhen:
+      - RareWares
+  - m_Name: Armoury
+    m_NameKey: Shops/Armoury
+    m_Wares:
+    - m_Source: Equipment
+      m_Name: BronzeSword
+      m_ShownWhen: []
+    - m_Source: Equipment
+      m_Name: IronSword
+      m_ShownWhen: []
+    - m_Source: Equipment
+      m_Name: OakRod
+      m_ShownWhen: []
+    - m_Source: Equipment
+      m_Name: LeatherVest
+      m_ShownWhen: []
+    - m_Source: Equipment
+      m_Name: ChainMail
+      m_ShownWhen: []
+    - m_Source: Equipment
+      m_Name: Charm
+      m_ShownWhen: []
+  - m_Name: MagicShop
+    m_NameKey: Shops/MagicShop
+    m_Wares:
+    - m_Source: Spells
+      m_Name: Mend
+      m_ShownWhen: []
+    - m_Source: Spells
+      m_Name: Soothe
+      m_ShownWhen: []
+    - m_Source: Spells
+      m_Name: Ember
+      m_ShownWhen: []
+    - m_Source: Items
+      m_Name: Potion
+      m_ShownWhen: []
