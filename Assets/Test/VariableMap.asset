@@ -436,9 +436,14 @@ MonoBehaviour:
       m_Width: 4
       m_Count: 1
       m_DefaultValue: 1
-    m_LastFieldId: 11
+    - m_Id: 12
+      m_Name: Locked
+      m_Width: 0
+      m_Count: 1
+      m_DefaultValue: 0
+    m_LastFieldId: 12
     m_Offset: 96
-    m_Description: 'Every playable character, a record each: who it is, whether they have joined, and the test project''s own Level, Hp, MaxHp and Exp, which its save slot and Status menu show, and its spells by place, Spell and Stock, which its Magic menu lists, and Attack and Defence, which its equipment gives and its Equip menu shows. The first three start in the party'
+    m_Description: 'Every playable character, a record each: who it is, whether they have joined, whether party select keeps them where they are, the leader from a new game, and the test project''s own Level, Hp, MaxHp and Exp, which its save slot and Status menu show, and its spells by place, Spell and Stock, which its Magic menu lists, and Attack and Defence, which its equipment gives and its Equip menu shows. The first three start in the party'
     m_DefaultValue: 0
     m_ElementDefaults:
     - m_Index: 0
@@ -577,6 +582,10 @@ MonoBehaviour:
       m_Field: Defence
       m_FieldIndex: 0
       m_Value: 4
+    - m_Index: 0
+      m_Field: Locked
+      m_FieldIndex: 0
+      m_Value: 1
   - m_Id: 31
     m_Name: CountdownX
     m_Bank: 0
@@ -1092,7 +1101,7 @@ MonoBehaviour:
     m_Count: 1
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 4490
+    m_Offset: 4503
     m_Description: 'Whether the general store sells what it keeps for a chapter reached: its Tent'
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -1103,8 +1112,30 @@ MonoBehaviour:
     m_Count: 1
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 4491
+    m_Offset: 4504
     m_Description: Whether shops sell at half price, as the game's shop provider decides
     m_DefaultValue: 0
     m_ElementDefaults: []
-  m_LastVariableId: 67
+  - m_Id: 68
+    m_Name: PartySelectEnabled
+    m_Bank: 1
+    m_Width: 0
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 67
+    m_Description: 'Whether the party menu offers party select. Its default is the game''s policy: false to change the party only where a script allows it, true to change it anywhere'
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  - m_Id: 69
+    m_Name: PartyMayBeShort
+    m_Bank: 1
+    m_Width: 0
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 76
+    m_Description: 'Whether party select may be left with a slot empty that a member out of the party could fill. Only its default is used: the game''s policy, false to fill the party as far as its members allow'
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 69

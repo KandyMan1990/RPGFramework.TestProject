@@ -12,6 +12,8 @@ namespace Test.PlayModeTests
 
         internal static ulong Unjoined => Fnv1a64.Hash(UseCaseProject.UNJOINED_CHARACTER);
 
+        internal static ulong Reserve => Fnv1a64.Hash(UseCaseProject.RESERVE_CHARACTER);
+
         internal static int SlotOf(ulong character) => Store.FindSlot(character);
 
         internal static bool IsSlotEmpty(int slot) => Store.GetRecordInSlot(slot) < 0;

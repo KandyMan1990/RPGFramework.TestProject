@@ -197,6 +197,35 @@ namespace Test.PlayModeTests
             return number;
         }
 
+        /// <summary>The open menu's entry running a command or opening a menu, by that name; null where it has none.</summary>
+        internal static MenuEntry FindEntry(string name)
+        {
+            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+
+            for (int i = 0; i < documents.Length; i++)
+            {
+                List<MenuEntry> entries = documents[i].rootVisualElement?.Query<MenuEntry>().ToList();
+
+                for (int e = 0; entries != null && e < entries.Count; e++)
+                {
+                    if (entries[e].Opens == name || entries[e].Command == name)
+                    {
+                        return entries[e];
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>Every element of a type in the open menu's element of a name, as a layout's root is named.</summary>
+        internal static List<T> FindAll<T>(string name) where T : VisualElement
+        {
+            VisualElement root = Find<VisualElement>(name);
+
+            return root != null ? root.Query<T>().ToList() : new List<T>();
+        }
+
         // The open menu's element of a type and a name; null where it has none.
         private static T Find<T>(string name) where T : VisualElement
         {

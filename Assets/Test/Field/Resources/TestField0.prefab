@@ -973,11 +973,15 @@ MonoBehaviour:
       m_Name: 
       m_Text: 'SAVE_ACCESSIBILITY true
 
+        PARTY_SELECT_ACCESSIBILITY true
+
         RETURN'
       m_Slot: 0
     - m_Type: 4
       m_Name: 
       m_Text: 'SAVE_ACCESSIBILITY false
+
+        PARTY_SELECT_ACCESSIBILITY false
 
         RETURN'
       m_Slot: 0
