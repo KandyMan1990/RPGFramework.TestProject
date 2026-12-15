@@ -1138,4 +1138,25 @@ MonoBehaviour:
     m_Description: 'Whether party select may be left with a slot empty that a member out of the party could fill. Only its default is used: the game''s policy, false to fill the party as far as its members allow'
     m_DefaultValue: 0
     m_ElementDefaults: []
-  m_LastVariableId: 69
+  - m_Id: 70
+    m_Name: ChosenNames
+    m_Bank: 0
+    m_Width: 0
+    m_Count: 8
+    m_Fields:
+    - m_Id: 1
+      m_Name: Character
+      m_Width: 8
+      m_Count: 1
+      m_DefaultValue: 0
+    - m_Id: 2
+      m_Name: Name
+      m_Width: 2
+      m_Count: 27
+      m_DefaultValue: 0
+    m_LastFieldId: 2
+    m_Offset: 4512
+    m_Description: 'The names the player chose, a record each: whose, as their name''s hash, zero for a free record, and the name, as UTF-8 text. Its count is how many the game lets the player name, and its name''s count the most bytes one can take. Its defaults are not used'
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 70

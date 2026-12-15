@@ -909,7 +909,7 @@
                 {
                     "name": "",
                     "id": "0227f0c1-1a30-4743-a482-f541066b2fcb",
-                    "path": "<Keyboard>/backspace",
+                    "path": "<Keyboard>/0",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -920,7 +920,7 @@
                 {
                     "name": "",
                     "id": "ecbb5e06-d83e-4ede-bb51-629e852dce20",
-                    "path": "<Keyboard>/backspace",
+                    "path": "<Keyboard>/0",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -931,7 +931,7 @@
                 {
                     "name": "",
                     "id": "700024a3-e4fa-47dd-abf4-54cf5c40afa7",
-                    "path": "<Keyboard>/backspace",
+                    "path": "<Keyboard>/0",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -942,7 +942,7 @@
                 {
                     "name": "",
                     "id": "640c1a84-5856-48cd-8e80-cecdf3cd9154",
-                    "path": "<Keyboard>/backspace",
+                    "path": "<Keyboard>/0",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -953,7 +953,7 @@
                 {
                     "name": "",
                     "id": "90cc8570-4e26-42c8-ad0a-9957bddf8f87",
-                    "path": "<Keyboard>/backspace",
+                    "path": "<Keyboard>/0",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
