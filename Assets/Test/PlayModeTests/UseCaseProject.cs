@@ -41,6 +41,9 @@ namespace Test.PlayModeTests
         internal const bool   LOCKED_IN_RESERVE = false;
         internal const int    LOCKED_PLACE      = 1;
 
+        // UseCaseNameEntry's pet, whom the Character Database has and the roster does not.
+        internal const string PET = "TestPet";
+
         // Which way an entity faces, as GET_ENTITY_DIRECTION reads it: a 2D turn is anticlockwise from up the screen.
         internal const float FACING_RIGHT  = 90f;
         internal const float MARKER_FACING = 90f;
@@ -52,6 +55,9 @@ namespace Test.PlayModeTests
 
         // Whether the Item menu lists key items apart, under an entry of their own after Sort.
         internal static bool KeyItemsApart => true;
+
+        // Whether UseCaseNameEntry names a pet, PET, before the first character.
+        internal static bool NamesAPet => true;
 
         // Where UseCaseScrollToPoint scrolls the view.
         internal static Vector3 ScrollPoint => new Vector3(-2f, 0f, 7f);
