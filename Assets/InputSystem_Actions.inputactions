@@ -67,6 +67,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Finish",
+                    "type": "Button",
+                    "id": "a89f2b82-6d14-424f-a12c-c894791d29b9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Point",
                     "type": "PassThrough",
                     "id": "32b35790-4ed0-4e9a-aa41-69ac6d629449",
@@ -498,6 +508,28 @@
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "NextMember",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "11efe62f-3717-4c1d-9634-15e496d86ad5",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "Finish",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4ee46482-1105-402a-917d-5b4621a9fe31",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "Finish",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
