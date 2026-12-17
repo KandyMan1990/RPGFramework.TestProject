@@ -120,8 +120,6 @@ namespace Test
             container.BindSingleton<IEquipmentProvider, TestEquipmentProvider>();
             container.BindSingleton<IGoodsProviderDatabase, TestGoodsProviderDatabase>();
             container.BindSingleton<IShopProvider, TestShopProvider>();
-
-            container.BindSingleton<ISceneDatabase, SceneDatabase>();
         }
 
         public override Task Bootstrap(IDIResolver resolver)

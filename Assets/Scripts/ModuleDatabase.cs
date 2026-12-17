@@ -17,19 +17,19 @@ namespace Test
 {
     internal sealed class ModuleDatabase : IModuleDatabase
     {
-        Type IModuleDatabase.GetModuleType(byte moduleId)
+        ModuleDefinition IModuleDatabase.GetModule(byte moduleId)
         {
             return moduleId switch
                    {
-                       FieldConstants.MODULE_ID        => typeof(IFieldModule),
-                       MenuConstants.MODULE_ID         => typeof(IMenuModule),
-                       BattleConstants.MODULE_ID       => typeof(IBattleModule),
-                       //ModuleID.World => typeof(IWorldModule),
-                       SplashScreenConstants.MODULE_ID => typeof(ISplashScreenModule),
+                       FieldConstants.MODULE_ID        => new ModuleDefinition(typeof(IFieldModule), "FieldModule"),
+                       MenuConstants.MODULE_ID         => new ModuleDefinition(typeof(IMenuModule), "MenuModule"),
+                       BattleConstants.MODULE_ID       => new ModuleDefinition(typeof(IBattleModule), "BattleModule"),
+                       //ModuleID.World => new ModuleDefinition(typeof(IWorldModule), "WorldModule"),
+                       SplashScreenConstants.MODULE_ID => new ModuleDefinition(typeof(ISplashScreenModule), "SplashScreenModule"),
 #if ENABLE_RPG_FRAMEWORK_DEBUG
-                       DebugRoomConstants.MODULE_ID    => typeof(IDebugRoomModule),
+                       DebugRoomConstants.MODULE_ID    => new ModuleDefinition(typeof(IDebugRoomModule), "DebugRoomModule"),
 #endif
-                       _                               => throw new InvalidOperationException($"{nameof(IModuleDatabase)}::{nameof(IModuleDatabase.GetModuleType)} Unknown module id {moduleId}")
+                       _                               => throw new InvalidOperationException($"{nameof(IModuleDatabase)}::{nameof(IModuleDatabase.GetModule)} Unknown module id {moduleId}")
                    };
         }
     }
