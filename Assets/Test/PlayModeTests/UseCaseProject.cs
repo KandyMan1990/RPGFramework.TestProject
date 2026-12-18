@@ -30,6 +30,12 @@ namespace Test.PlayModeTests
         internal const string UNJOINED_CHARACTER = "TestCharacterSelphie";
         internal const string ITEM_COUNT         = "TestItemCount";
 
+        // UseCaseCodex's entry, the element of its category's array it keeps its state in, and where the script reads it.
+        internal const string CODEX_ENTRY   = "OldLetter";
+        internal const string CODEX_ARRAY   = "CodexQuests";
+        internal const int    CODEX_ELEMENT = 0;
+        internal const string CODEX_STATE   = "TestCodexState";
+
         // UseCaseItemUse's member out of the party: the unjoined character, roster record 3, joined and shown fourth among
         // the Item menu's members.
         internal const int RESERVE_RECORD = 3;

@@ -1192,4 +1192,15 @@ MonoBehaviour:
     m_Description: 'The bestiary''s entries'' states, an element each: 1 met, 2 beaten (the codex)'
     m_DefaultValue: 0
     m_ElementDefaults: []
-  m_LastVariableId: 73
+  - m_Id: 74
+    m_Name: TestCodexState
+    m_Bank: 1
+    m_Width: 2
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 77
+    m_Description: Where the codex's use case reads back the state it set
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 74

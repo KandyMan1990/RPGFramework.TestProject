@@ -104,6 +104,14 @@ namespace Test.PlayModeTests
             return Resolve<IMemoryService>().ReadByte(definition.Bank, (ushort)definition.Offset);
         }
 
+        /// <summary>One element of an array, as a script names it <c>$CodexQuests[0]</c>.</summary>
+        internal static byte ReadByte(string variable, int element)
+        {
+            VariableDefinition definition = Find(variable);
+
+            return Resolve<IMemoryService>().ReadByte(definition.Bank, (ushort)definition.GetElementOffset(element));
+        }
+
         internal static ushort ReadUshort(string variable)
         {
             VariableDefinition definition = Find(variable);
