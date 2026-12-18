@@ -32,3 +32,5 @@ MonoBehaviour:
   - PartyMenu/EquipHelp
   - PartyMenu/PartySelect
   - PartyMenu/PartySelectHelp
+  - PartyMenu/Codex
+  - PartyMenu/CodexHelp
