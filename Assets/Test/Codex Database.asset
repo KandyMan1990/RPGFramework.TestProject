@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dca7bf4fcb86045dcac471a962aaea6f, type: 3}
+  m_Name: Codex Database
+  m_EditorClassIdentifier: RPGFramework.Core.Editor::RPGFramework.Core.Editor.CodexDatabaseAsset
+  m_Categories:
+  - m_Name: Journal
+    m_Array: CodexJournal
+    m_StateKeys: []
+    m_NextElement: 2
+  - m_Name: Quests
+    m_Array: CodexQuests
+    m_StateKeys:
+    - Quests/Started
+    - Quests/Done
+    - Quests/Failed
+    m_NextElement: 1
+  - m_Name: Bestiary
+    m_Array: CodexBestiary
+    m_StateKeys: []
+    m_NextElement: 3
+  m_Entries:
+  - m_Name: Arrival
+    m_Category: Journal
+    m_Element: 0
+    m_TitleKey: Journal/Arrival
+    m_Picture: {fileID: 0}
+    m_ListedFrom: 1
+    m_Paragraphs:
+    - m_TextKey: Journal/ArrivalText
+      m_From: 0
+      m_To: 0
+  - m_Name: Cellar
+    m_Category: Journal
+    m_Element: 1
+    m_TitleKey: Journal/Cellar
+    m_Picture: {fileID: 0}
+    m_ListedFrom: 1
+    m_Paragraphs:
+    - m_TextKey: Journal/CellarText
+      m_From: 0
+      m_To: 0
+    - m_TextKey: Journal/CellarMore
+      m_From: 2
+      m_To: 0
+  - m_Name: OldLetter
+    m_Category: Quests
+    m_Element: 0
+    m_TitleKey: Quests/OldLetter
+    m_Picture: {fileID: 0}
+    m_ListedFrom: 1
+    m_Paragraphs:
+    - m_TextKey: Quests/OldLetterStarted
+      m_From: 1
+      m_To: 1
+    - m_TextKey: Quests/OldLetterDone
+      m_From: 2
+      m_To: 2
+    - m_TextKey: Quests/OldLetterFailed
+      m_From: 3
+      m_To: 3
+  - m_Name: Slime
+    m_Category: Bestiary
+    m_Element: 0
+    m_TitleKey: Bestiary/Slime
+    m_Picture: {fileID: 21300000, guid: e61021e1ca6644b1dacf828fa7ea894d, type: 3}
+    m_ListedFrom: 1
+    m_Paragraphs:
+    - m_TextKey: Bestiary/SlimeText
+      m_From: 0
+      m_To: 0
+    - m_TextKey: Bestiary/SlimeBeaten
+      m_From: 2
+      m_To: 0
+  - m_Name: Wolf
+    m_Category: Bestiary
+    m_Element: 1
+    m_TitleKey: Bestiary/Wolf
+    m_Picture: {fileID: 0}
+    m_ListedFrom: 1
+    m_Paragraphs:
+    - m_TextKey: Bestiary/WolfText
+      m_From: 0
+      m_To: 0
+    - m_TextKey: Bestiary/WolfBeaten
+      m_From: 2
+      m_To: 0
+  - m_Name: Bandit
+    m_Category: Bestiary
+    m_Element: 2
+    m_TitleKey: Bestiary/Bandit
+    m_Picture: {fileID: 0}
+    m_ListedFrom: 1
+    m_Paragraphs:
+    - m_TextKey: Bestiary/BanditText
+      m_From: 0
+      m_To: 0
+    - m_TextKey: Bestiary/BanditBeaten
+      m_From: 2
+      m_To: 0

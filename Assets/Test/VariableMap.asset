@@ -1159,4 +1159,37 @@ MonoBehaviour:
     m_Description: 'The names the player chose, a record each: whose, as their name''s hash, zero for a free record, and the name, as UTF-8 text. Its count is how many the game lets the player name, and its name''s count the most bytes one can take. Its defaults are not used'
     m_DefaultValue: 0
     m_ElementDefaults: []
-  m_LastVariableId: 70
+  - m_Id: 71
+    m_Name: CodexJournal
+    m_Bank: 0
+    m_Width: 2
+    m_Count: 16
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 4792
+    m_Description: The journal's entries' states, an element each (the codex)
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  - m_Id: 72
+    m_Name: CodexQuests
+    m_Bank: 0
+    m_Width: 2
+    m_Count: 16
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 4808
+    m_Description: 'The quests'' states, an element each: 1 started, 2 done, 3 failed (the codex)'
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  - m_Id: 73
+    m_Name: CodexBestiary
+    m_Bank: 0
+    m_Width: 2
+    m_Count: 32
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 4824
+    m_Description: 'The bestiary''s entries'' states, an element each: 1 met, 2 beaten (the codex)'
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 73
