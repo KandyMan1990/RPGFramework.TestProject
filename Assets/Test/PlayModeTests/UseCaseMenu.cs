@@ -20,15 +20,17 @@ namespace Test.PlayModeTests
         internal const string NEW_GAME  = "NewGame";
         internal const string LOAD_GAME = "Load";
 
-        // The party menu's entries opening the Item, Magic and Equip menus, by the menus they open, and the menus' lists,
-        // by their names.
+        // The party menu's entries opening the Item, Magic, Equip and Codex menus, by the menus they open, and the menus'
+        // lists, by their names.
         internal const string ITEM  = "Item";
         internal const string MAGIC = "Magic";
         internal const string EQUIP = "Equip";
+        internal const string CODEX = "Codex";
 
-        private const string ITEMS  = "Items";
-        private const string SPELLS = "Spells";
-        private const string PIECES = "Pieces";
+        private const string ITEMS   = "Items";
+        private const string SPELLS  = "Spells";
+        private const string PIECES  = "Pieces";
+        private const string ENTRIES = "Codex";
 
         // The party menu's and the Shop menu's money.
         private const string MONEY_LABEL = "MoneyLabel";
@@ -97,6 +99,45 @@ namespace Test.PlayModeTests
 
         /// <summary>How many rows the Equip menu lists for the slot the list is for.</summary>
         internal static int ListedPieces => ListedRowsOf(PIECES);
+
+        /// <summary>The Codex's category with the cursor, by its name; null off the categories.</summary>
+        internal static string FocusedCategory => (Focused() as CodexMenuEntry)?.Category;
+
+        /// <summary>The Codex's row with the cursor, counted from the top of its list; -1 off the list.</summary>
+        internal static int FocusedEntryRow => FocusedRowOf(ENTRIES);
+
+        /// <summary>How many rows the Codex lists for the category listed, a locked place among them.</summary>
+        internal static int ListedEntries => ListedRowsOf(ENTRIES);
+
+        /// <summary>What the state of the entry in this row of the Codex's list is called, as its slot shows it.</summary>
+        internal static string ShownState(int row) => FindList(ENTRIES).contentContainer[row].Q<CodexState>().text;
+
+        /// <summary>How many paragraphs the entry being read shows; -1 while the cursor is not on its text.</summary>
+        internal static int ShownParagraphs
+        {
+            get
+            {
+                CodexText text = Focused() as CodexText;
+
+                if (text == null)
+                {
+                    return -1;
+                }
+
+                VisualElement paragraphs = text.contentContainer;
+                int           shown      = 0;
+
+                for (int i = 0; i < paragraphs.childCount; i++)
+                {
+                    if (paragraphs[i].resolvedStyle.display != DisplayStyle.None)
+                    {
+                        shown++;
+                    }
+                }
+
+                return shown;
+            }
+        }
 
         /// <summary>The element showing a field of the chosen member as a piece tried on would make it; null with none.</summary>
         internal static PartyMemberNumberChange ShownChange(string field)
@@ -362,6 +403,25 @@ namespace Test.PlayModeTests
             yield return SubmitUntil(() => FocusedEquipSlot >= 0, "the Equip menu opened on its slots");
         }
 
+        /// <summary>
+        /// The party menu opened over the field, Codex chosen and then a category, once the category's list has the
+        /// cursor. The Codex opens on its first category, the categories a row.
+        /// </summary>
+        internal static IEnumerator OpenCodex(UseCaseInput input, string category)
+        {
+            yield return OpenPartyMenu(input);
+            yield return MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedName == CODEX, "the cursor reached Codex");
+            yield return SubmitUntil(() => FocusedCategory != null, "the Codex opened on its categories");
+            yield return MoveUntil(NavigationMoveEvent.Direction.Right, () => FocusedCategory == category, "the cursor reached the category");
+            yield return SubmitUntil(() => FocusedEntryRow >= 0, "the category listed, the cursor on its list");
+        }
+
+        /// <summary>The entry in the Codex's row with the cursor read, once the cursor is on its text.</summary>
+        internal static IEnumerator ReadEntry()
+        {
+            yield return SubmitUntil(() => ShownParagraphs >= 0, "the entry read, the cursor on its text");
+        }
+
         /// <summary>The cursor moved to one of the Equip menu's slots, from another: the slots are a column.</summary>
         internal static IEnumerator FocusEquipSlot(int slot)
         {
@@ -376,6 +436,9 @@ namespace Test.PlayModeTests
             yield return SubmitUntil(() => FocusedPieceRow >= 0, "the slot chosen, the cursor on its list");
             yield return MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedPieceRow == row, "the cursor reached the piece");
         }
+
+        /// <summary>The cursor moved down the Codex's list to a row.</summary>
+        internal static IEnumerator FocusEntryRow(int row) => FocusRowOf(ENTRIES, row);
 
         /// <summary>The cursor moved down the Magic menu's list to a row.</summary>
         internal static IEnumerator FocusSpellRow(int row) => FocusRowOf(SPELLS, row);

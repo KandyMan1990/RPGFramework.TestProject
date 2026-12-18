@@ -89,6 +89,23 @@ namespace Test.PlayModeTests
             }
         }
 
+        /// <summary>
+        /// Cancel pressed until the placeholder battle has ended, as a player would: it listens a moment after its actions
+        /// are on.
+        /// </summary>
+        internal static IEnumerator LoseBattle(UseCaseInput input)
+        {
+            float end = Time.realtimeSinceStartup + 10f;
+
+            while (Scene == BATTLE_SCENE)
+            {
+                NUnit.Framework.Assert.That(Time.realtimeSinceStartup, NUnit.Framework.Is.LessThan(end), "the battle ended within ten seconds of Cancel");
+
+                yield return input.Tap(input.Keyboard.escapeKey);
+                yield return Wait.Seconds(0.25f);
+            }
+        }
+
         /// <summary>One of the game's actions, by map and name, which a module's input adapter enables while it takes input.</summary>
         internal static InputAction Action(string path)
         {

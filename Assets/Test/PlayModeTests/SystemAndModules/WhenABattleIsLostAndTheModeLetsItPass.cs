@@ -1,6 +1,5 @@
 using System.Collections;
 using NUnit.Framework;
-using UnityEngine;
 using UnityEngine.TestTools;
 
 namespace Test.PlayModeTests.SystemAndModules
@@ -34,17 +33,7 @@ namespace Test.PlayModeTests.SystemAndModules
             yield return m_Input.Talk();
 
             yield return Wait.Until(() => UseCaseGame.Scene == UseCaseGame.BATTLE_SCENE, 10f, "the battle started");
-
-            // As a player would, until the battle takes it: it listens a moment after its actions are on.
-            float end = Time.realtimeSinceStartup + 10f;
-
-            while (UseCaseGame.Scene == UseCaseGame.BATTLE_SCENE)
-            {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "the battle ended within ten seconds of Cancel");
-
-                yield return m_Input.Tap(m_Input.Keyboard.escapeKey);
-                yield return Wait.Seconds(0.25f);
-            }
+            yield return UseCaseGame.LoseBattle(m_Input);
             yield return Wait.Until(() => UseCaseGame.Scene == UseCaseGame.FIELD_SCENE && UseCaseField.Loaded() != null, 15f, "the battle was lost and the field came back, not the title");
             yield return Wait.Until(() => UseCaseGame.ReadByte(UseCaseProject.BATTLE_RESULT) == 1, 5f, "the script read a defeat, 1");
         }
