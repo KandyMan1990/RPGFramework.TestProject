@@ -15,7 +15,7 @@
                 <RPGFramework.Menu.UI.ChosenMember name="Member" class="rpg-equip-member">
                     <ui:VisualElement class="rpg-equip-member-name">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:Label text="Lv" class="rpg-ui-label rpg-status-caption">
                             <Bindings>
                                 <RPGFramework.Localisation.StaticLocalisedText property="text" key="Generic/Level"/>

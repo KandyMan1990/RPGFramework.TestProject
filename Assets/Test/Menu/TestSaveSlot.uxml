@@ -14,7 +14,7 @@
             </ui:VisualElement>
             <RPGFramework.Menu.UI.SaveSlotText variable="LocationName" sheet="Locations" name="Location" class="rpg-ui-label" style="flex-grow: 1;"/>
             <RPGFramework.Menu.UI.PartyMember place="0" name="Leader" style="flex-direction: row; align-items: center;">
-                <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label" style="margin-left: 40px;"/>
+                <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label" style="margin-left: 40px;"/>
                 <ui:Label text="Lv" name="LevelCaption" class="rpg-ui-label" style="margin-left: 24px;"/>
                 <RPGFramework.Menu.UI.PartyMemberNumber field="Level" name="Level" class="rpg-ui-label" style="margin-left: 8px;"/>
                 <ui:Label text="HP" name="HpCaption" class="rpg-ui-label" style="margin-left: 24px;"/>

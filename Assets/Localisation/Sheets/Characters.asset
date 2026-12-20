@@ -16,17 +16,6 @@ MonoBehaviour:
   KeysClassFolderOverride: 
   NamespaceOverride: 
   m_Keys:
-  - Characters/TestCharacterSquall
-  - Characters/TestCharacterQuistis
-  - Characters/TestCharacterZell
-  - Characters/TestCharacterSelphie
-  - Characters/TestCharacterRinoa
-  - Characters/TestCharacterIrvine
-  - Characters/TestCharacterCloud
-  - Characters/TestCharacterTifa
-  - Characters/TestCharacterTerra
-  - Characters/TestCharacterLocke
-  - Characters/TestCharacterBartz
-  - Characters/TestCharacterTidus
-  - Characters/TestCharacterSeifer
-  - Characters/TestPet
+  - Characters/Knight
+  - Characters/Mage
+  - Characters/Ranger

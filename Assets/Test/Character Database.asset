@@ -14,44 +14,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: RPGFramework.Core::RPGFramework.Core.Databases.CharacterDatabase
   m_Characters:
   - m_Name: TestCharacterSquall
-    m_NameKey: Characters/TestCharacterSquall
+    m_NameKey: TestCharacters/TestCharacterSquall
     m_Portrait: {fileID: 21300000, guid: 0bdebb0ac28df4b018d43be7108802c3, type: 3}
   - m_Name: TestCharacterQuistis
-    m_NameKey: Characters/TestCharacterQuistis
+    m_NameKey: TestCharacters/TestCharacterQuistis
     m_Portrait: {fileID: 21300000, guid: 7f464661d882c47b3915792cff1f5ab1, type: 3}
   - m_Name: TestCharacterZell
-    m_NameKey: Characters/TestCharacterZell
+    m_NameKey: TestCharacters/TestCharacterZell
     m_Portrait: {fileID: 21300000, guid: 6a264e74834a6423ab32b586c684edf1, type: 3}
   - m_Name: TestCharacterSelphie
-    m_NameKey: Characters/TestCharacterSelphie
+    m_NameKey: TestCharacters/TestCharacterSelphie
     m_Portrait: {fileID: 0}
   - m_Name: TestCharacterRinoa
-    m_NameKey: Characters/TestCharacterRinoa
+    m_NameKey: TestCharacters/TestCharacterRinoa
     m_Portrait: {fileID: 0}
   - m_Name: TestCharacterIrvine
-    m_NameKey: Characters/TestCharacterIrvine
+    m_NameKey: TestCharacters/TestCharacterIrvine
     m_Portrait: {fileID: 0}
   - m_Name: TestCharacterCloud
-    m_NameKey: Characters/TestCharacterCloud
+    m_NameKey: TestCharacters/TestCharacterCloud
     m_Portrait: {fileID: 0}
   - m_Name: TestCharacterTifa
-    m_NameKey: Characters/TestCharacterTifa
+    m_NameKey: TestCharacters/TestCharacterTifa
     m_Portrait: {fileID: 0}
   - m_Name: TestCharacterTerra
-    m_NameKey: Characters/TestCharacterTerra
+    m_NameKey: TestCharacters/TestCharacterTerra
     m_Portrait: {fileID: 0}
   - m_Name: TestCharacterLocke
-    m_NameKey: Characters/TestCharacterLocke
+    m_NameKey: TestCharacters/TestCharacterLocke
     m_Portrait: {fileID: 0}
   - m_Name: TestCharacterBartz
-    m_NameKey: Characters/TestCharacterBartz
+    m_NameKey: TestCharacters/TestCharacterBartz
     m_Portrait: {fileID: 0}
   - m_Name: TestCharacterTidus
-    m_NameKey: Characters/TestCharacterTidus
+    m_NameKey: TestCharacters/TestCharacterTidus
     m_Portrait: {fileID: 0}
   - m_Name: TestCharacterSeifer
-    m_NameKey: Characters/TestCharacterSeifer
+    m_NameKey: TestCharacters/TestCharacterSeifer
     m_Portrait: {fileID: 0}
   - m_Name: TestPet
-    m_NameKey: Characters/TestPet
+    m_NameKey: TestCharacters/TestPet
     m_Portrait: {fileID: 0}

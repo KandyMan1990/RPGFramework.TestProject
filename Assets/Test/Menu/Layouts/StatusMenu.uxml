@@ -13,7 +13,7 @@
             <RPGFramework.Menu.UI.ChosenMember name="Member" includes-reserve="true" class="rpg-status">
                 <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-status-portrait"/>
                 <ui:VisualElement name="Values">
-                    <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-status-name"/>
+                    <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-status-name"/>
                     <ui:VisualElement name="Level" class="rpg-status-row">
                         <ui:Label text="Lv" class="rpg-ui-label rpg-status-caption">
                             <Bindings>

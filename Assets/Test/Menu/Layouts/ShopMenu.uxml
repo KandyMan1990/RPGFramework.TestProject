@@ -135,7 +135,7 @@
                 <ui:ScrollView name="Party" class="rpg-shop-party" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
                     <RPGFramework.Menu.UI.PartyMember place="0" joined="true" class="rpg-party-member">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:VisualElement class="rpg-shop-changes">
                             <ui:VisualElement class="rpg-shop-change">
                                 <ui:Label class="rpg-ui-label rpg-shop-caption" text="Attack">
@@ -161,7 +161,7 @@
                     </RPGFramework.Menu.UI.PartyMember>
                     <RPGFramework.Menu.UI.PartyMember place="1" joined="true" class="rpg-party-member">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:VisualElement class="rpg-shop-changes">
                             <ui:VisualElement class="rpg-shop-change">
                                 <ui:Label class="rpg-ui-label rpg-shop-caption" text="Attack">
@@ -187,7 +187,7 @@
                     </RPGFramework.Menu.UI.PartyMember>
                     <RPGFramework.Menu.UI.PartyMember place="2" joined="true" class="rpg-party-member">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:VisualElement class="rpg-shop-changes">
                             <ui:VisualElement class="rpg-shop-change">
                                 <ui:Label class="rpg-ui-label rpg-shop-caption" text="Attack">
@@ -213,7 +213,7 @@
                     </RPGFramework.Menu.UI.PartyMember>
                     <RPGFramework.Menu.UI.PartyMember place="3" joined="true" class="rpg-party-member">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:VisualElement class="rpg-shop-changes">
                             <ui:VisualElement class="rpg-shop-change">
                                 <ui:Label class="rpg-ui-label rpg-shop-caption" text="Attack">
@@ -239,7 +239,7 @@
                     </RPGFramework.Menu.UI.PartyMember>
                     <RPGFramework.Menu.UI.PartyMember place="4" joined="true" class="rpg-party-member">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:VisualElement class="rpg-shop-changes">
                             <ui:VisualElement class="rpg-shop-change">
                                 <ui:Label class="rpg-ui-label rpg-shop-caption" text="Attack">
@@ -265,7 +265,7 @@
                     </RPGFramework.Menu.UI.PartyMember>
                     <RPGFramework.Menu.UI.PartyMember place="5" joined="true" class="rpg-party-member">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:VisualElement class="rpg-shop-changes">
                             <ui:VisualElement class="rpg-shop-change">
                                 <ui:Label class="rpg-ui-label rpg-shop-caption" text="Attack">
@@ -291,7 +291,7 @@
                     </RPGFramework.Menu.UI.PartyMember>
                     <RPGFramework.Menu.UI.PartyMember place="6" joined="true" class="rpg-party-member">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:VisualElement class="rpg-shop-changes">
                             <ui:VisualElement class="rpg-shop-change">
                                 <ui:Label class="rpg-ui-label rpg-shop-caption" text="Attack">
@@ -317,7 +317,7 @@
                     </RPGFramework.Menu.UI.PartyMember>
                     <RPGFramework.Menu.UI.PartyMember place="7" joined="true" class="rpg-party-member">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:VisualElement class="rpg-shop-changes">
                             <ui:VisualElement class="rpg-shop-change">
                                 <ui:Label class="rpg-ui-label rpg-shop-caption" text="Attack">
@@ -343,7 +343,7 @@
                     </RPGFramework.Menu.UI.PartyMember>
                     <RPGFramework.Menu.UI.PartyMember place="8" joined="true" class="rpg-party-member">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:VisualElement class="rpg-shop-changes">
                             <ui:VisualElement class="rpg-shop-change">
                                 <ui:Label class="rpg-ui-label rpg-shop-caption" text="Attack">
@@ -369,7 +369,7 @@
                     </RPGFramework.Menu.UI.PartyMember>
                     <RPGFramework.Menu.UI.PartyMember place="9" joined="true" class="rpg-party-member">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:VisualElement class="rpg-shop-changes">
                             <ui:VisualElement class="rpg-shop-change">
                                 <ui:Label class="rpg-ui-label rpg-shop-caption" text="Attack">
@@ -395,7 +395,7 @@
                     </RPGFramework.Menu.UI.PartyMember>
                     <RPGFramework.Menu.UI.PartyMember place="10" joined="true" class="rpg-party-member">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:VisualElement class="rpg-shop-changes">
                             <ui:VisualElement class="rpg-shop-change">
                                 <ui:Label class="rpg-ui-label rpg-shop-caption" text="Attack">
@@ -421,7 +421,7 @@
                     </RPGFramework.Menu.UI.PartyMember>
                     <RPGFramework.Menu.UI.PartyMember place="11" joined="true" class="rpg-party-member">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:VisualElement class="rpg-shop-changes">
                             <ui:VisualElement class="rpg-shop-change">
                                 <ui:Label class="rpg-ui-label rpg-shop-caption" text="Attack">
@@ -447,7 +447,7 @@
                     </RPGFramework.Menu.UI.PartyMember>
                     <RPGFramework.Menu.UI.PartyMember place="12" joined="true" class="rpg-party-member">
                         <RPGFramework.Menu.UI.PartyMemberPortrait class="rpg-party-portrait"/>
-                        <RPGFramework.Menu.UI.PartyMemberName sheet="Characters" class="rpg-ui-label rpg-party-name"/>
+                        <RPGFramework.Menu.UI.PartyMemberName sheet="TestCharacters" class="rpg-ui-label rpg-party-name"/>
                         <ui:VisualElement class="rpg-shop-changes">
                             <ui:VisualElement class="rpg-shop-change">
                                 <ui:Label class="rpg-ui-label rpg-shop-caption" text="Attack">
