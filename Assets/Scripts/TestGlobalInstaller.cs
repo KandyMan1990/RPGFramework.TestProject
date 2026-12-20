@@ -38,6 +38,7 @@ namespace Test
         private MusicAssetProvider m_MusicProvider;
 
         [SerializeField]
+        [MusicChannels]
         private AudioMixerGroup[] m_MusicMixerGroups;
 
         [SerializeField]

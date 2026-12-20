@@ -1,4 +1,6 @@
+#if UNITY_EDITOR
 using System;
+#endif
 using RPGFramework.Battle.SharedTypes;
 using RPGFramework.Battle.SharedTypes.Constants;
 using RPGFramework.Core.Databases;
@@ -19,18 +21,30 @@ namespace Test
     {
         ModuleDefinition IModuleDatabase.GetModule(byte moduleId)
         {
-            return moduleId switch
-                   {
-                       FieldConstants.MODULE_ID        => new ModuleDefinition(typeof(IFieldModule), "FieldModule"),
-                       MenuConstants.MODULE_ID         => new ModuleDefinition(typeof(IMenuModule), "MenuModule"),
-                       BattleConstants.MODULE_ID       => new ModuleDefinition(typeof(IBattleModule), "BattleModule"),
-                       //ModuleID.World => new ModuleDefinition(typeof(IWorldModule), "WorldModule"),
-                       SplashScreenConstants.MODULE_ID => new ModuleDefinition(typeof(ISplashScreenModule), "SplashScreenModule"),
+            switch (moduleId)
+            {
+                case FieldConstants.MODULE_ID:
+                    return new ModuleDefinition(typeof(IFieldModule), "FieldModule");
+                case MenuConstants.MODULE_ID:
+                    return new ModuleDefinition(typeof(IMenuModule), "MenuModule");
+                case BattleConstants.MODULE_ID:
+                    return new ModuleDefinition(typeof(IBattleModule), "BattleModule");
+                //case ModuleID.World:
+                //    return new ModuleDefinition(typeof(IWorldModule), "WorldModule");
 #if ENABLE_RPG_FRAMEWORK_DEBUG
-                       DebugRoomConstants.MODULE_ID    => new ModuleDefinition(typeof(IDebugRoomModule), "DebugRoomModule"),
+                case DebugRoomConstants.MODULE_ID:
+                    return new ModuleDefinition(typeof(IDebugRoomModule), "DebugRoomModule");
 #endif
-                       _                               => throw new InvalidOperationException($"{nameof(IModuleDatabase)}::{nameof(IModuleDatabase.GetModule)} Unknown module id {moduleId}")
-                   };
+                case SplashScreenConstants.MODULE_ID:
+#if !UNITY_EDITOR
+                default:
+#endif
+                    return new ModuleDefinition(typeof(ISplashScreenModule), "SplashScreenModule");
+#if UNITY_EDITOR
+                default:
+                    throw new InvalidOperationException($"{nameof(IModuleDatabase)}::{nameof(IModuleDatabase.GetModule)} Unknown module id {moduleId}");
+#endif
+            }
         }
     }
 }
