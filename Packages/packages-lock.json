@@ -1,7 +1,7 @@
 {
   "dependencies": {
     "com.rpgframework.audio": {
-      "version": "https://github.com/KandyMan1990/RPGFramework.Audio.git#v8.1.0",
+      "version": "https://github.com/KandyMan1990/RPGFramework.Audio.git#v8.2.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
@@ -9,46 +9,46 @@
         "com.unity.mathematics": "1.4.0",
         "com.rpgframework.hashing": "3.0.0"
       },
-      "hash": "1119cb1ee6ed3c810cc480148a2e82f9f2c5e0b9"
+      "hash": "4bb2b89d543c8cfe8fdfe0d3c2551548055489d9"
     },
     "com.rpgframework.battle": {
       "version": "https://github.com/KandyMan1990/RPGFramework.Battle.git",
       "depth": 0,
       "source": "git",
       "dependencies": {
-        "com.rpgframework.audio": "8.1.0",
-        "com.rpgframework.battle.sharedtypes": "0.3.0",
-        "com.rpgframework.core": "0.11.0",
+        "com.rpgframework.audio": "8.2.0",
+        "com.rpgframework.battle.sharedtypes": "0.3.1",
+        "com.rpgframework.core": "0.12.0",
         "com.rpgframework.core.sharedtypes": "0.4.0",
-        "com.rpgframework.di": "7.0.1",
+        "com.rpgframework.di": "7.1.0",
         "com.rpgframework.hashing": "3.0.0",
-        "com.rpgframework.localisation": "4.2.0"
+        "com.rpgframework.localisation": "4.2.1"
       },
-      "hash": "8a921f37373b058e61150bb79458b544453e00e1"
+      "hash": "3a4cf6657b5841728482508f5d4815f5f3e783dc"
     },
     "com.rpgframework.battle.sharedtypes": {
-      "version": "https://github.com/KandyMan1990/RPGFramework.Battle.SharedTypes.git#v0.3.0",
+      "version": "https://github.com/KandyMan1990/RPGFramework.Battle.SharedTypes.git#v0.3.1",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.rpgframework.core.sharedtypes": "0.4.0"
       },
-      "hash": "93426b2bf69c93747428876a43e4ece51b9a8d3e"
+      "hash": "cb16b85862205399f8c3781113b540d4ed2f8056"
     },
     "com.rpgframework.core": {
-      "version": "https://github.com/KandyMan1990/RPGFramework.Core.git#v0.11.0",
+      "version": "https://github.com/KandyMan1990/RPGFramework.Core.git#v0.12.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
-        "com.rpgframework.audio": "8.1.0",
+        "com.rpgframework.audio": "8.2.0",
         "com.rpgframework.core.sharedtypes": "0.4.0",
-        "com.rpgframework.di": "7.0.1",
+        "com.rpgframework.di": "7.1.0",
         "com.rpgframework.hashing": "3.0.0",
-        "com.rpgframework.localisation": "4.2.0",
+        "com.rpgframework.localisation": "4.2.1",
         "com.unity.inputsystem": "1.20.0",
         "com.unity.mathematics": "1.4.0"
       },
-      "hash": "73d89767b5a41cf30fbd6597d18e4674bac56f6d"
+      "hash": "8201e93b7e671cf15f6aa7876ed323cb6f3a1d2b"
     },
     "com.rpgframework.core.sharedtypes": {
       "version": "https://github.com/KandyMan1990/RPGFramework.Core.SharedTypes.git#v0.4.0",
@@ -58,66 +58,66 @@
       "hash": "915c01490c8c31bdd4c55996f93dc81e64d64f15"
     },
     "com.rpgframework.debugroom": {
-      "version": "https://github.com/KandyMan1990/RPGFramework.DebugRoom.git#v0.3.0",
+      "version": "https://github.com/KandyMan1990/RPGFramework.DebugRoom.git#v0.3.1",
       "depth": 0,
       "source": "git",
       "dependencies": {
-        "com.rpgframework.audio": "8.1.0",
-        "com.rpgframework.battle.sharedtypes": "0.3.0",
-        "com.rpgframework.core": "0.11.0",
+        "com.rpgframework.audio": "8.2.0",
+        "com.rpgframework.battle.sharedtypes": "0.3.1",
+        "com.rpgframework.core": "0.12.0",
         "com.rpgframework.core.sharedtypes": "0.4.0",
-        "com.rpgframework.debugroom.sharedtypes": "0.2.0",
-        "com.rpgframework.di": "7.0.1",
-        "com.rpgframework.field.sharedtypes": "0.4.0",
+        "com.rpgframework.debugroom.sharedtypes": "0.2.1",
+        "com.rpgframework.di": "7.1.0",
+        "com.rpgframework.field.sharedtypes": "0.4.1",
         "com.rpgframework.hashing": "3.0.0"
       },
-      "hash": "65040b570f35a8e91765e7ae9053d0b82e28bc91"
+      "hash": "0aa97605e95c2922985206602e647e41162ff0c5"
     },
     "com.rpgframework.debugroom.sharedtypes": {
-      "version": "https://github.com/KandyMan1990/RPGFramework.DebugRoom.SharedTypes.git#v0.2.0",
+      "version": "https://github.com/KandyMan1990/RPGFramework.DebugRoom.SharedTypes.git#v0.2.1",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.rpgframework.core.sharedtypes": "0.4.0"
       },
-      "hash": "22d07d156bca2f9048b93fd654ae25ba6915649a"
+      "hash": "ec0e34ff9eb0cb71ffc015ed1e5f89a3b46fb860"
     },
     "com.rpgframework.di": {
-      "version": "https://github.com/KandyMan1990/RPGFramework.DI.git#v7.0.1",
+      "version": "https://github.com/KandyMan1990/RPGFramework.DI.git#v7.1.0",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "2b10c3256cf10b93c5c92a5afc80c4de337e9471"
+      "hash": "a7b7313f41b0cac55c7e9777cacaffc598285e21"
     },
     "com.rpgframework.field": {
-      "version": "https://github.com/KandyMan1990/RPGFramework.Field.git#v0.6.0",
+      "version": "https://github.com/KandyMan1990/RPGFramework.Field.git#v0.7.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
-        "com.rpgframework.audio": "8.1.0",
-        "com.rpgframework.battle.sharedtypes": "0.3.0",
-        "com.rpgframework.core": "0.11.0",
+        "com.rpgframework.audio": "8.2.0",
+        "com.rpgframework.battle.sharedtypes": "0.3.1",
+        "com.rpgframework.core": "0.12.0",
         "com.rpgframework.core.sharedtypes": "0.4.0",
-        "com.rpgframework.di": "7.0.1",
-        "com.rpgframework.field.sharedtypes": "0.4.0",
+        "com.rpgframework.di": "7.1.0",
+        "com.rpgframework.field.sharedtypes": "0.4.1",
         "com.rpgframework.hashing": "3.0.0",
-        "com.rpgframework.localisation": "4.2.0",
-        "com.rpgframework.menu.sharedtypes": "0.6.0",
+        "com.rpgframework.localisation": "4.2.1",
+        "com.rpgframework.menu.sharedtypes": "0.7.0",
         "com.unity.cinemachine": "6.6.0",
         "com.unity.inputsystem": "1.20.0",
         "com.unity.mathematics": "1.4.0",
         "com.unity.modules.particlesystem": "1.0.0"
       },
-      "hash": "00d3dc22139a017b4261e0a1464e75eeac35543d"
+      "hash": "6dcc7be82f0b5bcb5d259fe8ead8aeb58099b936"
     },
     "com.rpgframework.field.sharedtypes": {
-      "version": "https://github.com/KandyMan1990/RPGFramework.Field.SharedTypes.git#v0.4.0",
+      "version": "https://github.com/KandyMan1990/RPGFramework.Field.SharedTypes.git#v0.4.1",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.rpgframework.core.sharedtypes": "0.4.0"
       },
-      "hash": "beed0dda8c33af101b26d87c2a63743356a75480"
+      "hash": "bdaf8b0cb83165a155a8f5afaf95765178bfdde4"
     },
     "com.rpgframework.hashing": {
       "version": "https://github.com/KandyMan1990/RPGFramework.Hashing.git#v3.0.0",
@@ -127,54 +127,55 @@
       "hash": "f5ea421c5c1f11255ffe894584dd95af167f6194"
     },
     "com.rpgframework.localisation": {
-      "version": "https://github.com/KandyMan1990/RPGFramework.Localisation.git#v4.2.0",
+      "version": "https://github.com/KandyMan1990/RPGFramework.Localisation.git#v4.2.1",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.rpgframework.hashing": "3.0.0"
       },
-      "hash": "79bd39e964678ea2ecf8bb22aa1580b9ec61dd43"
+      "hash": "3dac3afd289d3fd18688026e693baf1954c0a550"
     },
     "com.rpgframework.menu": {
-      "version": "https://github.com/KandyMan1990/RPGFramework.Menu.git#v0.8.0",
+      "version": "https://github.com/KandyMan1990/RPGFramework.Menu.git#v0.9.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
-        "com.rpgframework.audio": "8.1.0",
-        "com.rpgframework.core": "0.11.0",
+        "com.rpgframework.audio": "8.2.0",
+        "com.rpgframework.core": "0.12.0",
         "com.rpgframework.core.sharedtypes": "0.4.0",
-        "com.rpgframework.di": "7.0.1",
+        "com.rpgframework.di": "7.1.0",
         "com.rpgframework.hashing": "3.0.0",
-        "com.rpgframework.localisation": "4.2.0",
-        "com.rpgframework.menu.sharedtypes": "0.6.0",
+        "com.rpgframework.localisation": "4.2.1",
+        "com.rpgframework.menu.sharedtypes": "0.7.0",
+        "com.unity.inputsystem": "1.20.0",
         "com.unity.mathematics": "1.4.0"
       },
-      "hash": "e989874d7500060855dd65fa4c701154ff9d5549"
+      "hash": "24ec649a65cb9f48dc9ce5798ea7efaa94bd1bb6"
     },
     "com.rpgframework.menu.sharedtypes": {
-      "version": "https://github.com/KandyMan1990/RPGFramework.Menu.SharedTypes.git#v0.6.0",
+      "version": "https://github.com/KandyMan1990/RPGFramework.Menu.SharedTypes.git#v0.7.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.rpgframework.core.sharedtypes": "0.4.0",
         "com.rpgframework.hashing": "3.0.0"
       },
-      "hash": "c5a1daa54050a9341abb55a919221fb617cb1d5d"
+      "hash": "4cba0dcdc2dddb58d0beaf18f6702a0fd63da2dc"
     },
     "com.rpgframework.modulerouter": {
-      "version": "https://github.com/KandyMan1990/RPGFramework.ModuleRouter.git#v0.3.0",
+      "version": "https://github.com/KandyMan1990/RPGFramework.ModuleRouter.git#v0.4.0",
       "depth": 0,
       "source": "git",
       "dependencies": {
-        "com.rpgframework.audio": "8.1.0",
-        "com.rpgframework.core": "0.11.0",
+        "com.rpgframework.audio": "8.2.0",
+        "com.rpgframework.core": "0.12.0",
         "com.rpgframework.core.sharedtypes": "0.4.0",
-        "com.rpgframework.field.sharedtypes": "0.4.0",
-        "com.rpgframework.menu.sharedtypes": "0.6.0",
-        "com.rpgframework.battle.sharedtypes": "0.3.0",
-        "com.rpgframework.debugroom.sharedtypes": "0.2.0"
+        "com.rpgframework.field.sharedtypes": "0.4.1",
+        "com.rpgframework.menu.sharedtypes": "0.7.0",
+        "com.rpgframework.battle.sharedtypes": "0.3.1",
+        "com.rpgframework.debugroom.sharedtypes": "0.2.1"
       },
-      "hash": "eba3329689e648506382604106fe7039dfea130b"
+      "hash": "f418c9922334fea927820731998962fd77207762"
     },
     "com.rpgframework.psxreverb": {
       "version": "https://github.com/KandyMan1990/RPGFramework.PSXReverb.git#v1.0.1",
