@@ -32,6 +32,8 @@ namespace Test.PlayModeTests.Movement
 
             uint before = UseCaseMovement.Money;
 
+            // Walked, as its times were set at a walk: this project runs by default.
+            m_Input.Hold(m_Input.Keyboard.leftShiftKey);
             m_Input.Hold(m_Input.Keyboard.wKey);
 
             yield return Wait.Until(() => UseCaseMovement.Money == before + 1, 3f, "its enter script run");
@@ -47,6 +49,7 @@ namespace Test.PlayModeTests.Movement
 
             yield return Wait.Seconds(1.5f);
 
+            m_Input.Release(m_Input.Keyboard.leftShiftKey);
             m_Input.Release(m_Input.Keyboard.wKey);
 
             Assert.That(UseCaseMovement.Money, Is.EqualTo(before + 1), "its enter script run again with its trigger off");

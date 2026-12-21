@@ -1203,4 +1203,70 @@ MonoBehaviour:
     m_Description: Where the codex's use case reads back the state it set
     m_DefaultValue: 0
     m_ElementDefaults: []
-  m_LastVariableId: 74
+  - m_Id: 75
+    m_Name: DangerPerCheckWalking
+    m_Bank: 1
+    m_Width: 2
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 78
+    m_Description: 'What each check adds to the danger of a random battle while the player walks. Only its default is used: the game''s own, at least 1'
+    m_DefaultValue: 2
+    m_ElementDefaults: []
+  - m_Id: 76
+    m_Name: DangerPerCheckRunning
+    m_Bank: 1
+    m_Width: 2
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 79
+    m_Description: 'What each check adds to the danger of a random battle while the player runs. Only its default is used: the game''s own, at least 1'
+    m_DefaultValue: 5
+    m_ElementDefaults: []
+  - m_Id: 77
+    m_Name: RunsByDefault
+    m_Bank: 1
+    m_Width: 0
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 80
+    m_Description: 'Whether the player runs unless Run is held, or walks unless it is. Only its default is used: the game''s own'
+    m_DefaultValue: 1
+    m_ElementDefaults: []
+  - m_Id: 78
+    m_Name: RunSpeed
+    m_Bank: 1
+    m_Width: 9
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 84
+    m_Description: 'How fast the player runs, as a multiple of its own walking speed. Only its default is used: the game''s own, at least 1'
+    m_DefaultValue: 1077684470
+    m_ElementDefaults: []
+  - m_Id: 79
+    m_Name: RunTilt
+    m_Bank: 1
+    m_Width: 9
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 88
+    m_Description: 'How far the stick must be tilted for the player to run, 1 being all the way. Only its default is used: the game''s own, from 0 to 1'
+    m_DefaultValue: 1063675494
+    m_ElementDefaults: []
+  - m_Id: 80
+    m_Name: PauseBlinkSeconds
+    m_Bank: 1
+    m_Width: 9
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 92
+    m_Description: 'The seconds a paused module''s word stays lit, and then out, as it blinks. Only its default is used: the game''s own, above zero'
+    m_DefaultValue: 1050253722
+    m_ElementDefaults: []
+  m_LastVariableId: 80

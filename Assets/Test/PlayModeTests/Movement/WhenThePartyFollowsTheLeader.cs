@@ -38,10 +38,13 @@ namespace Test.PlayModeTests.Movement
             Assert.That(UseCaseMovement.Apart(first, player.position), Is.LessThan(0.05f), "the first member started on the leader's spot");
             Assert.That(UseCaseMovement.Apart(second, player.position), Is.LessThan(0.05f), "the second member started on the leader's spot");
 
+            // Walked, as its time was set at a walk: this project runs by default.
+            m_Input.Hold(m_Input.Keyboard.leftShiftKey);
             m_Input.Hold(m_Input.Keyboard.dKey);
 
             yield return Wait.Seconds(1.5f);
 
+            m_Input.Release(m_Input.Keyboard.leftShiftKey);
             m_Input.Release(m_Input.Keyboard.dKey);
 
             yield return Wait.Seconds(0.5f);

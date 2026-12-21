@@ -39,10 +39,13 @@ namespace Test.PlayModeTests.Movement
         {
             yield return UseCaseGame.Enter(UseCaseField.PARTY, 0);
 
+            // Walked, as its time was set at a walk: this project runs by default.
+            m_Input.Hold(m_Input.Keyboard.leftShiftKey);
             m_Input.Hold(m_Input.Keyboard.dKey);
 
             yield return Wait.Seconds(1.5f);
 
+            m_Input.Release(m_Input.Keyboard.leftShiftKey);
             m_Input.Release(m_Input.Keyboard.dKey);
 
             yield return Wait.Seconds(0.5f);

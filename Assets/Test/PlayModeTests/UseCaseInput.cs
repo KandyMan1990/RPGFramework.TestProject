@@ -26,11 +26,20 @@ namespace Test.PlayModeTests
             m_Fixture.TearDown();
         }
 
+        /// <summary>
+        /// Holds <paramref name="key" /> down. Keys pressed in one frame go highest first, Shift before a letter, as
+        /// <see cref="Release" /> says: the other way round, Shift's event lets the letter go.
+        /// </summary>
         internal void Hold(ButtonControl key)
         {
             m_Fixture.Press(key);
         }
 
+        /// <summary>
+        /// Lets <paramref name="key" /> go. A test's key event is only queued, and carries every key below this one as
+        /// it stood before the frame, so keys let go in one frame go highest first, Shift before a letter: the other
+        /// way round, Shift's event presses the letter again.
+        /// </summary>
         internal void Release(ButtonControl key)
         {
             m_Fixture.Release(key);
