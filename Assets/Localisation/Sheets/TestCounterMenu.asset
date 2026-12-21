@@ -17,3 +17,5 @@ MonoBehaviour:
   NamespaceOverride: 
   m_Keys:
   - TestCounterMenu/Title
+  - TestCounterMenu/GeneralStore
+  - TestCounterMenu/Seven

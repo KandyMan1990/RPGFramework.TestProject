@@ -11,6 +11,18 @@
         </ui:VisualElement>
         <ui:VisualElement name="ContentContainer" class="rpg-menu-content">
             <ui:Label name="Number" class="rpg-ui-label"/>
+            <ui:VisualElement name="ButtonsContainer" class="rpg-menu-buttons">
+                <RPGFramework.Menu.UI.MenuEntry command="OpenGeneralStore" default-focus="true" text="General Store">
+                    <Bindings>
+                        <RPGFramework.Localisation.StaticLocalisedText property="text" key="TestCounterMenu/GeneralStore"/>
+                    </Bindings>
+                </RPGFramework.Menu.UI.MenuEntry>
+                <RPGFramework.Menu.UI.MenuEntry command="OpenCounterOnSeven" text="Counter on 7">
+                    <Bindings>
+                        <RPGFramework.Localisation.StaticLocalisedText property="text" key="TestCounterMenu/Seven"/>
+                    </Bindings>
+                </RPGFramework.Menu.UI.MenuEntry>
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
