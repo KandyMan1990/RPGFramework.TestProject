@@ -1,0 +1,16 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Packages/com.rpgframework.core/Runtime/UI%20Toolkit/UIShared.uss?fileID=7433441132597879392&amp;guid=94d472c2b9a84d747912b7c0d4c5d053&amp;type=3#UIShared"/>
+    <Style src="Menus.uss"/>
+    <ui:VisualElement name="TestCounterMenu" class="rpg-menu">
+        <ui:VisualElement name="TitleContainer" class="rpg-menu-title-area">
+            <ui:Label text="Counter" name="TitleLabel" class="rpg-ui-label rpg-menu-title">
+                <Bindings>
+                    <RPGFramework.Localisation.StaticLocalisedText property="text" key="TestCounterMenu/Title"/>
+                </Bindings>
+            </ui:Label>
+        </ui:VisualElement>
+        <ui:VisualElement name="ContentContainer" class="rpg-menu-content">
+            <ui:Label name="Number" class="rpg-ui-label"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -8,7 +8,7 @@ using UnityEngine.TestTools;
 namespace Test.PlayModeTests.Windows
 {
     /// <summary>
-    /// UseCaseNameEntry: talked to, `OPEN_NAME_ENTRY` the pet, `OPEN_NAME_ENTRY` the first character, then `ADD_MONEY 1`. Nothing
+    /// UseCaseNameEntry: talked to, `OPEN_MENU NameEntry` the pet, `OPEN_MENU NameEntry` the first character, then `ADD_MONEY 1`. Nothing
     /// in the roster names the pet, whom only the Character Database has.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]

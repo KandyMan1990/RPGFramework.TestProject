@@ -6,7 +6,7 @@ namespace Test.PlayModeTests.SystemAndModules
 {
     /// <summary>
     /// UseCaseCharacterLocked: talked to, the third character joining, out of the party, `SET_CHARACTER_LOCKED` the second,
-    /// in its second slot, then `OPEN_PARTY_SELECT`.
+    /// in its second slot, then `OPEN_MENU PartySelect`.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]
     internal sealed class WhenACharacterIsLocked

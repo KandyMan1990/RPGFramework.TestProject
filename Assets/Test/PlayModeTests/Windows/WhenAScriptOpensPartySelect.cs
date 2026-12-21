@@ -7,7 +7,7 @@ namespace Test.PlayModeTests.Windows
 {
     /// <summary>
     /// UseCasePartySelect: talked to, `SET_PARTY` the first, second and third characters, the third joining and the one a
-    /// new game began with in the third slot left out, `OPEN_PARTY_SELECT`, then `ADD_MONEY 1`. The test project fills
+    /// new game began with in the third slot left out, `OPEN_MENU PartySelect`, then `ADD_MONEY 1`. The test project fills
     /// the party as far as its members allow.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]

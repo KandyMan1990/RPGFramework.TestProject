@@ -9,7 +9,7 @@ using UnityEngine.TestTools;
 namespace Test.PlayModeTests.Windows
 {
     /// <summary>
-    /// UseCaseShop: talked to, `ADD_MONEY 1000`, a line shown, `OPEN_SHOP GeneralStore`, then `ADD_MONEY 1`.
+    /// UseCaseShop: talked to, `ADD_MONEY 1000`, a line shown, `OPEN_MENU Shop GeneralStore`, then `ADD_MONEY 1`.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]
     internal sealed class WhenAShopkeeperIsTalkedTo

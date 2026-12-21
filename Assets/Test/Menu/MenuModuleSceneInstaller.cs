@@ -16,6 +16,15 @@ namespace Test.Menu
         {
             container.BindSingletonFromInstance<IMenuUIProvider>(m_MenuUIProvider);
             container.BindSingletonFromInstance<IMenuTransitionConfig>(m_TransitionConfig);
+
+            container.BindTransient<ITestCounterMenu, TestCounterMenu>();
+            container.BindTransient<ITestCounterMenuUI, TestCounterMenuUI>();
+
+            MenuDatabase         menus   = new MenuDatabase();
+            IMenuDatabaseBuilder builder = menus;
+
+            builder.Add<ITestCounterMenu>(TestMenus.Counter);
+            container.BindSingletonFromInstance<IMenuDatabase>(menus);
         }
     }
 }

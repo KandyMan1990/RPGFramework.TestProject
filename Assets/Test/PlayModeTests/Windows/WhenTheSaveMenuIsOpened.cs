@@ -7,7 +7,7 @@ using UnityEngine.TestTools;
 namespace Test.PlayModeTests.Windows
 {
     /// <summary>
-    /// UseCaseSaveMenu: talked to, `OPEN_SAVE_MENU`, then `ADD_MONEY 1`.
+    /// UseCaseSaveMenu: talked to, `OPEN_MENU Save`, then `ADD_MONEY 1`.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]
     internal sealed class WhenTheSaveMenuIsOpened
