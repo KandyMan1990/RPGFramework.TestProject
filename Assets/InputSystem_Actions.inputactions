@@ -620,7 +620,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Start",
+                    "name": "Pause",
                     "type": "Button",
                     "id": "7cfa7823-7035-4002-a5e0-8bf716368095",
                     "expectedControlType": "",
@@ -1000,7 +1000,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Start",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -1011,7 +1011,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
-                    "action": "Start",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -38,5 +38,21 @@ namespace Test.PlayModeTests.Windows
             yield return m_Input.Talk();
             yield return Wait.Until(() => UseCaseGame.ReadByte(UseCaseProject.ANSWER) == 1, 5f, "the second answer stored, 1");
         }
+
+        [UnityTest]
+        public IEnumerator ThenPauseDoesNothing()
+        {
+            yield return UseCaseGame.Enter(UseCaseField.WINDOWS, 5);
+
+            yield return m_Input.Talk();
+            yield return Wait.Until(() => UseCaseDialogue.Shown() != null && UseCaseDialogue.FocusedAnswer(UseCaseDialogue.Shown()) == 0, 5f, "the question typed, its first answer focused");
+            yield return m_Input.Tap(m_Input.Keyboard.pKey);
+            yield return Wait.Seconds(0.5f);
+
+            Assert.That(UseCaseField.IsPaused(), Is.False, "P paused the field while the question held the player");
+
+            yield return m_Input.Talk();
+            yield return Wait.Until(() => UseCaseDialogue.Shown() == null, 5f, "the question answered and closed");
+        }
     }
 }

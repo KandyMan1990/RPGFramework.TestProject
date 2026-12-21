@@ -46,5 +46,20 @@ namespace Test.PlayModeTests.Movement
 
             m_Input.Release(m_Input.Keyboard.dKey);
         }
+
+        [UnityTest]
+        public IEnumerator ThenPauseDoesNothing()
+        {
+            yield return UseCaseGame.Enter(UseCaseField.MOVEMENT, 27);
+
+            yield return m_Input.Talk();
+            yield return Wait.Seconds(0.1f);
+            yield return m_Input.Tap(m_Input.Keyboard.pKey);
+            yield return Wait.Seconds(0.5f);
+
+            Assert.That(UseCaseField.IsPaused(), Is.False, "P paused the field while its input was locked");
+
+            yield return Wait.Seconds(1.5f);
+        }
     }
 }

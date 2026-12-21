@@ -7,6 +7,9 @@ namespace Test.PlayModeTests
     /// <summary>The field the module has loaded, and what is in it, found as a player sees it: by what it is called.</summary>
     internal static class UseCaseField
     {
+        // What Core's pause window is classed, as a theme restyles it.
+        private const string PAUSE = "rpg-pause";
+
         internal const string SYSTEM  = "UseCaseSystem";
         internal const string WINDOWS = "UseCaseWindows";
         internal const string AUDIO   = "UseCaseAudio";
@@ -48,6 +51,32 @@ namespace Test.PlayModeTests
             GameObject overlay = GameObject.Find("Transitions");
 
             return overlay != null && overlay.GetComponent<UIDocument>().rootVisualElement[0].resolvedStyle.display == DisplayStyle.Flex;
+        }
+
+        /// <summary>
+        /// Whether the field is paused, as a player sees it: time stands still and Core's pause window, classed
+        /// `rpg-pause`, shows.
+        /// </summary>
+        internal static bool IsPaused()
+        {
+            if (Time.timeScale > 0f)
+            {
+                return false;
+            }
+
+            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+
+            for (int i = 0; i < documents.Length; i++)
+            {
+                VisualElement root = documents[i].rootVisualElement;
+
+                if (root != null && root.Query(className: PAUSE).Where(p => p.resolvedStyle.display == DisplayStyle.Flex).First() != null)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

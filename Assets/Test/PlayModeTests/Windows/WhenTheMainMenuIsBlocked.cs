@@ -43,5 +43,18 @@ namespace Test.PlayModeTests.Windows
 
             Assert.That(UseCaseGame.IsMenuOpen, Is.False, "Menu opened the menu once it was blocked");
         }
+
+        [UnityTest]
+        public IEnumerator ThenPauseDoesNothingEither()
+        {
+            yield return UseCaseGame.Enter(UseCaseField.WINDOWS, 7);
+
+            yield return m_Input.Talk();
+            yield return Wait.Seconds(0.5f);
+            yield return m_Input.Tap(m_Input.Keyboard.pKey);
+            yield return Wait.Seconds(0.5f);
+
+            Assert.That(UseCaseField.IsPaused(), Is.False, "P paused the field once the menu was blocked");
+        }
     }
 }
