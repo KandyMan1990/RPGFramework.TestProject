@@ -4,7 +4,6 @@ using RPGFramework.Core.Memory;
 using RPGFramework.Core.Store;
 using RPGFramework.Hashing;
 using RPGFramework.Menu.UI;
-using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
@@ -78,13 +77,13 @@ namespace Test.PlayModeTests
         /// <summary>Whether the shopkeeper is saying a moment's line.</summary>
         internal static bool Says(ShopMoment moment)
         {
-            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+            List<VisualElement> roots = UseCaseUI.Roots();
 
-            for (int i = 0; i < documents.Length; i++)
+            for (int i = 0; i < roots.Count; i++)
             {
-                List<ShopLine> lines = documents[i].rootVisualElement?.Query<ShopLine>().ToList();
+                List<ShopLine> lines = roots[i].Query<ShopLine>().ToList();
 
-                for (int l = 0; lines != null && l < lines.Count; l++)
+                for (int l = 0; l < lines.Count; l++)
                 {
                     if (lines[l].Moment == moment && lines[l].resolvedStyle.display == DisplayStyle.Flex)
                     {
@@ -160,11 +159,11 @@ namespace Test.PlayModeTests
 
         private static PartyMember FindMember(int place)
         {
-            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+            List<VisualElement> roots = UseCaseUI.Roots();
 
-            for (int i = 0; i < documents.Length; i++)
+            for (int i = 0; i < roots.Count; i++)
             {
-                PartyMember member = documents[i].rootVisualElement?.Query<PartyMember>().Where(shown => shown.Joined && shown.Place == place).First();
+                PartyMember member = roots[i].Query<PartyMember>().Where(shown => shown.Joined && shown.Place == place).First();
 
                 if (member != null)
                 {

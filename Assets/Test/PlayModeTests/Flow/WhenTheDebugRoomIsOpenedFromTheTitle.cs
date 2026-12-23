@@ -37,7 +37,7 @@ namespace Test.PlayModeTests.Flow
             yield return UseCaseGame.Enter(UseCaseField.SYSTEM, 7);
             yield return m_Input.Talk();
             yield return Wait.Until(() => UseCaseGame.Scene == UseCaseGame.TITLE_SCENE, 10f, "the title opened");
-            yield return UseCaseMenu.ReachTitle();
+            yield return UseCaseMenu.ReachTitle(m_Input);
 
             for (int i = 0; i < 3; i++)
             {
@@ -62,7 +62,7 @@ namespace Test.PlayModeTests.Flow
                 yield return Wait.Seconds(0.25f);
             }
 
-            yield return UseCaseMenu.ReachTitle();
+            yield return UseCaseMenu.ReachTitle(m_Input);
         }
     }
 }

@@ -5,7 +5,6 @@ using RPGFramework.Hashing;
 using RPGFramework.Menu.SharedTypes;
 using RPGFramework.Menu.SharedTypes.Constants;
 using RPGFramework.Menu.SharedTypes.Stores;
-using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 
@@ -142,7 +141,7 @@ namespace Test.PlayModeTests.Windows
 
             for (int i = 0; i < layouts.Count; i++)
             {
-                if (IsDisplayed(layouts[i]))
+                if (UseCaseUI.IsDisplayed(layouts[i]))
                 {
                     return layouts[i].Q<Label>(NUMBER)?.text;
                 }
@@ -153,28 +152,15 @@ namespace Test.PlayModeTests.Windows
 
         private static List<VisualElement> Layouts()
         {
-            List<VisualElement> layouts   = new List<VisualElement>();
-            UIDocument[]        documents = Object.FindObjectsByType<UIDocument>();
+            List<VisualElement> layouts = new List<VisualElement>();
+            List<VisualElement> roots   = UseCaseUI.Roots();
 
-            for (int i = 0; i < documents.Length; i++)
+            for (int i = 0; i < roots.Count; i++)
             {
-                documents[i].rootVisualElement?.Query(LAYOUT).ToList(layouts);
+                roots[i].Query(LAYOUT).ToList(layouts);
             }
 
             return layouts;
-        }
-
-        private static bool IsDisplayed(VisualElement element)
-        {
-            for (VisualElement shown = element; shown != null; shown = shown.parent)
-            {
-                if (shown.resolvedStyle.display == DisplayStyle.None)
-                {
-                    return false;
-                }
-            }
-
-            return true;
         }
     }
 }

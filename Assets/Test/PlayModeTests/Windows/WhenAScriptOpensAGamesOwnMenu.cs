@@ -1,8 +1,8 @@
 using System.Collections;
+using System.Collections.Generic;
 using NUnit.Framework;
 using RPGFramework.Hashing;
 using RPGFramework.Menu.SharedTypes.Stores;
-using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 
@@ -69,11 +69,11 @@ namespace Test.PlayModeTests.Windows
         // on the screen while its text loads.
         private static string Shown()
         {
-            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+            List<VisualElement> roots = UseCaseUI.Roots();
 
-            for (int i = 0; i < documents.Length; i++)
+            for (int i = 0; i < roots.Count; i++)
             {
-                Label number = documents[i].rootVisualElement?.Q(LAYOUT)?.Q<Label>(NUMBER);
+                Label number = roots[i].Q(LAYOUT)?.Q<Label>(NUMBER);
 
                 if (number != null)
                 {

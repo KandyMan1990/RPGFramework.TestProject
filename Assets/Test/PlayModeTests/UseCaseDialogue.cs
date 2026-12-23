@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -21,18 +22,11 @@ namespace Test.PlayModeTests
         /// <summary>The window showing, or null while none is.</summary>
         internal static VisualElement Shown()
         {
-            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+            List<VisualElement> roots = UseCaseUI.Roots();
 
-            for (int i = 0; i < documents.Length; i++)
+            for (int i = 0; i < roots.Count; i++)
             {
-                VisualElement root = documents[i].rootVisualElement;
-
-                if (root == null)
-                {
-                    continue;
-                }
-
-                VisualElement window = root.Query(className: WINDOW).Where(w => w.resolvedStyle.display == DisplayStyle.Flex).First();
+                VisualElement window = roots[i].Query(className: WINDOW).Where(w => w.resolvedStyle.display == DisplayStyle.Flex).First();
 
                 if (window != null)
                 {

@@ -40,11 +40,11 @@ namespace Test.PlayModeTests
 
         internal static VisualElement Focused()
         {
-            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+            List<VisualElement> roots = UseCaseUI.Roots();
 
-            for (int i = 0; i < documents.Length; i++)
+            for (int i = 0; i < roots.Count; i++)
             {
-                IPanel        panel   = documents[i].rootVisualElement?.panel;
+                IPanel        panel   = roots[i].panel;
                 VisualElement focused = panel?.focusController?.focusedElement as VisualElement;
 
                 if (focused != null)
@@ -142,13 +142,13 @@ namespace Test.PlayModeTests
         /// <summary>The element showing a field of the chosen member as a piece tried on would make it; null with none.</summary>
         internal static PartyMemberNumberChange ShownChange(string field)
         {
-            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+            List<VisualElement> roots = UseCaseUI.Roots();
 
-            for (int i = 0; i < documents.Length; i++)
+            for (int i = 0; i < roots.Count; i++)
             {
-                List<PartyMemberNumberChange> changes = documents[i].rootVisualElement?.Query<PartyMemberNumberChange>().ToList();
+                List<PartyMemberNumberChange> changes = roots[i].Query<PartyMemberNumberChange>().ToList();
 
-                for (int c = 0; changes != null && c < changes.Count; c++)
+                for (int c = 0; c < changes.Count; c++)
                 {
                     if (changes[c].Field == field)
                     {
@@ -241,13 +241,13 @@ namespace Test.PlayModeTests
         /// <summary>The open menu's entry running a command or opening a menu, by that name; null where it has none.</summary>
         internal static MenuEntry FindEntry(string name)
         {
-            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+            List<VisualElement> roots = UseCaseUI.Roots();
 
-            for (int i = 0; i < documents.Length; i++)
+            for (int i = 0; i < roots.Count; i++)
             {
-                List<MenuEntry> entries = documents[i].rootVisualElement?.Query<MenuEntry>().ToList();
+                List<MenuEntry> entries = roots[i].Query<MenuEntry>().ToList();
 
-                for (int e = 0; entries != null && e < entries.Count; e++)
+                for (int e = 0; e < entries.Count; e++)
                 {
                     if (entries[e].Opens == name || entries[e].Command == name)
                     {
@@ -270,11 +270,11 @@ namespace Test.PlayModeTests
         // The open menu's element of a type and a name; null where it has none.
         private static T Find<T>(string name) where T : VisualElement
         {
-            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+            List<VisualElement> roots = UseCaseUI.Roots();
 
-            for (int i = 0; i < documents.Length; i++)
+            for (int i = 0; i < roots.Count; i++)
             {
-                T element = documents[i].rootVisualElement?.Q<T>(name);
+                T element = roots[i].Q<T>(name);
 
                 if (element != null)
                 {
@@ -472,10 +472,11 @@ namespace Test.PlayModeTests
 
         /// <summary>
         /// The title taking the player's keys with New Game focused, a language chosen first if it asks for one, as on a
-        /// first run. A menu drops every key until it has finished entering, after it has focused its first button, so
-        /// the title has them once New Game moves down to Load Game and back.
+        /// first run. The language menu reads Confirm itself, so it is pressed on the keyboard. A menu drops every key
+        /// until it has finished entering, after it has focused its first button, so the title has them once New Game
+        /// moves down to Load Game and back.
         /// </summary>
-        internal static IEnumerator ReachTitle()
+        internal static IEnumerator ReachTitle(UseCaseInput input)
         {
             float end = Time.realtimeSinceStartup + 10f;
 
@@ -508,7 +509,7 @@ namespace Test.PlayModeTests
                 }
                 else if (focused != null)
                 {
-                    Submit();
+                    yield return input.Talk();
                 }
 
                 yield return Wait.Seconds(0.3f);

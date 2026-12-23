@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RPGFramework.Field;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -48,9 +49,10 @@ namespace Test.PlayModeTests
         /// <summary>Whether a transition has covered the screen: Core's overlay shows its backdrop, its first element, once it has.</summary>
         internal static bool IsCovered()
         {
-            GameObject overlay = GameObject.Find("Transitions");
+            GameObject    overlay = GameObject.Find("Transitions");
+            VisualElement root    = overlay != null ? UseCaseUI.Root(overlay.GetComponent<PanelRenderer>()) : null;
 
-            return overlay != null && overlay.GetComponent<UIDocument>().rootVisualElement[0].resolvedStyle.display == DisplayStyle.Flex;
+            return root != null && root[0][0].resolvedStyle.display == DisplayStyle.Flex;
         }
 
         /// <summary>
@@ -64,13 +66,11 @@ namespace Test.PlayModeTests
                 return false;
             }
 
-            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+            List<VisualElement> roots = UseCaseUI.Roots();
 
-            for (int i = 0; i < documents.Length; i++)
+            for (int i = 0; i < roots.Count; i++)
             {
-                VisualElement root = documents[i].rootVisualElement;
-
-                if (root != null && root.Query(className: PAUSE).Where(p => p.resolvedStyle.display == DisplayStyle.Flex).First() != null)
+                if (roots[i].Query(className: PAUSE).Where(p => p.resolvedStyle.display == DisplayStyle.Flex).First() != null)
                 {
                     return true;
                 }

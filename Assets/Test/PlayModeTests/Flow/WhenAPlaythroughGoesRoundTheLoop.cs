@@ -74,7 +74,7 @@ namespace Test.PlayModeTests.Flow
                 yield return Wait.Seconds(0.25f);
             }
 
-            yield return UseCaseMenu.ReachTitle();
+            yield return UseCaseMenu.ReachTitle(m_Input);
 
             UseCaseMenu.Submit();
 

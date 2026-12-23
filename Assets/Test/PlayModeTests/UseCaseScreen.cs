@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -79,11 +80,11 @@ namespace Test.PlayModeTests
 
         private static VisualElement Layer()
         {
-            UIDocument[] documents = Object.FindObjectsByType<UIDocument>();
+            List<VisualElement> roots = UseCaseUI.Roots();
 
-            for (int i = 0; i < documents.Length; i++)
+            for (int i = 0; i < roots.Count; i++)
             {
-                VisualElement layer = documents[i].rootVisualElement?.Q("ScreenFade");
+                VisualElement layer = roots[i].Q("ScreenFade");
 
                 if (layer != null)
                 {
