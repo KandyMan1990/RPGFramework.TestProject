@@ -31,3 +31,6 @@ MonoBehaviour:
   - UseCases/Command
   - UseCases/Speed
   - UseCases/Marker
+  - UseCases/Mark
+  - UseCases/MarkPage
+  - UseCases/MarkQuestion
