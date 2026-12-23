@@ -22,3 +22,12 @@ MonoBehaviour:
   - UseCases/First
   - UseCases/Second
   - UseCases/Button
+  - UseCases/Name
+  - UseCases/Member
+  - UseCases/Word
+  - UseCases/Number
+  - UseCases/Plural
+  - UseCases/Icon
+  - UseCases/Command
+  - UseCases/Speed
+  - UseCases/Marker

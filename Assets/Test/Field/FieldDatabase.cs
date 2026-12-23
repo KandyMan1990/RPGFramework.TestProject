@@ -73,6 +73,9 @@ namespace Test.Field
 					{
 						"UseCases",
 						"TestField",
+						"Items",
+						"Characters",
+						"TestCharacters",
 					},
 					0UL,
 					0UL,

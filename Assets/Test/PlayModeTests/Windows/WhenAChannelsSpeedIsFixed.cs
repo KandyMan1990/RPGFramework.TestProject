@@ -46,7 +46,7 @@ namespace Test.PlayModeTests.Windows
             uint before = UseCaseGame.ReadUint("Money");
 
             yield return m_Input.Talk();
-            yield return Wait.Until(() => UseCaseDialogue.Shown() != null, 5f, "the first line showed");
+            yield return UseCaseDialogue.WaitForTyping(null, "the first line started to type");
 
             VisualElement first = UseCaseDialogue.Shown();
 
@@ -67,7 +67,7 @@ namespace Test.PlayModeTests.Windows
             uint before = UseCaseGame.ReadUint("Money");
 
             yield return m_Input.Talk();
-            yield return Wait.Until(() => UseCaseDialogue.Shown() != null, 5f, "the first line showed");
+            yield return UseCaseDialogue.WaitForTyping(null, "the first line started to type");
 
             VisualElement first = UseCaseDialogue.Shown();
             float         end   = Time.realtimeSinceStartup + 8f;
@@ -80,7 +80,7 @@ namespace Test.PlayModeTests.Windows
                 yield return Wait.Seconds(0.25f);
             }
 
-            yield return Wait.Until(() => UseCaseDialogue.Shown() != null && UseCaseDialogue.Shown() != first, 5f, "the second line showed");
+            yield return UseCaseDialogue.WaitForTyping(first, "the second line started to type");
             yield return Wait.Seconds(1f);
             yield return m_Input.Talk();
             yield return Wait.Until(() => UseCaseGame.ReadUint("Money") == before + 1, 3f, "one press a second in closed the second line, typed at the player's speed");

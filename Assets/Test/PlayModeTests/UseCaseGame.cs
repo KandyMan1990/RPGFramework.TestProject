@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Threading.Tasks;
 using RPGFramework.Core;
+using RPGFramework.Core.Databases;
 using RPGFramework.Core.Memory;
 using RPGFramework.Core.SaveData;
 using RPGFramework.Core.Store;
@@ -10,6 +11,7 @@ using RPGFramework.Field.SharedTypes.Stores;
 using RPGFramework.DI;
 using RPGFramework.Field;
 using RPGFramework.Hashing;
+using RPGFramework.Localisation;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -61,6 +63,21 @@ namespace Test.PlayModeTests
             InputAction confirm = Action(UseCaseProject.CONFIRM);
 
             yield return Wait.Until(() => UseCaseField.Loaded() != null && confirm.enabled, 10f, $"{field} took the player's input");
+        }
+
+        /// <summary>As <see cref="Enter(string,int)" />, the game in English, for a use case that reads a line word for word.</summary>
+        internal static IEnumerator EnterInEnglish(string field, int spawn)
+        {
+            yield return Enter(field, spawn);
+            yield return Wait.For(Resolve<ILocalisationService>().SetCurrentLanguage("en-GB"));
+        }
+
+        /// <summary>What the Character Database calls a character in the game's language, its sheet loaded by the field.</summary>
+        internal static string NameOf(string character)
+        {
+            Resolve<ICharacterDatabase>().TryGetDefinition(Fnv1a64.Hash(character), out CharacterDefinition definition);
+
+            return Resolve<ILocalisationService>().Get(definition.NameKey);
         }
 
         /// <summary>The playthrough a save holds, begun as Load Game begins it and its field entered, once it takes the player's input.</summary>

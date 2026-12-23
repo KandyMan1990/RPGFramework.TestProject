@@ -42,6 +42,57 @@ namespace Test.PlayModeTests
             return window.Q<Label>("Text").text;
         }
 
+        /// <summary>Whether it shows the marker that says there is another page.</summary>
+        internal static bool IsMarked(VisualElement window)
+        {
+            return window.Q<VisualElement>("NextPage").resolvedStyle.visibility == Visibility.Visible;
+        }
+
+        /// <summary>A window opens holding <paramref name="text" />, its speaker's line first, as its label is given it.</summary>
+        internal static IEnumerator WaitFor(string text)
+        {
+            float  end   = Time.realtimeSinceStartup + 5f;
+            string shown = null;
+
+            while (shown != text)
+            {
+                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), $"a window showed [{text}] within five seconds; it showed [{shown}]");
+
+                yield return null;
+
+                VisualElement window = Shown();
+
+                shown = window != null ? Text(window) : null;
+            }
+        }
+
+        /// <summary>
+        /// A window other than <paramref name="before" /> starts to type its line. Presses are timed from here, not from the
+        /// window showing: one made while it still opens is nobody's, so a stall then would lose it.
+        /// </summary>
+        internal static IEnumerator WaitForTyping(VisualElement before, string what)
+        {
+            return Wait.Until(() => Shown() != null && Shown() != before && !string.IsNullOrEmpty(Text(Shown())), 5f, what);
+        }
+
+        /// <summary>Confirm pressed until the window holds <paramref name="text" />, the next page or the next line.</summary>
+        internal static IEnumerator TurnTo(UseCaseInput input, string text)
+        {
+            float end = Time.realtimeSinceStartup + 8f;
+
+            while (Shown() == null || Text(Shown()) != text)
+            {
+                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), $"the window was turned to [{text}] within eight seconds");
+
+                if (Shown() != null)
+                {
+                    yield return input.Talk();
+                }
+
+                yield return Wait.Seconds(0.25f);
+            }
+        }
+
         internal static bool IsAt(VisualElement window, float x, float y)
         {
             return Mathf.Approximately(window.style.left.value.value, x) && Mathf.Approximately(window.style.top.value.value, y);

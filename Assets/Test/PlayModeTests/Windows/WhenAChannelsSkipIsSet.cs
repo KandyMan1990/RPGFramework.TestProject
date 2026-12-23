@@ -44,7 +44,7 @@ namespace Test.PlayModeTests.Windows
         {
             yield return Enter();
             yield return m_Input.Talk();
-            yield return Line(null, "the first line showed");
+            yield return UseCaseDialogue.WaitForTyping(null, "the first line started to type");
 
             VisualElement first = UseCaseDialogue.Shown();
 
@@ -60,12 +60,12 @@ namespace Test.PlayModeTests.Windows
             uint before = UseCaseGame.ReadUint("Money");
 
             yield return m_Input.Talk();
-            yield return Line(null, "the first line showed");
+            yield return UseCaseDialogue.WaitForTyping(null, "the first line started to type");
 
             VisualElement first = UseCaseDialogue.Shown();
 
             yield return PressTwiceEarly();
-            yield return Line(first, "the second line showed");
+            yield return UseCaseDialogue.WaitForTyping(first, "the second line started to type");
 
             VisualElement second = UseCaseDialogue.Shown();
 
@@ -87,12 +87,12 @@ namespace Test.PlayModeTests.Windows
             uint before = UseCaseGame.ReadUint("Money");
 
             yield return m_Input.Talk();
-            yield return Line(null, "the first line showed");
+            yield return UseCaseDialogue.WaitForTyping(null, "the first line started to type");
 
             VisualElement first = UseCaseDialogue.Shown();
 
             yield return PressTwiceEarly();
-            yield return Line(first, "the second line showed");
+            yield return UseCaseDialogue.WaitForTyping(first, "the second line started to type");
 
             VisualElement second = UseCaseDialogue.Shown();
             float         end    = Time.realtimeSinceStartup + 5f;
@@ -105,7 +105,7 @@ namespace Test.PlayModeTests.Windows
                 yield return Wait.Seconds(0.25f);
             }
 
-            yield return Line(second, "the third line showed");
+            yield return UseCaseDialogue.WaitForTyping(second, "the third line started to type");
             yield return PressTwiceEarly();
             yield return Wait.Until(() => UseCaseGame.ReadUint("Money") == before + 1, 1f, "two presses under a second in closed the third line, as the game's choice, set true, lets a press finish its typing");
         }
@@ -117,16 +117,9 @@ namespace Test.PlayModeTests.Windows
             m_Entered = true;
         }
 
-        // A window that is not the one before it, once it has opened enough to show.
-        private static IEnumerator Line(VisualElement before, string what)
-        {
-            yield return Wait.Until(() => UseCaseDialogue.Shown() != null && UseCaseDialogue.Shown() != before, 5f, what);
-        }
-
-        // The line shows as its window starts to open, a third of a second before it starts to type.
         private IEnumerator PressTwiceEarly()
         {
-            yield return Wait.Seconds(0.6f);
+            yield return Wait.Seconds(0.3f);
             yield return m_Input.Talk();
             yield return Wait.Seconds(0.3f);
             yield return m_Input.Talk();

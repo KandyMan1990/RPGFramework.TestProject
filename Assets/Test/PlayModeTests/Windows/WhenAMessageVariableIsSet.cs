@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine.TestTools;
 
@@ -31,7 +32,7 @@ namespace Test.PlayModeTests.Windows
 
             yield return m_Input.Talk();
 
-            yield return Wait.Until(() => UseCaseDialogue.Shown() != null && UseCaseDialogue.Text(UseCaseDialogue.Shown()).Contains("1234"), 5f, "the window showed 1234");
+            yield return Wait.Until(() => UseCaseDialogue.Shown() != null && Regex.IsMatch(UseCaseDialogue.Text(UseCaseDialogue.Shown()), @"\b1\D?234\b"), 5f, "the window showed 1234, its thousands grouped as the language groups them");
             yield return UseCaseDialogue.Dismiss(m_Input);
         }
     }

@@ -55,3 +55,6 @@ MonoBehaviour:
   - m_Name: TestPet
     m_NameKey: TestCharacters/TestPet
     m_Portrait: {fileID: 0}
+  - m_Name: Knight
+    m_NameKey: Characters/Knight
+    m_Portrait: {fileID: 0}

@@ -7,6 +7,7 @@ using RPGFramework.Battle.Stores;
 using RPGFramework.Core;
 using RPGFramework.Core.Audio;
 using RPGFramework.Core.Databases;
+using RPGFramework.Core.Dialogue;
 using RPGFramework.Core.Dialogue.UI;
 using RPGFramework.Core.Equipment;
 using RPGFramework.Core.Items;
@@ -115,6 +116,7 @@ namespace Test
 
             container.BindSingleton<IBattleCompleteStateStore, BattleCompleteStateStore>();
 
+            container.BindSingleton<IDialogueCommandDatabase, TestDialogueCommandDatabase>();
             container.BindSingleton<IItemEffectDatabase, TestItemEffectDatabase>();
             container.BindSingleton<ISpellStockStore, SpellStockStore>();
             container.BindSingleton<ISpellProvider, TestSpellProvider>();
