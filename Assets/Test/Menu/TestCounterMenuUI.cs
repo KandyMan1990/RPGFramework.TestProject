@@ -1,4 +1,5 @@
 using System.Globalization;
+using RPGFramework.Core.UI;
 using RPGFramework.Localisation;
 using RPGFramework.Menu;
 using RPGFramework.Menu.SubMenus.UI;
@@ -19,7 +20,7 @@ namespace Test.Menu
         [LayoutElement(NUMBER)]
         private Label m_Number;
 
-        public TestCounterMenuUI(IMenuUIProvider uiProvider, ILocalisationService localisationService) : base(uiProvider, localisationService)
+        public TestCounterMenuUI(IMenuUIProvider uiProvider, ILocalisationService localisationService, IMarkupService markupService) : base(uiProvider, localisationService, markupService)
         {
             m_Number = null;
         }

@@ -32,6 +32,8 @@ namespace Test.PlayModeTests
         private const string PIECES  = "Pieces";
         private const string ENTRIES = "Codex";
 
+        private const string HELP_LINE_CLASS = "rpg-help-line";
+
         // The party menu's and the Shop menu's money.
         private const string MONEY_LABEL = "MoneyLabel";
 
@@ -136,6 +138,30 @@ namespace Test.PlayModeTests
                 }
 
                 return shown;
+            }
+        }
+
+        /// <summary>What the open menu's help line says, as its label is given it; empty where no menu shows one.</summary>
+        internal static string ShownHelp
+        {
+            get
+            {
+                List<VisualElement> roots = UseCaseUI.Roots();
+
+                for (int i = 0; i < roots.Count; i++)
+                {
+                    List<Label> lines = roots[i].Query<Label>(className: HELP_LINE_CLASS).ToList();
+
+                    for (int l = 0; l < lines.Count; l++)
+                    {
+                        if (UseCaseUI.IsDisplayed(lines[l]))
+                        {
+                            return lines[l].text;
+                        }
+                    }
+                }
+
+                return string.Empty;
             }
         }
 
