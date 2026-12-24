@@ -214,6 +214,14 @@ namespace Test.PlayModeTests
             Resolve<IMemoryService>().WriteBool(definition.Bank, (ushort)definition.Offset, value);
         }
 
+        /// <summary>One element of an array, as a script names it <c>$CodexQuests[0]</c>.</summary>
+        internal static void WriteByte(string variable, int element, byte value)
+        {
+            VariableDefinition definition = Find(variable);
+
+            Resolve<IMemoryService>().WriteByte(definition.Bank, (ushort)definition.GetElementOffset(element), value);
+        }
+
         private static VariableDefinition Find(string variable)
         {
             Resolve<IVariableMap>().TryGetVariable(variable, out VariableDefinition definition);

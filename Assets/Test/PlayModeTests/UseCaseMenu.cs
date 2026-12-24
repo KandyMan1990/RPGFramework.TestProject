@@ -114,6 +114,28 @@ namespace Test.PlayModeTests
         /// <summary>What the state of the entry in this row of the Codex's list is called, as its slot shows it.</summary>
         internal static string ShownState(int row) => FindList(ENTRIES).contentContainer[row].Q<CodexState>().text;
 
+        /// <summary>The title of the entry being read, its page's text beside it; null while the cursor is not on its text.</summary>
+        internal static string ReadTitle => (Focused() as CodexText)?.parent.Q<CodexTitle>().text;
+
+        /// <summary>Whether the entry being read is shown on its own, without the codex's categories and list.</summary>
+        internal static bool IsReadAlone
+        {
+            get
+            {
+                VisualElement element = Focused() as CodexText;
+
+                while (element != null && !element.ClassListContains("rpg-codex-alone"))
+                {
+                    element = element.parent;
+                }
+
+                return element != null;
+            }
+        }
+
+        /// <summary>The text of the link chosen on the page being read; null with none.</summary>
+        internal static string ChosenLink => (Focused() as CodexText)?.Q(className: "rpg-codex-link-chosen")?.Q<TextElement>().text;
+
         /// <summary>How many paragraphs the entry being read shows; -1 while the cursor is not on its text.</summary>
         internal static int ShownParagraphs
         {
@@ -385,13 +407,14 @@ namespace Test.PlayModeTests
 
         /// <summary>
         /// The party menu opened over the field, once its first entry has the cursor. A field takes the player's input again
-        /// as a menu over it closes, but drops Menu until the screen has faded back in, so a tap is sent again until the
-        /// field gives its input up.
+        /// a moment after a menu over it has closed, but drops Menu until the screen has faded back in, so a tap is sent
+        /// again until the field gives its input up.
         /// </summary>
         internal static IEnumerator OpenPartyMenu(UseCaseInput input)
         {
             InputAction confirm = UseCaseGame.Action(UseCaseProject.CONFIRM);
 
+            yield return Wait.Until(() => confirm.enabled, 5f, "the field took the player's input");
             yield return TapUntil(input, input.Keyboard.qKey, () => !confirm.enabled, "the field took Menu");
             yield return Wait.Until(() => UseCaseGame.IsMenuOpen && FocusedName == ITEM, 5f, "the party menu opened on Item");
         }

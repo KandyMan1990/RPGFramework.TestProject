@@ -26,3 +26,6 @@ MonoBehaviour:
   - CodexMenu/Unknown
   - CodexMenu/Found
   - CodexMenu/ReadHelp
+  - CodexMenu/Tutorials
+  - CodexMenu/TutorialsHelp
+  - CodexMenu/AloneHelp

@@ -28,6 +28,10 @@ MonoBehaviour:
     m_Array: CodexBestiary
     m_StateKeys: []
     m_NextElement: 3
+  - m_Name: Tutorials
+    m_Array: CodexTutorials
+    m_StateKeys: []
+    m_NextElement: 3
   m_Entries:
   - m_Name: Arrival
     m_Category: Journal
@@ -37,8 +41,11 @@ MonoBehaviour:
     m_ListedFrom: 1
     m_Paragraphs:
     - m_TextKey: Journal/ArrivalText
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
       m_From: 0
       m_To: 0
+      m_ShownWhen: []
   - m_Name: Cellar
     m_Category: Journal
     m_Element: 1
@@ -47,11 +54,17 @@ MonoBehaviour:
     m_ListedFrom: 1
     m_Paragraphs:
     - m_TextKey: Journal/CellarText
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
       m_From: 0
       m_To: 0
+      m_ShownWhen: []
     - m_TextKey: Journal/CellarMore
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
       m_From: 2
       m_To: 0
+      m_ShownWhen: []
   - m_Name: OldLetter
     m_Category: Quests
     m_Element: 0
@@ -60,14 +73,23 @@ MonoBehaviour:
     m_ListedFrom: 1
     m_Paragraphs:
     - m_TextKey: Quests/OldLetterStarted
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
       m_From: 1
       m_To: 1
+      m_ShownWhen: []
     - m_TextKey: Quests/OldLetterDone
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
       m_From: 2
       m_To: 2
+      m_ShownWhen: []
     - m_TextKey: Quests/OldLetterFailed
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
       m_From: 3
       m_To: 3
+      m_ShownWhen: []
   - m_Name: Slime
     m_Category: Bestiary
     m_Element: 0
@@ -76,11 +98,17 @@ MonoBehaviour:
     m_ListedFrom: 1
     m_Paragraphs:
     - m_TextKey: Bestiary/SlimeText
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
       m_From: 0
       m_To: 0
+      m_ShownWhen: []
     - m_TextKey: Bestiary/SlimeBeaten
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
       m_From: 2
       m_To: 0
+      m_ShownWhen: []
   - m_Name: Wolf
     m_Category: Bestiary
     m_Element: 1
@@ -89,11 +117,17 @@ MonoBehaviour:
     m_ListedFrom: 1
     m_Paragraphs:
     - m_TextKey: Bestiary/WolfText
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
       m_From: 0
       m_To: 0
+      m_ShownWhen: []
     - m_TextKey: Bestiary/WolfBeaten
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
       m_From: 2
       m_To: 0
+      m_ShownWhen: []
   - m_Name: Bandit
     m_Category: Bestiary
     m_Element: 2
@@ -102,8 +136,77 @@ MonoBehaviour:
     m_ListedFrom: 1
     m_Paragraphs:
     - m_TextKey: Bestiary/BanditText
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
       m_From: 0
       m_To: 0
+      m_ShownWhen: []
     - m_TextKey: Bestiary/BanditBeaten
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
       m_From: 2
       m_To: 0
+      m_ShownWhen: []
+  - m_Name: Basics
+    m_Category: Tutorials
+    m_Element: 0
+    m_TitleKey: Tutorials/Basics
+    m_Picture: {fileID: 0}
+    m_ListedFrom: 1
+    m_Paragraphs:
+    - m_TextKey: Tutorials/BasicsText
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
+      m_From: 0
+      m_To: 0
+      m_ShownWhen: []
+    - m_TextKey: 
+      m_LeadsTo: Moving
+      m_Picture: {fileID: 0}
+      m_From: 0
+      m_To: 0
+      m_ShownWhen: []
+    - m_TextKey: 
+      m_LeadsTo: Shops
+      m_Picture: {fileID: 0}
+      m_From: 0
+      m_To: 0
+      m_ShownWhen: []
+  - m_Name: Moving
+    m_Category: Tutorials
+    m_Element: 1
+    m_TitleKey: Tutorials/Moving
+    m_Picture: {fileID: 0}
+    m_ListedFrom: 1
+    m_Paragraphs:
+    - m_TextKey: Tutorials/MovingText
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
+      m_From: 0
+      m_To: 0
+      m_ShownWhen: []
+    - m_TextKey: Tutorials/MovingMenu
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
+      m_From: 0
+      m_To: 0
+      m_ShownWhen: []
+  - m_Name: Shops
+    m_Category: Tutorials
+    m_Element: 2
+    m_TitleKey: Tutorials/Shops
+    m_Picture: {fileID: 0}
+    m_ListedFrom: 1
+    m_Paragraphs:
+    - m_TextKey: Tutorials/ShopsText
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
+      m_From: 0
+      m_To: 0
+      m_ShownWhen: []
+    - m_TextKey: Tutorials/ShopsMoney
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
+      m_From: 0
+      m_To: 0
+      m_ShownWhen: []

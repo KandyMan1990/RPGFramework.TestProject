@@ -1269,4 +1269,15 @@ MonoBehaviour:
     m_Description: 'The seconds a paused module''s word stays lit, and then out, as it blinks. Only its default is used: the game''s own, above zero'
     m_DefaultValue: 1050253722
     m_ElementDefaults: []
-  m_LastVariableId: 80
+  - m_Id: 81
+    m_Name: CodexTutorials
+    m_Bank: 0
+    m_Width: 2
+    m_Count: 16
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 4856
+    m_Description: 'The tutorials'' states, an element each: 1 taught (the codex)'
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 81
