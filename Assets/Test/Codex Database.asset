@@ -31,7 +31,7 @@ MonoBehaviour:
   - m_Name: Tutorials
     m_Array: CodexTutorials
     m_StateKeys: []
-    m_NextElement: 3
+    m_NextElement: 4
   m_Entries:
   - m_Name: Arrival
     m_Category: Journal
@@ -205,6 +205,19 @@ MonoBehaviour:
       m_To: 0
       m_ShownWhen: []
     - m_TextKey: Tutorials/ShopsMoney
+      m_LeadsTo: 
+      m_Picture: {fileID: 0}
+      m_From: 0
+      m_To: 0
+      m_ShownWhen: []
+  - m_Name: Equipping
+    m_Category: Tutorials
+    m_Element: 3
+    m_TitleKey: Tutorials/Equipping
+    m_Picture: {fileID: 0}
+    m_ListedFrom: 1
+    m_Paragraphs:
+    - m_TextKey: Tutorials/EquippingText
       m_LeadsTo: 
       m_Picture: {fileID: 0}
       m_From: 0

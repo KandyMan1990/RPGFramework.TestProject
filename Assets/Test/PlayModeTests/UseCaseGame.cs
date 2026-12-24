@@ -12,6 +12,8 @@ using RPGFramework.DI;
 using RPGFramework.Field;
 using RPGFramework.Hashing;
 using RPGFramework.Localisation;
+using RPGFramework.Menu.SharedTypes;
+using RPGFramework.Menu.SharedTypes.Stores;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -90,6 +92,14 @@ namespace Test.PlayModeTests
             InputAction confirm = Action(UseCaseProject.CONFIRM);
 
             yield return Wait.Until(() => UseCaseField.Loaded() != null && confirm.enabled, 10f, $"{file}'s field took the player's input");
+        }
+
+        /// <summary>A menu opened over the field on an argument, as a field's script opens one.</summary>
+        internal static IEnumerator OpenMenu(ulong menu, ulong argument)
+        {
+            Resolve<IMenuArgsStore>().Set(new MenuArgs(menu, argument));
+
+            yield return Wait.For(m_Core.RequestModuleChangeAsync(FieldOutcomes.OPEN_MENU));
         }
 
         /// <summary>Cancel pressed until the menu has closed, as a player backs out of it.</summary>

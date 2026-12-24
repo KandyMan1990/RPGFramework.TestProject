@@ -35,3 +35,4 @@ MonoBehaviour:
   - UseCases/MarkPage
   - UseCases/MarkQuestion
   - UseCases/Money
+  - UseCases/Teacher

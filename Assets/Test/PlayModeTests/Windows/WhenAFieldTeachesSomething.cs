@@ -8,7 +8,8 @@ namespace Test.PlayModeTests.Windows
 {
     /// <summary>
     /// UseCaseCodexPage, from spawn point 37 of UseCaseWindows: talked to, `GET_CODEX_STATE Shops` and, while that is 0,
-    /// `OPEN_MENU Codex Shops`. The tutorial is shown by itself the first time only, and is in the codex from then on.
+    /// `OPEN_MENU Codex Shops`. The tutorial is shown by itself the first time only, and is in the codex from then on. Confirm
+    /// at its end leaving it is the 2D project's to test, as Shops ends here with a line that plays Buying.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]
     internal sealed class WhenAFieldTeachesSomething
@@ -51,13 +52,6 @@ namespace Test.PlayModeTests.Windows
             // the codex's list behind the page, the menu would stay open on it.
             yield return UseCaseMenu.TapUntil(m_Input, m_Input.Keyboard.escapeKey, () => !UseCaseMenu.IsReadAlone, "Cancel left the page");
             yield return Wait.Until(() => !UseCaseGame.IsMenuOpen, 5f, "leaving the page left the menu");
-        }
-
-        [UnityTest]
-        public IEnumerator ThenConfirmAtItsEndReturnsToTheField()
-        {
-            yield return BeTaught();
-            yield return UseCaseMenu.SubmitUntil(() => !UseCaseGame.IsMenuOpen, "Confirm read the page to its end and left the menu");
         }
 
         [UnityTest]

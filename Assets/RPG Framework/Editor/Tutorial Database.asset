@@ -1,0 +1,216 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f17dc159ad2347799d5d4f17b974682, type: 3}
+  m_Name: Tutorial Database
+  m_EditorClassIdentifier: RPGFramework.Menu.Editor::RPGFramework.Menu.Editor.TutorialDatabaseAsset
+  m_TimeBetweenPresses: 0.5
+  m_Tutorials:
+  - m_Name: Equipping
+    m_Menu: Party
+    m_OpenedOn: 
+    m_CodexEntry: Equipping
+    m_Save: Equipping
+    m_Sheets:
+    - TutorialWords
+    m_Steps:
+    - m_Kind: 0
+      m_Text: TutorialWords/EquipStart
+      m_Position: {x: 250, y: 760}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: 
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 1
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: Equip
+      m_Button: 
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 2
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: Confirm
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 1
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: TestCharacterSquall
+      m_Button: 
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 2
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: Confirm
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 0
+      m_Text: TutorialWords/EquipSlots
+      m_Position: {x: 250, y: 760}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: 
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 1
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: Weapon
+      m_Button: 
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 2
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: Confirm
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 0
+      m_Text: TutorialWords/EquipPieces
+      m_Position: {x: 250, y: 760}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: 
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 1
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: IronSword
+      m_Button: 
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 0
+      m_Text: TutorialWords/EquipChange
+      m_Position: {x: 250, y: 760}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: 
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 2
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: Confirm
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 2
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: Cancel
+      m_Times: 2
+      m_Seconds: 1
+  - m_Name: Buying
+    m_Menu: Shop
+    m_OpenedOn: Armoury
+    m_CodexEntry: Shops
+    m_Save: Buying
+    m_Sheets:
+    - TutorialWords
+    m_Steps:
+    - m_Kind: 0
+      m_Text: TutorialWords/BuyStart
+      m_Position: {x: 250, y: 800}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: 
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 1
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: Buy
+      m_Button: 
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 2
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: Confirm
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 1
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: IronSword
+      m_Button: 
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 0
+      m_Text: TutorialWords/BuyWho
+      m_Position: {x: 250, y: 800}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: 
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 2
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: Confirm
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 0
+      m_Text: TutorialWords/BuyHowMany
+      m_Position: {x: 250, y: 800}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: 
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 2
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: Right
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 2
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: Confirm
+      m_Times: 1
+      m_Seconds: 1
+    - m_Kind: 2
+      m_Text: 
+      m_Position: {x: 0, y: 0}
+      m_Style: 0
+      m_GoTo: 
+      m_Button: Cancel
+      m_Times: 2
+      m_Seconds: 1
