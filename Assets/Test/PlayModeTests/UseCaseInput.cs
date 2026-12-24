@@ -12,7 +12,7 @@ namespace Test.PlayModeTests
 
         internal UseCaseInput()
         {
-            m_Fixture = new InputTestFixture();
+            m_Fixture = new PlayModeInputFixture();
             m_Fixture.Setup();
 
             m_Keyboard = InputSystem.AddDevice<Keyboard>();

@@ -22,7 +22,7 @@ namespace Test.PlayModeTests.SystemAndModules
         [SetUp]
         public void SetUp()
         {
-            m_Input = new InputTestFixture();
+            m_Input = new PlayModeInputFixture();
             m_Input.Setup();
 
             m_Keyboard = InputSystem.AddDevice<Keyboard>();
