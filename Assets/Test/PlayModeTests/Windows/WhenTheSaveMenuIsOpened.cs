@@ -1,5 +1,6 @@
 using System.Collections;
 using NUnit.Framework;
+using RPGFramework.Core.SaveData;
 using RPGFramework.Menu.SharedTypes.Constants;
 using RPGFramework.Menu.SharedTypes.Stores;
 using UnityEngine.TestTools;
@@ -41,6 +42,33 @@ namespace Test.PlayModeTests.Windows
 
             yield return UseCaseGame.CloseMenu(m_Input);
             yield return Wait.Until(() => UseCaseGame.ReadUint("Money") == before + 1, 5f, "the script went on once the save menu closed");
+        }
+
+        [UnityTest]
+        public IEnumerator ThenItListsNoAutosave()
+        {
+            UseCaseAutosaves autosaves = new UseCaseAutosaves();
+
+            try
+            {
+                yield return UseCaseGame.Enter(UseCaseField.WINDOWS, 8);
+
+                ISaveDataService saves = UseCaseGame.Resolve<ISaveDataService>();
+
+                saves.WriteAutosave();
+
+                yield return UseCaseGame.OpenMenu(MenuIds.Save, 0);
+                yield return Wait.Until(() => UseCaseMenu.Focused() != null, 5f, "the save menu listed the saves");
+
+                Assert.That(UseCaseAutosaves.ListedSlots, Is.EqualTo(saves.GetListOfSaveFiles().Length - 1), "every save listed but the autosave");
+                Assert.That(UseCaseAutosaves.ListedAutosaves, Is.EqualTo(0), "no slot says it is an autosave");
+
+                yield return UseCaseGame.CloseMenu(m_Input);
+            }
+            finally
+            {
+                autosaves.PutBack();
+            }
         }
     }
 }

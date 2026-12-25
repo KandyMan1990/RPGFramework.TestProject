@@ -28,7 +28,16 @@
                 </Bindings>
             </ui:Label>
         </RPGFramework.Menu.UI.SaveSlotDetails>
-        <RPGFramework.Menu.UI.SaveSlotDate name="Written" class="rpg-ui-label" style="margin-left: 40px;"/>
+        <ui:VisualElement name="WrittenBy" style="margin-left: 40px; flex-shrink: 0; align-items: flex-end;">
+            <RPGFramework.Menu.UI.SaveSlotAutosave name="Autosave">
+                <ui:Label text="Autosave" class="rpg-ui-label">
+                    <Bindings>
+                        <RPGFramework.Localisation.StaticLocalisedText property="text" key="SaveMenu/Autosave"/>
+                    </Bindings>
+                </ui:Label>
+            </RPGFramework.Menu.UI.SaveSlotAutosave>
+            <RPGFramework.Menu.UI.SaveSlotDate name="Written" class="rpg-ui-label"/>
+        </ui:VisualElement>
         <RPGFramework.Menu.UI.SaveSlotShownWhen problem="Damaged" name="Damaged" style="margin-left: 40px;">
             <ui:Label text="Damaged" class="rpg-ui-label">
                 <Bindings>

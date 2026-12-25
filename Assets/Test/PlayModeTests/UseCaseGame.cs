@@ -203,6 +203,15 @@ namespace Test.PlayModeTests
             return Resolve<IMemoryService>().ReadFloat(definition.Bank, (ushort)definition.Offset);
         }
 
+        /// <summary>A field of one record of a record variable, as a script names it <c>$PartyPoses[0].Facing</c>.</summary>
+        internal static float ReadFloat(string variable, int record, string field)
+        {
+            VariableDefinition definition = Find(variable);
+            int                offset     = definition.GetElementOffset(record) + definition.GetFieldOffset(field);
+
+            return Resolve<IMemoryService>().ReadFloat(definition.Bank, (ushort)offset);
+        }
+
         internal static ulong ReadUlong(string variable)
         {
             VariableDefinition definition = Find(variable);
