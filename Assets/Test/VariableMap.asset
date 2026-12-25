@@ -1291,4 +1291,15 @@ MonoBehaviour:
     m_Description: 'How many autosaves the game keeps, the oldest written over once there are that many. Only its default is used: the game''s own number, zero for none'
     m_DefaultValue: 3
     m_ElementDefaults: []
-  m_LastVariableId: 82
+  - m_Id: 83
+    m_Name: FrameRate
+    m_Bank: 3
+    m_Width: 4
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 2584
+    m_Description: 'The most frames a second the player has the game drawn at, on a computer: 0 to follow the display, vsync, or 65535 for no limit. Its default is a first launch''s'
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 83

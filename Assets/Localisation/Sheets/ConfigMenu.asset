@@ -44,3 +44,15 @@ MonoBehaviour:
   - ConfigMenu/Control_PreviousMember
   - ConfigMenu/Control_NextMember
   - ConfigMenu/Control_Run
+  - ConfigMenu/Full_Screen
+  - ConfigMenu/Full_Screen_Help
+  - ConfigMenu/Resolution
+  - ConfigMenu/Resolution_Help
+  - ConfigMenu/Frame_Rate
+  - ConfigMenu/Frame_Rate_Help
+  - ConfigMenu/VSync
+  - ConfigMenu/Unlimited
+  - ConfigMenu/Graphics
+  - ConfigMenu/Graphics_Help
+  - ConfigMenu/Performance
+  - ConfigMenu/Quality

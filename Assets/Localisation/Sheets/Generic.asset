@@ -28,3 +28,5 @@ MonoBehaviour:
   - Generic/Mp
   - Generic/Attack
   - Generic/Defence
+  - Generic/On
+  - Generic/Off
