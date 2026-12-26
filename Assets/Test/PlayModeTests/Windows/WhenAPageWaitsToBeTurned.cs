@@ -5,7 +5,8 @@ using UnityEngine.TestTools;
 namespace Test.PlayModeTests.Windows
 {
     /// <summary>
-    /// UseCasePageMarker: talked to, `One.{NewPage}Two.{NewPage Unmarked}Three.`, a page marked, one not, and the last.
+    /// UseCasePageMarker: talked to, `One.{NewPage}Two.{NewPage Unmarked}Three.`, in Core's own window, whose layout has no
+    /// arrow, so neither the page that could show one nor the others do.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]
     internal sealed class WhenAPageWaitsToBeTurned
@@ -25,20 +26,21 @@ namespace Test.PlayModeTests.Windows
         }
 
         [UnityTest]
-        public IEnumerator ThenOnlyAMarkedPageShowsTheMarker()
+        public IEnumerator ThenNoPageShowsAnArrow()
         {
             yield return UseCaseGame.EnterInEnglish(UseCaseField.WINDOWS, 31);
             yield return m_Input.Talk();
             yield return UseCaseDialogue.WaitFor("One.");
-            yield return Wait.Until(() => UseCaseDialogue.IsMarked(UseCaseDialogue.Shown()), 3f, "the first page showed the marker once it was typed");
+            yield return Wait.Seconds(1f);
+            Assert.IsFalse(UseCaseDialogue.IsMarked(UseCaseDialogue.Shown()), "the first page showed an arrow");
 
             yield return UseCaseDialogue.TurnTo(m_Input, "Two.");
             yield return Wait.Seconds(1f);
-            Assert.IsFalse(UseCaseDialogue.IsMarked(UseCaseDialogue.Shown()), "the second page showed the marker");
+            Assert.IsFalse(UseCaseDialogue.IsMarked(UseCaseDialogue.Shown()), "the second page showed an arrow");
 
             yield return UseCaseDialogue.TurnTo(m_Input, "Three.");
             yield return Wait.Seconds(1f);
-            Assert.IsFalse(UseCaseDialogue.IsMarked(UseCaseDialogue.Shown()), "the last page showed the marker");
+            Assert.IsFalse(UseCaseDialogue.IsMarked(UseCaseDialogue.Shown()), "the last page showed an arrow");
 
             yield return UseCaseDialogue.Dismiss(m_Input);
         }

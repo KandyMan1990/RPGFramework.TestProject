@@ -42,10 +42,12 @@ namespace Test.PlayModeTests
             return window.Q<Label>("Text").text;
         }
 
-        /// <summary>Whether it shows the marker that says there is another page.</summary>
+        /// <summary>Whether it shows an arrow that says there is another page, which only a layout with one can.</summary>
         internal static bool IsMarked(VisualElement window)
         {
-            return window.Q<VisualElement>("NextPage").resolvedStyle.visibility == Visibility.Visible;
+            VisualElement arrow = window.Q<VisualElement>("NextPage");
+
+            return arrow != null && arrow.resolvedStyle.visibility == Visibility.Visible;
         }
 
         /// <summary>A window opens holding <paramref name="text" />, its speaker's line first, as its label is given it.</summary>
