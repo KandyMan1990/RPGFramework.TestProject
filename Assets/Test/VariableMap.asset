@@ -1302,4 +1302,59 @@ MonoBehaviour:
     m_Description: 'The most frames a second the player has the game drawn at, on a computer: 0 to follow the display, vsync, or 65535 for no limit. Its default is a first launch''s'
     m_DefaultValue: 0
     m_ElementDefaults: []
-  m_LastVariableId: 83
+  - m_Id: 84
+    m_Name: CodexJournalRead
+    m_Bank: 0
+    m_Width: 2
+    m_Count: 16
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 4872
+    m_Description: The state each of the Journal's entries was in when its page was last read, an element each as in CodexJournal, so the codex marks those not read since
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  - m_Id: 85
+    m_Name: CodexQuestsRead
+    m_Bank: 0
+    m_Width: 2
+    m_Count: 16
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 4888
+    m_Description: The state each of the Quests's entries was in when its page was last read, an element each as in CodexQuests, so the codex marks those not read since
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  - m_Id: 86
+    m_Name: CodexBestiaryRead
+    m_Bank: 0
+    m_Width: 2
+    m_Count: 32
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 4904
+    m_Description: The state each of the Bestiary's entries was in when its page was last read, an element each as in CodexBestiary, so the codex marks those not read since
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  - m_Id: 87
+    m_Name: CodexTutorialsRead
+    m_Bank: 0
+    m_Width: 2
+    m_Count: 16
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 4936
+    m_Description: The state each of the Tutorials's entries was in when its page was last read, an element each as in CodexTutorials, so the codex marks those not read since
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  - m_Id: 88
+    m_Name: NoticeSeconds
+    m_Bank: 1
+    m_Width: 9
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 96
+    m_Description: 'The seconds a line over the screen stays, one that waits for no one: an item received, a page added. Only its default is used: the game''s own, above zero'
+    m_DefaultValue: 1077936128
+    m_ElementDefaults: []
+  m_LastVariableId: 88

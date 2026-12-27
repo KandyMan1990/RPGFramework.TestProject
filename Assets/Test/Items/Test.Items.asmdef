@@ -6,7 +6,8 @@
         "RPGFramework.Core",
         "RPGFramework.Core.SharedTypes",
         "RPGFramework.Hashing",
-        "RPGFramework.Menu.SharedTypes"
+        "RPGFramework.Menu.SharedTypes",
+        "Unity.Mathematics"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

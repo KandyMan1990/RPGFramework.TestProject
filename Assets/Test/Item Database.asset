@@ -52,10 +52,21 @@ MonoBehaviour:
     m_Second:
       m_Label: Of
       m_Kind: 1
+  - m_Name: RaiseMaxHp
+    m_Sound: 4826419420261722300
+    m_First:
+      m_Label: Amount
+      m_Kind: 1
+    m_Second:
+      m_Label: Most
+      m_Kind: 1
   m_Items:
   - m_Name: Potion
     m_NameKey: Items/Potion
     m_DescriptionKey: Items/PotionHelp
+    m_UsedText: 
+    m_NoEffectText: 
+    m_RefusedText: 
     m_Kind: Recovery
     m_Price: 40
     m_SellPrice: 20
@@ -73,6 +84,9 @@ MonoBehaviour:
   - m_Name: Antidote
     m_NameKey: Items/Antidote
     m_DescriptionKey: Items/AntidoteHelp
+    m_UsedText: 
+    m_NoEffectText: 
+    m_RefusedText: 
     m_Kind: Recovery
     m_Price: 60
     m_SellPrice: 30
@@ -90,6 +104,9 @@ MonoBehaviour:
   - m_Name: Salts
     m_NameKey: Items/Salts
     m_DescriptionKey: Items/SaltsHelp
+    m_UsedText: 
+    m_NoEffectText: 
+    m_RefusedText: 
     m_Kind: Recovery
     m_Price: 240
     m_SellPrice: 120
@@ -107,6 +124,9 @@ MonoBehaviour:
   - m_Name: Tent
     m_NameKey: Items/Tent
     m_DescriptionKey: Items/TentHelp
+    m_UsedText: 
+    m_NoEffectText: 
+    m_RefusedText: Items/TentRefused
     m_Kind: Camp
     m_Price: 1500
     m_SellPrice: 750
@@ -124,6 +144,9 @@ MonoBehaviour:
   - m_Name: GateKey
     m_NameKey: Items/GateKey
     m_DescriptionKey: Items/GateKeyHelp
+    m_UsedText: 
+    m_NoEffectText: 
+    m_RefusedText: 
     m_Kind: Key
     m_Price: 0
     m_SellPrice: 0
@@ -141,6 +164,9 @@ MonoBehaviour:
   - m_Name: CellarKey
     m_NameKey: Items/CellarKey
     m_DescriptionKey: Items/CellarKeyHelp
+    m_UsedText: 
+    m_NoEffectText: 
+    m_RefusedText: 
     m_Kind: Key
     m_Price: 0
     m_SellPrice: 0
@@ -158,6 +184,9 @@ MonoBehaviour:
   - m_Name: OldLetter
     m_NameKey: Items/OldLetter
     m_DescriptionKey: Items/OldLetterHelp
+    m_UsedText: 
+    m_NoEffectText: 
+    m_RefusedText: 
     m_Kind: Key
     m_Price: 0
     m_SellPrice: 0
@@ -175,6 +204,9 @@ MonoBehaviour:
   - m_Name: Horn
     m_NameKey: Items/Horn
     m_DescriptionKey: Items/HornHelp
+    m_UsedText: 
+    m_NoEffectText: 
+    m_RefusedText: 
     m_Kind: Key
     m_Price: 0
     m_SellPrice: 0
@@ -189,3 +221,23 @@ MonoBehaviour:
     m_SecondArgument:
       m_Number: 0
       m_Name: Arena0
+  - m_Name: Ironwort
+    m_NameKey: Items/Ironwort
+    m_DescriptionKey: Items/IronwortHelp
+    m_UsedText: Items/IronwortUsed
+    m_NoEffectText: Items/IronwortNoEffect
+    m_RefusedText: 
+    m_Kind: Recovery
+    m_Price: 0
+    m_SellPrice: 1000
+    m_UsableInMenu: 1
+    m_UsableInBattle: 0
+    m_Effect: RaiseMaxHp
+    m_Target: 1
+    m_FindsTarget: 0
+    m_FirstArgument:
+      m_Number: 15
+      m_Name: 
+    m_SecondArgument:
+      m_Number: 120
+      m_Name: 

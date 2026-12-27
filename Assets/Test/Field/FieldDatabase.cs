@@ -76,6 +76,8 @@ namespace Test.Field
 						"Items",
 						"Characters",
 						"TestCharacters",
+						"Notices",
+						"Journal",
 					},
 					0UL,
 					0UL,

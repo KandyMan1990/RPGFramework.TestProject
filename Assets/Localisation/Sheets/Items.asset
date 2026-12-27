@@ -32,3 +32,8 @@ MonoBehaviour:
   - Items/HornHelp
   - Items/Salts
   - Items/SaltsHelp
+  - Items/Ironwort
+  - Items/TentRefused
+  - Items/IronwortHelp
+  - Items/IronwortUsed
+  - Items/IronwortNoEffect

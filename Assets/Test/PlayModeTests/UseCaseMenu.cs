@@ -33,6 +33,12 @@ namespace Test.PlayModeTests
         private const string ENTRIES = "Codex";
 
         private const string HELP_LINE_CLASS = "rpg-help-line";
+        private const string UNREAD_CLASS    = "rpg-codex-unread";
+
+        // The Item and Magic menus' notice, and the menus' layouts, by their names.
+        private  const string NOTICE       = "Notice";
+        internal const string ITEM_LAYOUT  = "ItemMenu";
+        internal const string MAGIC_LAYOUT = "MagicMenu";
 
         // The party menu's and the Shop menu's money.
         private const string MONEY_LABEL = "MoneyLabel";
@@ -114,6 +120,30 @@ namespace Test.PlayModeTests
         /// <summary>What the state of the entry in this row of the Codex's list is called, as its slot shows it.</summary>
         internal static string ShownState(int row) => FindList(ENTRIES).contentContainer[row].Q<CodexState>().text;
 
+        /// <summary>Whether this row of the Codex's list is marked as not yet read.</summary>
+        internal static bool IsRowUnread(int row) => FindList(ENTRIES).contentContainer[row].ClassListContains(UNREAD_CLASS);
+
+        /// <summary>Whether the Codex's entry for a category is marked as holding one not yet read.</summary>
+        internal static bool IsCategoryUnread(string category)
+        {
+            List<VisualElement> roots = UseCaseUI.Roots();
+
+            for (int i = 0; i < roots.Count; i++)
+            {
+                List<CodexMenuEntry> entries = roots[i].Query<CodexMenuEntry>().ToList();
+
+                for (int e = 0; e < entries.Count; e++)
+                {
+                    if (entries[e].Category == category)
+                    {
+                        return entries[e].ClassListContains(UNREAD_CLASS);
+                    }
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>The title of the entry being read, its page's text beside it; null while the cursor is not on its text.</summary>
         internal static string ReadTitle => (Focused() as CodexText)?.parent.Q<CodexTitle>().text;
 
@@ -186,6 +216,18 @@ namespace Test.PlayModeTests
                 return string.Empty;
             }
         }
+
+        /// <summary>What the open menu's notice says; null while the cursor is not on one.</summary>
+        internal static string ShownNotice => (Focused() as MenuNotice)?.Q<Label>().text;
+
+        /// <summary>Gives the open menu's notices so many seconds to be read in.</summary>
+        internal static void SetNoticeSeconds(float seconds)
+        {
+            Find<MenuNotice>(NOTICE).Seconds = seconds;
+        }
+
+        /// <summary>The name the menu whose layout is so named shows for its first member.</summary>
+        internal static string FirstMemberName(string menu) => FindAll<PartyMemberName>(menu)[0].text;
 
         /// <summary>The element showing a field of the chosen member as a piece tried on would make it; null with none.</summary>
         internal static PartyMemberNumberChange ShownChange(string field)

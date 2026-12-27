@@ -15,10 +15,12 @@ MonoBehaviour:
   m_Categories:
   - m_Name: Journal
     m_Array: CodexJournal
+    m_ReadIn: CodexJournalRead
     m_StateKeys: []
     m_NextElement: 2
   - m_Name: Quests
     m_Array: CodexQuests
+    m_ReadIn: CodexQuestsRead
     m_StateKeys:
     - Quests/Started
     - Quests/Done
@@ -26,10 +28,12 @@ MonoBehaviour:
     m_NextElement: 1
   - m_Name: Bestiary
     m_Array: CodexBestiary
+    m_ReadIn: CodexBestiaryRead
     m_StateKeys: []
     m_NextElement: 3
   - m_Name: Tutorials
     m_Array: CodexTutorials
+    m_ReadIn: CodexTutorialsRead
     m_StateKeys: []
     m_NextElement: 4
   m_Entries:

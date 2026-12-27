@@ -3,6 +3,7 @@ using NUnit.Framework;
 using RPGFramework.Core.Memory;
 using RPGFramework.Core.Store;
 using RPGFramework.Hashing;
+using RPGFramework.Localisation;
 using RPGFramework.Menu.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -14,7 +15,8 @@ namespace Test.PlayModeTests
     /// UseCaseItemUse and the Item menu as its tests use them. A new game holds three Potions in the first slot and a Tent
     /// in the third, every member's HP at its maximum, 100; talked to, the use case brings the leader's HP and the
     /// unjoined character's to 1, knocks out the second member, joins that character, and adds a Potion, a Tent, the
-    /// Horn, which lands in the fourth slot, and Salts, which lands in the first empty slot after it.
+    /// Horn, which lands in the fourth slot, Salts, which lands in the first empty slot after it, and three Ironworts after
+    /// them. An Ironwort raises a member's maximum HP by 15, to no more than 120, and says so.
     /// </summary>
     internal static class UseCaseItems
     {
@@ -24,6 +26,8 @@ namespace Test.PlayModeTests
         internal const string TENT   = "Tent";
         internal const string HORN   = "Horn";
         internal const string SALTS  = "Salts";
+
+        internal const string IRONWORT = "Ironwort";
 
         // The leader's roster record, and the second member's, knocked out, in the party's second place.
         internal const int LEADER      = 0;
@@ -44,11 +48,17 @@ namespace Test.PlayModeTests
         // Salts' row: after the Tent's where key items are listed apart, its slot's where one list holds every slot.
         internal static int SaltsRow => UseCaseProject.KeyItemsApart ? TENT_ROW + 1 : HORN_ROW + 1;
 
-        private const string HP = "Hp";
+        // The Ironworts' row, after Salts'.
+        private static int IronwortRow => SaltsRow + 1;
+
+        private const string HP     = "Hp";
+        private const string MAX_HP = "MaxHp";
 
         internal static int Count(string item) => UseCaseGame.Resolve<IInventoryStore>().GetItemCount(Fnv1a64.Hash(item));
 
         internal static uint Hp(int record) => UseCaseGame.ReadUint(CoreVariables.ROSTER, record, HP);
+
+        internal static uint MaxHp(int record) => UseCaseGame.ReadUint(CoreVariables.ROSTER, record, MAX_HP);
 
         /// <summary>A new playthrough at UseCaseItemUse, talked to, once the field takes the player's input again.</summary>
         internal static IEnumerator Enter(UseCaseInput input)
@@ -60,6 +70,35 @@ namespace Test.PlayModeTests
             InputAction confirm = UseCaseGame.Action(UseCaseProject.CONFIRM);
 
             yield return Wait.Until(() => Count(HORN) == 1 && confirm.enabled, 5f, "UseCaseItemUse gave the Horn and the field took the player's input again");
+        }
+
+        /// <summary>
+        /// A new playthrough at UseCaseItemUse, talked to, in English, the Item menu opened and an Ironwort chosen, once the
+        /// cursor is on the leader.
+        /// </summary>
+        internal static IEnumerator ChooseIronwort(UseCaseInput input)
+        {
+            yield return Enter(input);
+            yield return Wait.For(UseCaseGame.Resolve<ILocalisationService>().SetCurrentLanguage("en-GB"));
+            yield return UseCaseMenu.OpenItemMenu(input);
+            yield return UseCaseMenu.MoveUntil(NavigationMoveEvent.Direction.Down, () => UseCaseMenu.FocusedItemRow == IronwortRow, "the cursor reached the Ironworts");
+            yield return UseCaseMenu.SubmitUntil(() => UseCaseMenu.FocusedMember == 0, "an Ironwort chosen, the cursor on the leader");
+        }
+
+        /// <summary>The Ironwort chosen used on the leader, once the menu says what came of it.</summary>
+        internal static IEnumerator UseIronwort()
+        {
+            UseCaseMenu.Submit();
+
+            yield return Wait.Until(() => UseCaseMenu.ShownNotice != null, 5f, "the menu said what came of the Ironwort");
+        }
+
+        /// <summary>The notice shown closed by Confirm, once the cursor is back on the leader.</summary>
+        internal static IEnumerator ReadNotice()
+        {
+            UseCaseMenu.Submit();
+
+            yield return Wait.Until(() => UseCaseMenu.FocusedMember == 0, 5f, "the notice closed, the cursor back on the leader");
         }
 
         /// <summary>

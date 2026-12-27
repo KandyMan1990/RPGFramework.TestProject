@@ -26,7 +26,7 @@ namespace Test.Items
 
         bool IItemEffect.Changes(ItemDefinition item, int record) => false;
 
-        byte IItemEffect.Use(ItemDefinition item, int record)
+        EffectResult IItemEffect.Use(ItemDefinition item, int record)
         {
             ulong      encounter = unchecked((ulong)item.FirstArgument);
             ulong      arena     = unchecked((ulong)item.SecondArgument);
@@ -34,7 +34,7 @@ namespace Test.Items
 
             m_BattleArgs.Set(args);
 
-            return MenuOutcomes.START_BATTLE;
+            return EffectResult.FromOutcome(MenuOutcomes.START_BATTLE);
         }
     }
 }
