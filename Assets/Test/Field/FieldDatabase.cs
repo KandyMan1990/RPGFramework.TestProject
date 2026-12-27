@@ -19,7 +19,7 @@ namespace Test.Field
 		internal FieldDatabase()
 		{
 			string assetBundlesPath = Path.Combine(Application.streamingAssetsPath, "Field");
-			m_FieldsByNameHash = new Dictionary<ulong, FieldDefinition>(11)
+			m_FieldsByNameHash = new Dictionary<ulong, FieldDefinition>(13)
 			{
 				[Fnv1a64.Hash("TestField0")] = new FieldDefinition("TestField0", Path.Combine(assetBundlesPath, "testfield0"),
 					new string[]
@@ -121,6 +121,22 @@ namespace Test.Field
 					0UL,
 					0UL
 				),
+				[Fnv1a64.Hash("UseCaseMovementSurface")] = new FieldDefinition("UseCaseMovementSurface", Path.Combine(assetBundlesPath, "usecasemovementsurface"),
+					new string[]
+					{
+					},
+					0UL,
+					0UL,
+					0UL
+				),
+				[Fnv1a64.Hash("UseCasePartySurface")] = new FieldDefinition("UseCasePartySurface", Path.Combine(assetBundlesPath, "usecasepartysurface"),
+					new string[]
+					{
+					},
+					0UL,
+					0UL,
+					0UL
+				),
 			};
 		}
 
@@ -143,6 +159,8 @@ namespace Test.Field
 			"UseCaseMovement",
 			"UseCaseAnimation",
 			"UseCaseParty",
+			"UseCaseMovementSurface",
+			"UseCasePartySurface",
 		};
 #endif
 	}

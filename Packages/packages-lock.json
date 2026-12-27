@@ -184,6 +184,15 @@
       "dependencies": {},
       "hash": "1d1832173b74085e2287e3337fc6d49e62983d11"
     },
+    "com.unity.ai.navigation": {
+      "version": "2.0.17",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.unity.modules.ai": "1.0.0"
+      },
+      "url": "https://packages.unity.com"
+    },
     "com.unity.burst": {
       "version": "2.0.0",
       "depth": 1,

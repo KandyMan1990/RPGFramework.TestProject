@@ -81,6 +81,16 @@ MonoBehaviour:
       LocationName: 
       ExitTransition: 
       EntryTransition: 
+    - Prefab: {fileID: 9051179879116644728, guid: 185bb9483e4884a56bcd06f859185811, type: 3}
+      LocalisationSheets: []
+      LocationName: 
+      ExitTransition: 
+      EntryTransition: 
+    - Prefab: {fileID: 1545506008316651874, guid: f7402b6373b244e80816d4ecc5a015c5, type: 3}
+      LocalisationSheets: []
+      LocationName: 
+      ExitTransition: 
+      EntryTransition: 
     m_ExportedLayoutHash: 7919730985611916220
     m_ExportedOpCodeHash: 16212410825117523137
     m_ExportedCodexHash: 2966323005483357569

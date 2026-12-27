@@ -19,6 +19,10 @@ namespace Test.PlayModeTests
         internal const string ANIMATION = "UseCaseAnimation";
         internal const string PARTY = "UseCaseParty";
 
+        // The two walked on ground of their own.
+        internal const string SURFACE       = "UseCaseMovementSurface";
+        internal const string PARTY_SURFACE = "UseCasePartySurface";
+
         /// <summary>The field loaded, or null while none is, or the next is loading before the last has gone.</summary>
         internal static FieldEntities Loaded()
         {

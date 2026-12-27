@@ -44,3 +44,6 @@
 # Localisation binaries
 *.locbin filter=lfs diff=lfs merge=lfs -text
 *.locman filter=lfs diff=lfs merge=lfs -text
+
+# Baked ground
+NavMesh-*.asset filter=lfs diff=lfs merge=lfs -text
