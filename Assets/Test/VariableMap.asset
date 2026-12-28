@@ -393,7 +393,7 @@ MonoBehaviour:
       m_DefaultValue: 0
     - m_Id: 1
       m_Name: Level
-      m_Width: 2
+      m_Width: 4
       m_Count: 1
       m_DefaultValue: 1
     - m_Id: 2
@@ -407,7 +407,7 @@ MonoBehaviour:
       m_Count: 1
       m_DefaultValue: 100
     - m_Id: 6
-      m_Name: Exp
+      m_Name: Experience
       m_Width: 6
       m_Count: 1
       m_DefaultValue: 0
@@ -448,7 +448,7 @@ MonoBehaviour:
       m_DefaultValue: 0
     m_LastFieldId: 13
     m_Offset: 96
-    m_Description: 'Every playable character, a record each: who it is, whether they have joined, whether party select keeps them where they are, the leader from a new game, and the test project''s own Level, Hp, MaxHp and Exp, which its save slot and Status menu show, and its spells by place, Spell and Stock, which its Magic menu lists, and Attack and Defence, which its equipment gives and its Equip menu shows. The first three start in the party'
+    m_Description: 'Every playable character, a record each: who it is, whether they have joined, whether party select keeps them where they are, the leader from a new game, and the test project''s Level, Hp, MaxHp and Experience, which its save slot and Status menu show, and its spells by place, Spell and Stock, which its Magic menu lists, and Attack and Defence, which its equipment gives and its Equip menu shows. The first three start in the party'
     m_DefaultValue: 0
     m_ElementDefaults:
     - m_Index: 0
@@ -1373,4 +1373,15 @@ MonoBehaviour:
     m_Description: Whether UseCaseStatuses' GET_CHARACTER_STATUS found the leader poisoned
     m_DefaultValue: 0
     m_ElementDefaults: []
-  m_LastVariableId: 89
+  - m_Id: 90
+    m_Name: AbilityPoints
+    m_Bank: 0
+    m_Width: 6
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 5348
+    m_Description: 'The party''s ability points, which battles give and nothing spends: points of the project''s own, which TestGrowthProvider keeps'
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 90

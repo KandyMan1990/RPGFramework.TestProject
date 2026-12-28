@@ -5,7 +5,7 @@ using UnityEngine.TestTools;
 namespace Test.PlayModeTests.SystemAndModules
 {
     /// <summary>
-    /// UseCaseBattleWon: talked to, `START_BATTLE` without fanfare or spoils, then `GET_LAST_BATTLE_RESULT`; the
+    /// UseCaseBattleWon: talked to, `START_BATTLE` without fanfare or experience, then `GET_LAST_BATTLE_RESULT`; the
     /// placeholder battle wins after three seconds.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]

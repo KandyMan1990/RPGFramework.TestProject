@@ -28,10 +28,16 @@ MonoBehaviour:
     m_MusicFade: 0
     m_MusicFadeSeconds: 0
   m_BattleEnding:
-    m_Cover: {fileID: 11400000, guid: 5cafe51a2d420402b93f72db7fb5933a, type: 2}
-    m_Reveal: {fileID: 11400000, guid: 5cafe51a2d420402b93f72db7fb5933a, type: 2}
+    m_Cover: {fileID: 0}
+    m_Reveal: {fileID: 0}
     m_MusicFade: 0
     m_MusicFadeSeconds: 0
+  m_SpoilsOpening:
+    m_Cover: {fileID: 11400000, guid: df30690803c346e5980a19e9e13d7d93, type: 2}
+    m_Reveal: {fileID: 0}
+    m_MusicFade: 0
+    m_MusicFadeSeconds: 0
+  m_SpoilsOverTheBattle: 1
   m_Defeat:
     m_Cover: {fileID: 0}
     m_Reveal: {fileID: 0}

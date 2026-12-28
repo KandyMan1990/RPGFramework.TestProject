@@ -11,6 +11,7 @@ using RPGFramework.Core.Dialogue;
 using RPGFramework.Core.Dialogue.UI;
 using RPGFramework.Core.Equipment;
 using RPGFramework.Core.Items;
+using RPGFramework.Core.Levels;
 using RPGFramework.Core.Memory;
 using RPGFramework.Core.SharedTypes;
 using RPGFramework.Core.Shops;
@@ -115,12 +116,14 @@ namespace Test
             container.BindSingletonFromInstance<ICharacterDatabase>(m_CharacterDatabase);
 
             container.BindSingleton<IBattleCompleteStateStore, BattleCompleteStateStore>();
+            container.BindSingleton<IBattleSpoilsStore, BattleSpoilsStore>();
 
             container.BindSingleton<IDialogueCommandDatabase, TestDialogueCommandDatabase>();
             container.BindSingleton<IItemEffectDatabase, TestItemEffectDatabase>();
             container.BindSingleton<ISpellStockStore, SpellStockStore>();
             container.BindSingleton<ISpellProvider, TestSpellProvider>();
             container.BindSingleton<IEquipmentProvider, TestEquipmentProvider>();
+            container.BindSingleton<IGrowthProvider, TestGrowthProvider>();
             container.BindSingleton<IGoodsProviderDatabase, TestGoodsProviderDatabase>();
             container.BindSingleton<IShopProvider, TestShopProvider>();
         }

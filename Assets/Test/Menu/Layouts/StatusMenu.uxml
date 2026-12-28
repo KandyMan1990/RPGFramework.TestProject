@@ -38,7 +38,7 @@
                                 <RPGFramework.Localisation.StaticLocalisedText property="text" key="Generic/Exp"/>
                             </Bindings>
                         </ui:Label>
-                        <RPGFramework.Menu.UI.PartyMemberNumber field="Exp" class="rpg-ui-label rpg-status-number"/>
+                        <RPGFramework.Menu.UI.PartyMemberNumber field="Experience" class="rpg-ui-label rpg-status-number"/>
                     </ui:VisualElement>
                     <RPGFramework.Menu.UI.PartyMemberStatuses sheet="Statuses" class="rpg-status-statuses"/>
                 </ui:VisualElement>

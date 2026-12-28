@@ -5,7 +5,7 @@ using UnityEngine.TestTools;
 namespace Test.PlayModeTests.SystemAndModules
 {
     /// <summary>
-    /// UseCaseBattleWon: talked to, a battle of Slimes without fanfare or spoils, which the placeholder wins after three
+    /// UseCaseBattleWon: talked to, a battle of Slimes without fanfare or experience, which the placeholder wins after three
     /// seconds. The bestiary's Slime is beaten, and its page shows what it shows from then.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]

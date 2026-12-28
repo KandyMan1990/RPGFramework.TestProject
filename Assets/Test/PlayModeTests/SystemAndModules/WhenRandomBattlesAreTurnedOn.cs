@@ -5,7 +5,7 @@ using UnityEngine.TestTools;
 namespace Test.PlayModeTests.SystemAndModules
 {
     /// <summary>
-    /// UseCaseRandomBattles: talked to, `SET_BATTLE_MODE` without fanfare or spoils and `SET_RANDOM_ENCOUNTERS_ENABLED
+    /// UseCaseRandomBattles: talked to, `SET_BATTLE_MODE` without fanfare or experience and `SET_RANDOM_ENCOUNTERS_ENABLED
     /// true`, in a field whose random battles are at the highest rate and were turned off as it loaded.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]

@@ -12,7 +12,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adc861b64ee9a4b09814bb493a9be899, type: 3}
   m_Name: Enemy Database
   m_EditorClassIdentifier: RPGFramework.Battle::RPGFramework.Battle.Databases.BattleEnemyDatabase
+  m_Points:
+  - m_Name: Experience
+    m_ForTheParty: 0
+  - m_Name: AbilityPoints
+    m_ForTheParty: 1
   m_Enemies:
   - m_Name: Slime
+    m_Points: []
+    m_Money: 0
+    m_Drops: []
   - m_Name: Wolf
+    m_Points:
+    - m_Points: Experience
+      m_Amount: 30
+    - m_Points: AbilityPoints
+      m_Amount: 1
+    m_Money: 12
+    m_Drops:
+    - m_Chance: 100
+      m_Choices:
+      - m_Source: Items
+        m_Name: Potion
+        m_Count: 1
+        m_Parts: 1
   - m_Name: Bandit
+    m_Points:
+    - m_Points: Experience
+      m_Amount: 50
+    - m_Points: AbilityPoints
+      m_Amount: 2
+    m_Money: 40
+    m_Drops:
+    - m_Chance: 75
+      m_Choices:
+      - m_Source: Items
+        m_Name: Potion
+        m_Count: 1
+        m_Parts: 7
+      - m_Source: Equipment
+        m_Name: Charm
+        m_Count: 1
+        m_Parts: 1

@@ -15,28 +15,27 @@ namespace Test.Items
     /// </summary>
     public sealed class TestEquipmentProvider : IEquipmentProvider
     {
-        private const string LEVEL   = "Level";
         private const string ATTACK  = "Attack";
         private const string DEFENCE = "Defence";
 
         private readonly IMemoryService     m_MemoryService;
         private readonly IEquipmentStore    m_Equipment;
+        private readonly ILevelStore        m_Levels;
         private readonly VariableDefinition m_Roster;
-        private readonly int                m_LevelOffset;
         private readonly int                m_AttackOffset;
         private readonly int                m_DefenceOffset;
         private readonly ulong[]            m_Pieces;
         private readonly int[]              m_Attack;
         private readonly int[]              m_Defence;
 
-        public TestEquipmentProvider(IMemoryService memoryService, IVariableMap variableMap, IEquipmentStore equipment)
+        public TestEquipmentProvider(IMemoryService memoryService, IVariableMap variableMap, IEquipmentStore equipment, ILevelStore levels)
         {
             variableMap.TryGetVariable(CoreVariables.ROSTER, out VariableDefinition roster);
 
             m_MemoryService = memoryService;
             m_Equipment     = equipment;
+            m_Levels        = levels;
             m_Roster        = roster;
-            m_LevelOffset   = roster.GetFieldOffset(LEVEL);
             m_AttackOffset  = roster.GetFieldOffset(ATTACK);
             m_DefenceOffset = roster.GetFieldOffset(DEFENCE);
 
@@ -54,7 +53,7 @@ namespace Test.Items
 
         void IEquipmentProvider.Refresh(int record)
         {
-            int level   = m_MemoryService.ReadByte(m_Roster.Bank, Address(record, m_LevelOffset));
+            int level   = m_Levels.GetLevel(record);
             int attack  = level;
             int defence = level;
 
