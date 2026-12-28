@@ -25,8 +25,6 @@ namespace Test.PlayModeTests.Movement
         [TearDown]
         public void TearDown()
         {
-            Time.captureDeltaTime = 0f;
-
             m_Input.TearDown();
         }
 

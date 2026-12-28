@@ -3,11 +3,10 @@ using System.Collections;
 using System.Runtime.ExceptionServices;
 using System.Threading.Tasks;
 using NUnit.Framework;
-using UnityEngine;
 
 namespace Test.PlayModeTests
 {
-    /// <summary>A use case waits for what it watches, with a time limit in seconds.</summary>
+    /// <summary>A use case waits for what it watches, with a time limit in seconds, the game's own.</summary>
     internal static class Wait
     {
         internal static IEnumerator For(Task task)
@@ -26,11 +25,11 @@ namespace Test.PlayModeTests
         /// <summary>Until <paramref name="condition" /> holds; fails, saying <paramref name="what" /> did not happen, after <paramref name="seconds" />.</summary>
         internal static IEnumerator Until(Func<bool> condition, float seconds, string what)
         {
-            float end = Time.realtimeSinceStartup + seconds;
+            float end = UseCaseClock.Now + seconds;
 
             while (!condition())
             {
-                if (Time.realtimeSinceStartup > end)
+                if (UseCaseClock.Now > end)
                 {
                     Assert.Fail($"{what}: not within {seconds} seconds");
                 }
@@ -41,9 +40,9 @@ namespace Test.PlayModeTests
 
         internal static IEnumerator Seconds(float seconds)
         {
-            float end = Time.realtimeSinceStartup + seconds;
+            float end = UseCaseClock.Now + seconds;
 
-            while (Time.realtimeSinceStartup < end)
+            while (UseCaseClock.Now < end)
             {
                 yield return null;
             }

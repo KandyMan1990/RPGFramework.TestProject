@@ -8,28 +8,32 @@ namespace Test.PlayModeTests.Windows
     /// <summary>
     /// UseCaseWindowPlaced: talked to, `CREATE_DIALOGUE_WINDOW 0 200 150 900 200`, then `SHOW_DIALOGUE_WINDOW`, then
     /// `ADD_MONEY 1`.
+    /// Drawn to a texture, as a headless run's own screen is too small to size a window by.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]
     internal sealed class WhenAWindowIsPlacedAndWaitedOn
     {
         private UseCaseInput m_Input;
+        private UseCaseShape m_Shape;
 
         [SetUp]
         public void SetUp()
         {
             m_Input = new UseCaseInput();
+            m_Shape = new UseCaseShape(1920, 1080);
         }
 
         [TearDown]
         public void TearDown()
         {
+            m_Shape.Restore();
             m_Input.TearDown();
         }
 
         [UnityTest]
         public IEnumerator ThenItShowsWhereAndAsLargeAsSetUntilDismissed()
         {
-            yield return UseCaseGame.Enter(UseCaseField.WINDOWS, 0);
+            yield return m_Shape.Enter(UseCaseField.WINDOWS, 0);
 
             uint          before = UseCaseGame.ReadUint("Money");
             VisualElement window = null;

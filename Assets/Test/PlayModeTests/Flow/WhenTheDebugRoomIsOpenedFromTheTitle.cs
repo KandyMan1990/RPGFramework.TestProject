@@ -1,7 +1,6 @@
 #if ENABLE_RPG_FRAMEWORK_DEBUG
 using System.Collections;
 using NUnit.Framework;
-using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 
@@ -52,11 +51,11 @@ namespace Test.PlayModeTests.Flow
 
             yield return Wait.Until(() => UseCaseGame.Scene == DEBUG_ROOM_SCENE, 10f, "the debug room opened");
 
-            float end = Time.realtimeSinceStartup + 10f;
+            float end = UseCaseClock.Now + 10f;
 
             while (UseCaseGame.Scene != UseCaseGame.TITLE_SCENE)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "Cancel closed the room back to the title within ten seconds");
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), "Cancel closed the room back to the title within ten seconds");
 
                 yield return m_Input.Tap(m_Input.Keyboard.escapeKey);
                 yield return Wait.Seconds(0.25f);

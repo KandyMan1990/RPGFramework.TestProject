@@ -36,12 +36,12 @@ namespace Test.PlayModeTests.Animation
             yield return m_Input.Talk();
             yield return Wait.Until(() => UseCaseAnimation.Plays(actor, "Spin"), 2f, "Spin playing");
 
-            float started = Time.realtimeSinceStartup;
+            float started = UseCaseClock.Now;
             float length  = UseCaseAnimation.Length(actor);
 
             yield return Wait.Until(() => UseCaseMovement.Money == before + 1, length * 2f, "the script went on once Spin had finished");
 
-            Assert.That(Time.realtimeSinceStartup - started, Is.LessThan(length * 0.8f), "Spin played at twice its speed");
+            Assert.That(UseCaseClock.Now - started, Is.LessThan(length * 0.8f), "Spin played at twice its speed");
         }
     }
 }

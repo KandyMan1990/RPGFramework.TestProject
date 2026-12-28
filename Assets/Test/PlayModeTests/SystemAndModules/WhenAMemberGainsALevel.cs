@@ -47,6 +47,8 @@ namespace Test.PlayModeTests.SystemAndModules
         {
             yield return UseCaseSpoils.Win(m_Input, UseCaseSpoils.SPOILS);
 
+            UseCaseClock.PlayInRealTime();
+
             bool before = UseCaseAudio.Sound("ItemConsumed") != null;
 
             yield return UseCaseSpoils.StartCount();

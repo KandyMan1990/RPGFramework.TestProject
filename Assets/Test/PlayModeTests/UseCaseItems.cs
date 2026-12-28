@@ -5,7 +5,6 @@ using RPGFramework.Core.Store;
 using RPGFramework.Hashing;
 using RPGFramework.Localisation;
 using RPGFramework.Menu.UI;
-using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
@@ -113,11 +112,11 @@ namespace Test.PlayModeTests
                 yield break;
             }
 
-            float end = Time.realtimeSinceStartup + 10f;
+            float end = UseCaseClock.Now + 10f;
 
             while (UseCaseMenu.FocusedItemRow >= 0)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "cancel took the cursor back to Use");
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), "cancel took the cursor back to Use");
 
                 yield return input.Tap(input.Keyboard.escapeKey);
                 yield return Wait.Seconds(0.3f);

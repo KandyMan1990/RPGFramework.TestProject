@@ -1,7 +1,6 @@
 using System.Collections;
 using NUnit.Framework;
 using RPGFramework.Core.Memory;
-using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 
@@ -95,11 +94,11 @@ namespace Test.PlayModeTests.Windows
             yield return UseCaseDialogue.WaitForTyping(first, "the second line started to type");
 
             VisualElement second = UseCaseDialogue.Shown();
-            float         end    = Time.realtimeSinceStartup + 5f;
+            float         end    = UseCaseClock.Now + 5f;
 
             while (UseCaseDialogue.Shown() == second)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "the second line was dismissed within five seconds");
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), "the second line was dismissed within five seconds");
 
                 yield return m_Input.Talk();
                 yield return Wait.Seconds(0.25f);
@@ -128,11 +127,11 @@ namespace Test.PlayModeTests.Windows
         // Pressed only while a line shows, so a press between them cannot talk to the use case again.
         private IEnumerator Finish(uint before)
         {
-            float end = Time.realtimeSinceStartup + 10f;
+            float end = UseCaseClock.Now + 10f;
 
             while (UseCaseGame.ReadUint("Money") != before + 1)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "every line was dismissed within ten seconds");
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), "every line was dismissed within ten seconds");
 
                 if (UseCaseDialogue.Shown() != null)
                 {

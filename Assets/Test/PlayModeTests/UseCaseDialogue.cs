@@ -53,12 +53,12 @@ namespace Test.PlayModeTests
         /// <summary>A window opens holding <paramref name="text" />, its speaker's line first, as its label is given it.</summary>
         internal static IEnumerator WaitFor(string text)
         {
-            float  end   = Time.realtimeSinceStartup + 5f;
+            float  end   = UseCaseClock.Now + 5f;
             string shown = null;
 
             while (shown != text)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), $"a window showed [{text}] within five seconds; it showed [{shown}]");
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), $"a window showed [{text}] within five seconds; it showed [{shown}]");
 
                 yield return null;
 
@@ -80,11 +80,11 @@ namespace Test.PlayModeTests
         /// <summary>Confirm pressed until the window holds <paramref name="text" />, the next page or the next line.</summary>
         internal static IEnumerator TurnTo(UseCaseInput input, string text)
         {
-            float end = Time.realtimeSinceStartup + 8f;
+            float end = UseCaseClock.Now + 8f;
 
             while (Shown() == null || Text(Shown()) != text)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), $"the window was turned to [{text}] within eight seconds");
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), $"the window was turned to [{text}] within eight seconds");
 
                 if (Shown() != null)
                 {
@@ -143,11 +143,11 @@ namespace Test.PlayModeTests
         /// <summary>Confirm pressed until no window shows: a press while a window types does nothing, or finishes it.</summary>
         internal static IEnumerator Dismiss(UseCaseInput input)
         {
-            float end = Time.realtimeSinceStartup + 8f;
+            float end = UseCaseClock.Now + 8f;
 
             while (Shown() != null)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "the window was dismissed within eight seconds");
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), "the window was dismissed within eight seconds");
 
                 yield return input.Talk();
                 yield return Wait.Seconds(0.25f);

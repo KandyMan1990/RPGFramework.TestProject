@@ -1,6 +1,5 @@
 using System.Collections;
 using NUnit.Framework;
-using UnityEngine;
 using UnityEngine.TestTools;
 
 namespace Test.PlayModeTests.Windows
@@ -39,11 +38,11 @@ namespace Test.PlayModeTests.Windows
             yield return m_Input.Talk();
             yield return UseCaseDialogue.WaitForTyping(null, "the line started to type");
 
-            float started = Time.realtimeSinceStartup;
+            float started = UseCaseClock.Now;
 
             yield return Wait.Until(() => UseCaseGame.ReadUint("Money") == before + 1, 3f, "the script went on");
 
-            Assert.That(Time.realtimeSinceStartup - started, Is.InRange(0.4f, 1.2f), "the seconds from the line starting to type to the script going on, the mark being 0.7 in and the line 1.5 long");
+            Assert.That(UseCaseClock.Now - started, Is.InRange(0.4f, 1.2f), "the seconds from the line starting to type to the script going on, the mark being 0.7 in and the line 1.5 long");
 
             yield return UseCaseDialogue.Dismiss(m_Input);
         }

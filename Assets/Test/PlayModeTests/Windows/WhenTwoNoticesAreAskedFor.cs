@@ -1,6 +1,5 @@
 using System.Collections;
 using NUnit.Framework;
-using UnityEngine;
 using UnityEngine.TestTools;
 
 namespace Test.PlayModeTests.Windows
@@ -35,11 +34,11 @@ namespace Test.PlayModeTests.Windows
             yield return m_Input.Talk();
             yield return Wait.Until(() => UseCaseNotices.Shown == UseCaseNotices.RECEIVED, 5f, "the first shown");
 
-            float shown = Time.realtimeSinceStartup;
+            float shown = UseCaseClock.Now;
 
             yield return Wait.Until(() => UseCaseNotices.Shown != UseCaseNotices.RECEIVED, 5f, "the first gone");
 
-            Assert.That(Time.realtimeSinceStartup - shown, Is.InRange(2.5f, 3.5f), "the seconds the first was shown");
+            Assert.That(UseCaseClock.Now - shown, Is.InRange(2.5f, 3.5f), "the seconds the first was shown");
             Assert.That(UseCaseNotices.Shown, Does.StartWith(UseCaseNotices.JOURNAL), "the second in its place");
 
             yield return Wait.Until(() => UseCaseNotices.Shown == null, 5f, "the second gone, and nothing after it");

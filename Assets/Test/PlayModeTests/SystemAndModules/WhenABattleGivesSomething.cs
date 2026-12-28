@@ -56,6 +56,9 @@ namespace Test.PlayModeTests.SystemAndModules
         public IEnumerator ThenTheLastPressBringsTheFieldBackAndItsSong()
         {
             yield return UseCaseSpoils.Win(m_Input, UseCaseSpoils.SPOILS);
+
+            UseCaseClock.PlayInRealTime();
+
             yield return UseCaseSpoils.Leave();
 
             Assert.That(UseCaseGame.Scene, Is.EqualTo(UseCaseGame.FIELD_SCENE), "only the field left");

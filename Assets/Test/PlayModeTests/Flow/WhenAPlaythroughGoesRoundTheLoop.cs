@@ -52,11 +52,11 @@ namespace Test.PlayModeTests.Flow
             yield return m_Input.Talk();
             yield return Wait.Until(() => UseCaseGame.Scene == UseCaseGame.BATTLE_SCENE, 10f, "the second battle started");
 
-            float end = Time.realtimeSinceStartup + 10f;
+            float end = UseCaseClock.Now + 10f;
 
             while (UseCaseGame.Scene == UseCaseGame.BATTLE_SCENE)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "the battle ended within ten seconds of Cancel");
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), "the battle ended within ten seconds of Cancel");
 
                 yield return m_Input.Tap(m_Input.Keyboard.escapeKey);
                 yield return Wait.Seconds(0.25f);
@@ -64,11 +64,11 @@ namespace Test.PlayModeTests.Flow
 
             yield return Wait.Until(() => UseCaseField.IsLoaded(UseCaseProject.GAME_OVER_FIELD), 15f, "the battle lost and the game-over field loaded");
 
-            end = Time.realtimeSinceStartup + 15f;
+            end = UseCaseClock.Now + 15f;
 
             while (UseCaseGame.Scene != UseCaseGame.TITLE_SCENE)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "Confirm on the game-over field opened the title within fifteen seconds");
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), "Confirm on the game-over field opened the title within fifteen seconds");
 
                 yield return m_Input.Talk();
                 yield return Wait.Seconds(0.25f);

@@ -12,6 +12,7 @@ namespace Test.PlayModeTests
         internal const string ACTIONS        = "Assets/InputSystem_Actions.inputactions";
         internal const string CONFIRM        = "Field/Confirm";
         internal const string BATTLE_CANCEL  = "Battle/Cancel";
+        internal const string MENU_DELETE    = "UI/Delete";
         internal const string BATTLE_RESULT  = "TestLastBattleResult";
         internal const string COUNTDOWN_LEFT = "TestCountdownLeft";
         internal const string ANSWER         = "TestChoiceAnswer";

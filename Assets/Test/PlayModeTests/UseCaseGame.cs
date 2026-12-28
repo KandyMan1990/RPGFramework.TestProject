@@ -105,11 +105,11 @@ namespace Test.PlayModeTests
         /// <summary>Cancel pressed until the menu has closed, as a player backs out of it.</summary>
         internal static IEnumerator CloseMenu(UseCaseInput input)
         {
-            float end = Time.realtimeSinceStartup + 8f;
+            float end = UseCaseClock.Now + 8f;
 
             while (IsMenuOpen)
             {
-                NUnit.Framework.Assert.That(Time.realtimeSinceStartup, NUnit.Framework.Is.LessThan(end), "the menu closed within eight seconds");
+                NUnit.Framework.Assert.That(UseCaseClock.Now, NUnit.Framework.Is.LessThan(end), "the menu closed within eight seconds");
 
                 yield return input.Tap(input.Keyboard.escapeKey);
                 yield return Wait.Seconds(0.25f);
@@ -122,11 +122,11 @@ namespace Test.PlayModeTests
         /// </summary>
         internal static IEnumerator LoseBattle(UseCaseInput input)
         {
-            float end = Time.realtimeSinceStartup + 10f;
+            float end = UseCaseClock.Now + 10f;
 
             while (Scene == BATTLE_SCENE)
             {
-                NUnit.Framework.Assert.That(Time.realtimeSinceStartup, NUnit.Framework.Is.LessThan(end), "the battle ended within ten seconds of Cancel");
+                NUnit.Framework.Assert.That(UseCaseClock.Now, NUnit.Framework.Is.LessThan(end), "the battle ended within ten seconds of Cancel");
 
                 yield return input.Tap(input.Keyboard.escapeKey);
                 yield return Wait.Seconds(0.25f);
@@ -139,6 +139,15 @@ namespace Test.PlayModeTests
             m_Actions ??= LoadAsset<InputActionAsset>(UseCaseProject.ACTIONS);
 
             return m_Actions.FindAction(path, true);
+        }
+
+        /// <summary>
+        /// Whether the module on top takes the player's input, which none does while one loads. The menus' is told by an
+        /// action UI Toolkit never turns on by itself.
+        /// </summary>
+        internal static bool TakesInput()
+        {
+            return Action(UseCaseProject.CONFIRM).enabled || Action(UseCaseProject.BATTLE_CANCEL).enabled || Action(UseCaseProject.MENU_DELETE).enabled;
         }
 
         internal static byte ReadByte(string variable)

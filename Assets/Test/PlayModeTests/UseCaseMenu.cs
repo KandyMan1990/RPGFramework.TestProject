@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Text;
 using NUnit.Framework;
 using RPGFramework.Menu.UI;
-using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.UIElements;
@@ -397,11 +396,11 @@ namespace Test.PlayModeTests
         /// </summary>
         internal static IEnumerator SubmitUntil(System.Func<bool> done, string what)
         {
-            float end = Time.realtimeSinceStartup + 10f;
+            float end = UseCaseClock.Now + 10f;
 
             while (!done())
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), what);
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), what);
 
                 if (Focused() != null)
                 {
@@ -418,11 +417,11 @@ namespace Test.PlayModeTests
         /// </summary>
         internal static IEnumerator TapUntil(UseCaseInput input, ButtonControl key, System.Func<bool> done, string what)
         {
-            float end = Time.realtimeSinceStartup + 10f;
+            float end = UseCaseClock.Now + 10f;
 
             while (!done())
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), what);
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), what);
 
                 yield return input.Tap(key);
                 yield return Wait.Seconds(0.3f);
@@ -432,11 +431,11 @@ namespace Test.PlayModeTests
         /// <summary>The cursor moved until <paramref name="done" /> holds, a move sent again only while the last was dropped or fell short.</summary>
         internal static IEnumerator MoveUntil(NavigationMoveEvent.Direction direction, System.Func<bool> done, string what)
         {
-            float end = Time.realtimeSinceStartup + 10f;
+            float end = UseCaseClock.Now + 10f;
 
             while (!done())
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), what);
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), what);
 
                 if (Focused() != null)
                 {
@@ -540,11 +539,11 @@ namespace Test.PlayModeTests
         /// </summary>
         internal static IEnumerator FocusRowOf(string listName, int row)
         {
-            float end = Time.realtimeSinceStartup + 10f;
+            float end = UseCaseClock.Now + 10f;
 
             while (FocusedRowOf(listName) != row)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), $"the cursor reached row {row}");
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), $"the cursor reached row {row}");
 
                 int from = FocusedRowOf(listName);
 
@@ -569,11 +568,11 @@ namespace Test.PlayModeTests
         /// </summary>
         internal static IEnumerator ReachTitle(UseCaseInput input)
         {
-            float end = Time.realtimeSinceStartup + 10f;
+            float end = UseCaseClock.Now + 10f;
 
             while (true)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "the title took the player's keys within ten seconds");
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), "the title took the player's keys within ten seconds");
 
                 string focused = FocusedName;
 

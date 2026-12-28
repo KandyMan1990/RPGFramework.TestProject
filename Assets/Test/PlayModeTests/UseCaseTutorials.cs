@@ -4,7 +4,6 @@ using NUnit.Framework;
 using RPGFramework.Core.Memory;
 using RPGFramework.Hashing;
 using RPGFramework.Menu.SharedTypes.Constants;
-using UnityEngine;
 using UnityEngine.InputSystem;
 #if UNITY_EDITOR
 using RPGFramework.Menu.SharedTypes;
@@ -78,11 +77,11 @@ namespace Test.PlayModeTests
         /// <summary>Whatever the tutorial says read with Confirm until it has gone, and the field takes the player's input again.</summary>
         internal static IEnumerator WatchToTheEnd(UseCaseInput input)
         {
-            float end = Time.realtimeSinceStartup + 60f;
+            float end = UseCaseClock.Now + 60f;
 
             while (UseCaseGame.IsMenuOpen)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "the tutorial was over within a minute");
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), "the tutorial was over within a minute");
 
                 if (UseCaseDialogue.Shown() != null)
                 {

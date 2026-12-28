@@ -31,10 +31,12 @@ namespace Test.PlayModeTests
         /// <summary>
         /// The music and every sound stopped, through the game's own players, and nothing playing: music carries on
         /// through a new playthrough and a field loaded again, and a song asked for while it plays is left as it is, so
-        /// without this a use case would hear the one before it.
+        /// without this a use case would hear the one before it. The rest of the use case plays in real time, as sound does.
         /// </summary>
         internal static IEnumerator Silence()
         {
+            UseCaseClock.PlayInRealTime();
+
             yield return Wait.For(UseCaseGame.Resolve<IMusicPlayer>().StopAsync(0f));
 
             UseCaseGame.Resolve<ISfxPlayer>().StopAll();

@@ -37,9 +37,9 @@ namespace Test.PlayModeTests.Animation
             yield return Wait.Until(() => UseCaseMovement.Money == before + 1, 2f, "the script went on as the part began");
             yield return Wait.Until(() => UseCaseAnimation.Plays(actor, "Spin"), 2f, "Spin playing");
 
-            float until = Time.realtimeSinceStartup + UseCaseAnimation.Length(actor) * 1.2f;
+            float until = UseCaseClock.Now + UseCaseAnimation.Length(actor) * 1.2f;
 
-            while (Time.realtimeSinceStartup < until)
+            while (UseCaseClock.Now < until)
             {
                 Assert.That(UseCaseAnimation.Plays(actor, "Spin"), "Spin still playing");
                 Assert.That(UseCaseAnimation.Through(actor), Is.InRange(0.2f, 0.8f), "Spin within its part");

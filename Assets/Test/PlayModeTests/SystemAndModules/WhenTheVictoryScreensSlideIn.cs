@@ -7,6 +7,7 @@ namespace Test.PlayModeTests.SystemAndModules
 {
     /// <summary>
     /// UseCaseBattleSpoils: the layout's two panels each start off the screen, by the class a page has until it is in.
+    /// Watched in real time, which their stylesheet's transition moves them by.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]
     internal sealed class WhenTheVictoryScreensSlideIn
@@ -33,6 +34,8 @@ namespace Test.PlayModeTests.SystemAndModules
             Rect screen     = UseCaseSpoils.Part("Party").panel.visualTree.worldBound;
             Rect partyFirst = UseCaseSpoils.Part("Party").worldBound;
             Rect wonFirst   = UseCaseSpoils.Part("Won").worldBound;
+
+            UseCaseClock.PlayInRealTime();
 
             float partyLast = partyFirst.xMin;
             float wonLast   = wonFirst.xMax;

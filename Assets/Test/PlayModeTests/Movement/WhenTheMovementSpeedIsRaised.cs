@@ -37,11 +37,11 @@ namespace Test.PlayModeTests.Movement
 
             yield return m_Input.Talk();
 
-            float started = Time.realtimeSinceStartup;
+            float started = UseCaseClock.Now;
 
             yield return Wait.Until(() => UseCaseMovement.Money == before + 1, 3f, "the script went on once it arrived");
 
-            Assert.That(Time.realtimeSinceStartup - started, Is.LessThan(0.75f), "it arrived at the speed it was given");
+            Assert.That(UseCaseClock.Now - started, Is.LessThan(0.75f), "it arrived at the speed it was given");
             Assert.That(UseCaseMovement.Apart(actor, target), Is.LessThan(0.15f), "at the point");
         }
     }

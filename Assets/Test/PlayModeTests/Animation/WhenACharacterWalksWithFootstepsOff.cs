@@ -38,9 +38,9 @@ namespace Test.PlayModeTests.Animation
             yield return m_Input.Talk();
 
             bool  heard = false;
-            float until = Time.realtimeSinceStartup + 5f;
+            float until = UseCaseClock.Now + 5f;
 
-            while (UseCaseMovement.Money != before + 1 && Time.realtimeSinceStartup < until)
+            while (UseCaseMovement.Money != before + 1 && UseCaseClock.Now < until)
             {
                 heard |= UseCaseAudio.Sound("UseCaseSound") != null;
 

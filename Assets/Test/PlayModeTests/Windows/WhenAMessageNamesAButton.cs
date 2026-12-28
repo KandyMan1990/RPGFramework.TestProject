@@ -82,11 +82,11 @@ namespace Test.PlayModeTests.Windows
             yield return m_Input.Tap(m_Input.Keyboard.jKey);
             yield return Wait.Until(() => IsNamed("J"), 5f, "the message named the J key");
 
-            float end = Time.realtimeSinceStartup + 8f;
+            float end = UseCaseClock.Now + 8f;
 
             while (UseCaseDialogue.Shown() != null)
             {
-                Assert.That(Time.realtimeSinceStartup, Is.LessThan(end), "J dismissed the message within eight seconds");
+                Assert.That(UseCaseClock.Now, Is.LessThan(end), "J dismissed the message within eight seconds");
 
                 yield return m_Input.Tap(m_Input.Keyboard.jKey);
                 yield return Wait.Seconds(0.25f);
