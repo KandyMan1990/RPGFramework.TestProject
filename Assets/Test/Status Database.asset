@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1534360ca35f64f0db01de20ad40da2c, type: 3}
+  m_Name: Status Database
+  m_EditorClassIdentifier: RPGFramework.Core.Editor::RPGFramework.Core.Editor.StatusDatabaseAsset
+  m_Statuses:
+  - m_Name: Poison
+    m_NameKey: Statuses/Poison
+    m_Icon: {fileID: 21300000, guid: c95a790d2b2d24619901825fb429f7f2, type: 3}
+    m_EndsWithTheBattle: 0
+    m_RefusesHealing: 0
+    m_StopsCasting: 0
+    m_Walking:
+      m_Every: 0
+      m_Amount: 0
+      m_Percent: 0
+      m_Sound: 0
+  - m_Name: Blind
+    m_NameKey: Statuses/Blind
+    m_Icon: {fileID: 21300000, guid: 749898fabf7854bb68878aa46d72ef18, type: 3}
+    m_EndsWithTheBattle: 0
+    m_RefusesHealing: 0
+    m_StopsCasting: 0
+    m_Walking:
+      m_Every: 0
+      m_Amount: 0
+      m_Percent: 0
+      m_Sound: 0
+  - m_Name: Silence
+    m_NameKey: Statuses/Silence
+    m_Icon: {fileID: 21300000, guid: 3bbee9adb5bb842289ef0ba86f5d01f6, type: 3}
+    m_EndsWithTheBattle: 0
+    m_RefusesHealing: 0
+    m_StopsCasting: 1
+    m_Walking:
+      m_Every: 0
+      m_Amount: 0
+      m_Percent: 0
+      m_Sound: 0
+  - m_Name: Petrify
+    m_NameKey: Statuses/Petrify
+    m_Icon: {fileID: 21300000, guid: ef061468365c44b50a34fb861119e1f9, type: 3}
+    m_EndsWithTheBattle: 0
+    m_RefusesHealing: 0
+    m_StopsCasting: 1
+    m_Walking:
+      m_Every: 0
+      m_Amount: 0
+      m_Percent: 0
+      m_Sound: 0
+  - m_Name: Zombie
+    m_NameKey: Statuses/Zombie
+    m_Icon: {fileID: 21300000, guid: 038584e143b914beb98eb9acc9f5d6c2, type: 3}
+    m_EndsWithTheBattle: 0
+    m_RefusesHealing: 1
+    m_StopsCasting: 0
+    m_Walking:
+      m_Every: 0
+      m_Amount: 0
+      m_Percent: 0
+      m_Sound: 0
+  - m_Name: Berserk
+    m_NameKey: Statuses/Berserk
+    m_Icon: {fileID: 21300000, guid: d04454e42f36a4edf86ac712f37cf571, type: 3}
+    m_EndsWithTheBattle: 1
+    m_RefusesHealing: 0
+    m_StopsCasting: 0
+    m_Walking:
+      m_Every: 0
+      m_Amount: 0
+      m_Percent: 0
+      m_Sound: 0

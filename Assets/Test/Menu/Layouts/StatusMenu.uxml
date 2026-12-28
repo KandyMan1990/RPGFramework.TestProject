@@ -40,6 +40,7 @@
                         </ui:Label>
                         <RPGFramework.Menu.UI.PartyMemberNumber field="Exp" class="rpg-ui-label rpg-status-number"/>
                     </ui:VisualElement>
+                    <RPGFramework.Menu.UI.PartyMemberStatuses sheet="Statuses" class="rpg-status-statuses"/>
                 </ui:VisualElement>
             </RPGFramework.Menu.UI.ChosenMember>
         </ui:VisualElement>

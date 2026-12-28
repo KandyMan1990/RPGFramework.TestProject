@@ -441,7 +441,12 @@ MonoBehaviour:
       m_Width: 0
       m_Count: 1
       m_DefaultValue: 0
-    m_LastFieldId: 12
+    - m_Id: 13
+      m_Name: Statuses
+      m_Width: 8
+      m_Count: 8
+      m_DefaultValue: 0
+    m_LastFieldId: 13
     m_Offset: 96
     m_Description: 'Every playable character, a record each: who it is, whether they have joined, whether party select keeps them where they are, the leader from a new game, and the test project''s own Level, Hp, MaxHp and Exp, which its save slot and Status menu show, and its spells by place, Spell and Stock, which its Magic menu lists, and Attack and Defence, which its equipment gives and its Equip menu shows. The first three start in the party'
     m_DefaultValue: 0
@@ -680,7 +685,7 @@ MonoBehaviour:
     m_Count: 8
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 5192
+    m_Offset: 7712
     m_Description: How many of each of eight things the test collection holds (Test.Field CollectionOpCode)
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -691,7 +696,7 @@ MonoBehaviour:
     m_Count: 1
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 5200
+    m_Offset: 7266
     m_Description: Which thing the collection test NPC adds, read by ADD_TO_COLLECTION from a variable
     m_DefaultValue: 3
     m_ElementDefaults: []
@@ -801,7 +806,7 @@ MonoBehaviour:
     m_Count: 1
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 5204
+    m_Offset: 7268
     m_Description: 'Multiplies every field''s rate of random battles: 0.5 half as often, 0 none. Its default is a new game''s'
     m_DefaultValue: 1065353216
     m_ElementDefaults: []
@@ -856,7 +861,7 @@ MonoBehaviour:
     m_Count: 1
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 5201
+    m_Offset: 7267
     m_Description: 'Whether the party menu offers Save, beside the save flag: a script clears it to seal saving for a stretch of the story. It greys the Save entry, proving a menu entry greyed by a variable'
     m_DefaultValue: 1
     m_ElementDefaults: []
@@ -867,7 +872,7 @@ MonoBehaviour:
     m_Count: 3
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 5208
+    m_Offset: 7720
     m_Description: 'Who is in the party, in order: each a Roster record''s index, 255 for an empty slot, slot 0 the leader. Its count is the game''s party size, and its defaults a new game''s party'
     m_DefaultValue: 255
     m_ElementDefaults:
@@ -932,7 +937,7 @@ MonoBehaviour:
       m_Count: 1
       m_DefaultValue: 0
     m_LastFieldId: 4
-    m_Offset: 5212
+    m_Offset: 7724
     m_Description: 'Where each member of the party stood when the game was saved, and which way they faced in degrees around the field''s up axis: a record a party slot, slot 0 the leader, as many as Party has. Its defaults are not used'
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -964,7 +969,7 @@ MonoBehaviour:
       m_Count: 1
       m_DefaultValue: 0
     m_LastFieldId: 2
-    m_Offset: 5264
+    m_Offset: 7776
     m_Description: 'The party''s items, a slot each in the player''s order: the item, as its name''s hash, zero for an empty slot, and how many. Its count is the game''s, and its defaults a new game''s items'
     m_DefaultValue: 0
     m_ElementDefaults:
@@ -1101,7 +1106,7 @@ MonoBehaviour:
     m_Count: 1
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 4503
+    m_Offset: 7264
     m_Description: 'Whether the general store sells what it keeps for a chapter reached: its Tent'
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -1112,7 +1117,7 @@ MonoBehaviour:
     m_Count: 1
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 4504
+    m_Offset: 7265
     m_Description: Whether shops sell at half price, as the game's shop provider decides
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -1155,7 +1160,7 @@ MonoBehaviour:
       m_Count: 27
       m_DefaultValue: 0
     m_LastFieldId: 2
-    m_Offset: 4512
+    m_Offset: 7272
     m_Description: 'The names the player chose, a record each: whose, as their name''s hash, zero for a free record, and the name, as UTF-8 text. Its count is how many the game lets the player name, and its name''s count the most bytes one can take. Its defaults are not used'
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -1166,7 +1171,7 @@ MonoBehaviour:
     m_Count: 16
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 4792
+    m_Offset: 7552
     m_Description: The journal's entries' states, an element each (the codex)
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -1177,7 +1182,7 @@ MonoBehaviour:
     m_Count: 16
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 4808
+    m_Offset: 7568
     m_Description: 'The quests'' states, an element each: 1 started, 2 done, 3 failed (the codex)'
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -1188,7 +1193,7 @@ MonoBehaviour:
     m_Count: 32
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 4824
+    m_Offset: 7584
     m_Description: 'The bestiary''s entries'' states, an element each: 1 met, 2 beaten (the codex)'
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -1276,7 +1281,7 @@ MonoBehaviour:
     m_Count: 16
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 4856
+    m_Offset: 7616
     m_Description: 'The tutorials'' states, an element each: 1 taught (the codex)'
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -1309,7 +1314,7 @@ MonoBehaviour:
     m_Count: 16
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 4872
+    m_Offset: 7632
     m_Description: The state each of the Journal's entries was in when its page was last read, an element each as in CodexJournal, so the codex marks those not read since
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -1320,7 +1325,7 @@ MonoBehaviour:
     m_Count: 16
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 4888
+    m_Offset: 7648
     m_Description: The state each of the Quests's entries was in when its page was last read, an element each as in CodexQuests, so the codex marks those not read since
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -1331,7 +1336,7 @@ MonoBehaviour:
     m_Count: 32
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 4904
+    m_Offset: 7664
     m_Description: The state each of the Bestiary's entries was in when its page was last read, an element each as in CodexBestiary, so the codex marks those not read since
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -1342,7 +1347,7 @@ MonoBehaviour:
     m_Count: 16
     m_Fields: []
     m_LastFieldId: 0
-    m_Offset: 4936
+    m_Offset: 7696
     m_Description: The state each of the Tutorials's entries was in when its page was last read, an element each as in CodexTutorials, so the codex marks those not read since
     m_DefaultValue: 0
     m_ElementDefaults: []
@@ -1357,4 +1362,15 @@ MonoBehaviour:
     m_Description: 'The seconds a line over the screen stays, one that waits for no one: an item received, a page added. Only its default is used: the game''s own, above zero'
     m_DefaultValue: 1077936128
     m_ElementDefaults: []
-  m_LastVariableId: 88
+  - m_Id: 89
+    m_Name: TestHasStatus
+    m_Bank: 1
+    m_Width: 0
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 82
+    m_Description: Whether UseCaseStatuses' GET_CHARACTER_STATUS found the leader poisoned
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 89

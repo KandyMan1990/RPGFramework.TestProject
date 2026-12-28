@@ -60,6 +60,14 @@ MonoBehaviour:
     m_Second:
       m_Label: Most
       m_Kind: 1
+  - m_Name: Cure
+    m_Sound: 4826419420261722300
+    m_First:
+      m_Label: Status
+      m_Kind: 4
+    m_Second:
+      m_Label: 
+      m_Kind: 0
   m_Items:
   - m_Name: Potion
     m_NameKey: Items/Potion
@@ -90,14 +98,14 @@ MonoBehaviour:
     m_Kind: Recovery
     m_Price: 60
     m_SellPrice: 30
-    m_UsableInMenu: 0
+    m_UsableInMenu: 1
     m_UsableInBattle: 1
-    m_Effect: 
-    m_Target: 0
-    m_FindsTarget: 0
+    m_Effect: Cure
+    m_Target: 1
+    m_FindsTarget: 1
     m_FirstArgument:
       m_Number: 0
-      m_Name: 
+      m_Name: Poison
     m_SecondArgument:
       m_Number: 0
       m_Name: 
