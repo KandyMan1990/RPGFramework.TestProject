@@ -10,9 +10,7 @@
         "RPGFramework.DebugRoom.SharedTypes",
         "RPGFramework.DI",
         "RPGFramework.Field",
-        "RPGFramework.Field.SharedTypes",
-        "Test.Battle",
-        "Test.Field"
+        "RPGFramework.Field.SharedTypes"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

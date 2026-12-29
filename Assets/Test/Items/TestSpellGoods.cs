@@ -30,7 +30,7 @@ namespace Test.Items
 
         GoodsPurchase IGoodsProvider.Purchase => GoodsPurchase.MemberThenHowMany;
 
-        string[] IGoodsProvider.SheetNames => m_Spells.SheetNames;
+        ulong[] IGoodsProvider.Sheets => m_Spells.Sheets;
 
         async Task IGoodsProvider.LoadAsync()
         {

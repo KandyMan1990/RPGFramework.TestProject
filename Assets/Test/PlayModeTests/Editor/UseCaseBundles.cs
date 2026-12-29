@@ -5,8 +5,8 @@ using UnityEngine.TestTools;
 namespace Test.PlayModeTests.Editor
 {
     /// <summary>
-    /// The fields' bundles built before a run, so the use cases play the fields as they now are, from bundles as the game
-    /// does. A field added since the last Export needs Export first, which writes the field database.
+    /// The fields' bundles and their list built before a run, so the use cases play the fields as they now are, from
+    /// bundles as the game does.
     /// </summary>
     internal sealed class UseCaseBundles : IPrebuildSetup
     {

@@ -25,8 +25,6 @@ namespace Test.Battle
             container.BindSingletonFromInstance<IBattleEncounterDatabase>(m_Encounters);
             container.BindSingletonFromInstance<IBattleEnemyGroupDatabase>(m_EnemyGroups);
             container.BindSingletonFromInstance<IBattleEnemyDatabase>(m_Enemies);
-
-            container.BindSingleton<IBattleArenaDatabase, BattleArenaDatabase>();
         }
     }
 }

@@ -34,7 +34,7 @@ namespace Test.Items
             m_AbilityPointsName = Fnv1a64.Hash(ABILITY_POINTS);
         }
 
-        string[] IGrowthProvider.SheetNames => Array.Empty<string>();
+        ulong[] IGrowthProvider.Sheets => Array.Empty<ulong>();
 
         ulong[] IGrowthProvider.OnLevelGained(int record, int level)
         {
