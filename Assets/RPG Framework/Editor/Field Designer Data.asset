@@ -106,6 +106,12 @@ MonoBehaviour:
       ExitTransition: 
       EntryTransition: 
       SharedBundles: 615e434d771f6203q
+    - Prefab: {fileID: 4032832582128515060, guid: ed3c02dcf923347efa450356720f45ce, type: 3}
+      LocalisationSheets: []
+      LocationName: 
+      ExitTransition: 
+      EntryTransition: 
+      SharedBundles: 
     m_SharedBundles:
     - Name: Character
       Assets:

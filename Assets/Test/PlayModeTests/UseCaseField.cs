@@ -13,6 +13,7 @@ namespace Test.PlayModeTests
 
         internal const string SYSTEM  = "UseCaseSystem";
         internal const string WINDOWS = "UseCaseWindows";
+        internal const string GAME_OPCODES = "UseCaseGameOpCodes";
         internal const string AUDIO   = "UseCaseAudio";
         internal const string SCREEN  = "UseCaseScreen";
         internal const string MOVEMENT = "UseCaseMovement";
