@@ -78,7 +78,7 @@ namespace Test.PlayModeTests.Flow
 
             UseCaseMenu.Submit();
 
-            yield return Wait.Until(() => UseCaseField.IsLoaded(UseCaseProject.STARTING_FIELD) && confirm.enabled, 15f, "New Game began a playthrough in the starting field");
+            yield return Wait.Until(() => UseCaseField.IsStartingFieldLoaded() && confirm.enabled, 15f, "New Game began a playthrough in the starting field");
         }
     }
 }

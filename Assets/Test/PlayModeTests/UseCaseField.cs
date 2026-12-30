@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RPGFramework.Field;
+using RPGFramework.Hashing;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -10,6 +11,11 @@ namespace Test.PlayModeTests
     {
         // What Core's pause window is classed, as a theme restyles it.
         private const string PAUSE = "rpg-pause";
+
+        // Field's variable whose default is the field a new game begins in, and what Unity's InstantiateAsync adds to a
+        // name: Instantiate adds it without the space.
+        private const string CURRENT_FIELD = "CurrentField";
+        private const string CLONE         = " (Clone)";
 
         internal const string SYSTEM  = "UseCaseSystem";
         internal const string WINDOWS = "UseCaseWindows";
@@ -38,6 +44,14 @@ namespace Test.PlayModeTests
             FieldEntities loaded = Loaded();
 
             return loaded != null && loaded.name.StartsWith(field);
+        }
+
+        /// <summary>Whether the field loaded is the one the Variable Map says a new game begins in, whichever that is.</summary>
+        internal static bool IsStartingFieldLoaded()
+        {
+            FieldEntities loaded = Loaded();
+
+            return loaded != null && Fnv1a64.Hash(loaded.name.Replace(CLONE, string.Empty)) == UseCaseGame.DefaultOf(CURRENT_FIELD);
         }
 
         internal static Vector3 PositionOf(FieldEntities field, string name)

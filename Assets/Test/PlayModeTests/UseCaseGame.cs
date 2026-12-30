@@ -228,6 +228,12 @@ namespace Test.PlayModeTests
             return Resolve<IMemoryService>().ReadUlong(definition.Bank, (ushort)definition.Offset);
         }
 
+        /// <summary>What the Variable Map says a variable begins a new game at.</summary>
+        internal static ulong DefaultOf(string variable)
+        {
+            return Find(variable).DefaultValue;
+        }
+
         internal static bool ReadBool(string variable)
         {
             VariableDefinition definition = Find(variable);
@@ -268,6 +274,8 @@ namespace Test.PlayModeTests
 
         private static async Task EnterAsync(string field, int spawn, IFollowerDriver followers)
         {
+            TurnActionsOff();
+
             if (m_Core == null)
             {
                 m_Installer = UseCaseGlobalInstaller.Create(LoadAsset<GlobalInstallerBase>(UseCaseProject.GAME_INSTALLER));
@@ -284,6 +292,15 @@ namespace Test.PlayModeTests
             BeginPlaythrough(field, spawn);
 
             await m_Core.RequestModuleChangeAsync(UseCaseRouter.ENTER_FIELD);
+        }
+
+        // Each test's input begins with every one of the game's actions on, and a module turns off only its own: the
+        // battle's would say the game takes input, and the clock run through every load, until a battle had been fought.
+        private static void TurnActionsOff()
+        {
+            Action(UseCaseProject.CONFIRM).Disable();
+            Action(UseCaseProject.BATTLE_CANCEL).Disable();
+            Action(UseCaseProject.MENU_DELETE).Disable();
         }
 
         private static void BeginPlaythrough(string field, int spawn)
