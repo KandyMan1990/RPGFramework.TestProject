@@ -250,6 +250,15 @@ namespace Test.PlayModeTests
             Resolve<IMemoryService>().WriteByte(definition.Bank, (ushort)definition.GetElementOffset(element), value);
         }
 
+        /// <summary>A field of one record of a record variable, as a script names it <c>$Roster[0].Hp</c>.</summary>
+        internal static void WriteUint(string variable, int record, string field, uint value)
+        {
+            VariableDefinition definition = Find(variable);
+            int                offset     = definition.GetElementOffset(record) + definition.GetFieldOffset(field);
+
+            Resolve<IMemoryService>().WriteUint(definition.Bank, (ushort)offset, value);
+        }
+
         private static VariableDefinition Find(string variable)
         {
             Resolve<IVariableMap>().TryGetVariable(variable, out VariableDefinition definition);
