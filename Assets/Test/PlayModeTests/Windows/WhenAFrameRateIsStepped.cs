@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.IO;
 using NUnit.Framework;
@@ -61,7 +62,7 @@ namespace Test.PlayModeTests.Windows
             UseCaseGame.Resolve<ISettingsService>().Commit();
 
             string file   = Path.Combine(Application.persistentDataPath, "settings.dat");
-            byte[] before = File.ReadAllBytes(file);
+            byte[] before = File.Exists(file) ? File.ReadAllBytes(file) : Array.Empty<byte>();
 
             yield return UseCaseDisplay.OpenConfigOn(UseCaseDisplay.FRAME_RATE);
             yield return UseCaseMenu.MoveUntil(NavigationMoveEvent.Direction.Right, () => m_Display.Settings.FrameRate == 30, "the frame rate became 30");

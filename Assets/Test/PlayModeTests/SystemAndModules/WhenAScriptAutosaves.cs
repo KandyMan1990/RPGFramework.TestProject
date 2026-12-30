@@ -49,13 +49,14 @@ namespace Test.PlayModeTests.SystemAndModules
         {
             yield return UseCaseGame.Enter(UseCaseField.SYSTEM, 25);
 
-            string own = UseCaseGame.Resolve<ISaveDataService>().GetCurrentSaveFileName();
+            ISaveDataService saves  = UseCaseGame.Resolve<ISaveDataService>();
+            int              before = saves.GetListOfSaveFiles().Length;
 
             yield return m_Input.Talk();
             yield return Wait.Until(() => UseCaseAutosaves.IsWritten(UseCaseAutosaves.FIRST), 5f, "the autosave written");
 
-            Assert.That(UseCaseGame.Resolve<ISaveDataService>().GetCurrentSaveFileName(), Is.EqualTo(own), "the current save is still the player's");
-            Assert.That(UseCaseAutosaves.IsWritten(own), Is.False, "the player's save written though they never saved");
+            Assert.That(saves.GetCurrentSaveFileName(), Is.Null, "the player, who never saved, still has no current save");
+            Assert.That(saves.GetListOfSaveFiles().Length, Is.EqualTo(before + 1), "nothing written but the autosave");
         }
     }
 }

@@ -30,7 +30,7 @@ namespace Test.PlayModeTests.Windows
 
             if (m_File != null)
             {
-                UseCaseGame.Resolve<ISaveDataService>().DeleteSave(m_File);
+                UseCaseGame.Resolve<ISaveDataService>().TryDeleteSave(m_File);
             }
         }
 
@@ -41,8 +41,8 @@ namespace Test.PlayModeTests.Windows
 
             ISaveDataService saves = UseCaseGame.Resolve<ISaveDataService>();
 
-            m_File = saves.GetCurrentSaveFileName();
-            saves.CommitSave(m_File);
+            saves.TryGetUnusedSaveFileName(out m_File);
+            saves.TryCommitSave(m_File);
             saves.WriteAutosave();
 
             yield return UseCaseGame.OpenMenu(MenuIds.Load, 0);

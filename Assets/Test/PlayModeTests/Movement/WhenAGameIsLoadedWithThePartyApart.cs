@@ -30,7 +30,7 @@ namespace Test.PlayModeTests.Movement
 
             if (m_File != null)
             {
-                UseCaseGame.Resolve<ISaveDataService>().DeleteSave(m_File);
+                UseCaseGame.Resolve<ISaveDataService>().TryDeleteSave(m_File);
             }
         }
 
@@ -59,8 +59,8 @@ namespace Test.PlayModeTests.Movement
 
             ISaveDataService saves = UseCaseGame.Resolve<ISaveDataService>();
 
-            m_File = saves.GetCurrentSaveFileName();
-            saves.CommitSave(m_File);
+            saves.TryGetUnusedSaveFileName(out m_File);
+            saves.TryCommitSave(m_File);
 
             yield return UseCaseGame.CloseMenu(m_Input);
             yield return UseCaseGame.Load(m_File);

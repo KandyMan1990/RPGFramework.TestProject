@@ -24,3 +24,5 @@ MonoBehaviour:
   - SaveMenu/Newer_Version
   - SaveMenu/Damaged
   - SaveMenu/Autosave
+  - SaveMenu/Try_Again_Question
+  - SaveMenu/Delete_Try_Again_Question

@@ -279,9 +279,7 @@ namespace Test.PlayModeTests
 
         private static void BeginPlaythrough(string field, int spawn)
         {
-            ISaveDataService saveData = Resolve<ISaveDataService>();
-
-            saveData.BeginSave(saveData.GetUnusedSaveFileName());
+            Resolve<ISaveDataService>().BeginNewGame();
             Resolve<IPlayTimeStore>().StartCounting();
 
             Resolve<IFieldArgsStore>().Set(new FieldArgs(Fnv1a64.Hash(field), spawn));
