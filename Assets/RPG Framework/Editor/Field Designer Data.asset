@@ -37,6 +37,12 @@ MonoBehaviour:
       ExitTransition: 
       EntryTransition: 
       SharedBundles: 615e434d771f6203q
+    - Prefab: {fileID: 8875288907278610005, guid: c7329437796e7436e8f01bd416511952, type: 3}
+      LocalisationSheets: []
+      LocationName: Locations/TestField0
+      ExitTransition: 
+      EntryTransition: 
+      SharedBundles: 5030fe5dc423feab615e434d771f6203q
     - Prefab: {fileID: 8807264972890559759, guid: 540f805c111404d5b8ef4a109692aba5, type: 3}
       LocalisationSheets:
       - {fileID: 11400000, guid: 740a3d703c5f9b5449750c415b59b151, type: 2}
