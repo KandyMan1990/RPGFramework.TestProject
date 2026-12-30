@@ -28,6 +28,30 @@ namespace Test.PlayModeTests
             return Playing("SfxPlayer", clip);
         }
 
+        /// <summary>How many of the sound player's sources are playing the clip.</summary>
+        internal static int SoundCount(string clip)
+        {
+            GameObject playerObject = GameObject.Find("SfxPlayer");
+
+            if (playerObject == null)
+            {
+                return 0;
+            }
+
+            AudioSource[] sources = playerObject.GetComponentsInChildren<AudioSource>(true);
+            int           count   = 0;
+
+            for (int i = 0; i < sources.Length; i++)
+            {
+                if (IsPlaying(sources[i], clip))
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
         /// <summary>
         /// The music and every sound stopped, through the game's own players, and nothing playing: music carries on
         /// through a new playthrough and a field loaded again, and a song asked for while it plays is left as it is, so
@@ -93,15 +117,20 @@ namespace Test.PlayModeTests
 
             for (int i = 0; i < sources.Length; i++)
             {
-                AudioClip playing = ClipOf(sources[i]);
-
-                if (sources[i].isPlaying && playing != null && playing.name == clip)
+                if (IsPlaying(sources[i], clip))
                 {
                     return sources[i];
                 }
             }
 
             return null;
+        }
+
+        private static bool IsPlaying(AudioSource source, string clip)
+        {
+            AudioClip playing = ClipOf(source);
+
+            return source.isPlaying && playing != null && playing.name == clip;
         }
 
         // The web plays the clip on the source itself, with no generator.

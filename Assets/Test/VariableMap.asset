@@ -1384,4 +1384,15 @@ MonoBehaviour:
     m_Description: 'The party''s ability points, which battles give and nothing spends: points of the project''s own, which TestGrowthProvider keeps'
     m_DefaultValue: 0
     m_ElementDefaults: []
-  m_LastVariableId: 90
+  - m_Id: 91
+    m_Name: TestSoundPlaying
+    m_Bank: 1
+    m_Width: 0
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 83
+    m_Description: Whether UseCaseSoundWaitedFor's IS_SOUND_PLAYING found its sound still playing
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 91
