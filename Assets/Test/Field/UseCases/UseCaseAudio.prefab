@@ -1000,7 +1000,11 @@ MonoBehaviour:
       m_Name: Talk
       m_Text: 'PLAY_SOUND UseCaseSound 1 0 1
 
+        PLAY_SOUND UseCaseSound 1 0 0
+
         SET_ALL_SOUND_VOLUME 0.5
+
+        PLAY_SOUND UseCaseSound 1 0 2
 
         RETURN'
       m_Slot: 0
@@ -1015,6 +1019,10 @@ MonoBehaviour:
     - m_Type: 3
       m_Name: Talk
       m_Text: 'PLAY_SOUND UseCaseSound 1 0 1
+
+        PLAY_SOUND UseCaseSound 1 0 0
+
+        WAIT_SECONDS 0.5
 
         FADE_ALL_SOUND_VOLUME 0.25 0.5
 

@@ -5,7 +5,8 @@ using UnityEngine.TestTools;
 namespace Test.PlayModeTests.Audio
 {
     /// <summary>
-    /// UseCaseAllSounds: talked to, UseCaseSound at full volume, then `SET_ALL_SOUND_VOLUME 0.5`.
+    /// UseCaseAllSounds: talked to, UseCaseSound at full volume on channel 1 and on none, `SET_ALL_SOUND_VOLUME 0.5`, then
+    /// UseCaseSound at full volume on channel 2.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]
     internal sealed class WhenEverySoundIsSet
@@ -25,14 +26,26 @@ namespace Test.PlayModeTests.Audio
         }
 
         [UnityTest]
-        public IEnumerator ThenTheSoundPlaysAtHalf()
+        public IEnumerator ThenTheSoundsPlayingAreAtHalf()
         {
             yield return UseCaseGame.Enter(UseCaseField.AUDIO, 11);
             yield return UseCaseAudio.Silence();
 
             yield return m_Input.Talk();
 
-            yield return Wait.Until(() => UseCaseAudio.Sound("UseCaseSound") != null && UseCaseAudio.IsNear(UseCaseAudio.Sound("UseCaseSound").volume, 0.5f), 2.5f, "the sound at half volume");
+            yield return Wait.Until(() => UseCaseAudio.SoundCountAt("UseCaseSound", 0.5f) == 2, 2.5f, "both sounds at half volume");
+        }
+
+        [UnityTest]
+        public IEnumerator ThenASoundPlayedAfterwardsIsAtItsOwnVolume()
+        {
+            yield return UseCaseGame.Enter(UseCaseField.AUDIO, 11);
+            yield return UseCaseAudio.Silence();
+
+            yield return m_Input.Talk();
+
+            yield return Wait.Until(() => UseCaseAudio.SoundCount("UseCaseSound") == 3, 2.5f, "all three sounds playing");
+            yield return Wait.Until(() => UseCaseAudio.SoundCountAt("UseCaseSound", 0.5f) == 2 && UseCaseAudio.SoundCountAt("UseCaseSound", 1f) == 1, 2.5f, "the last sound alone at full volume");
         }
     }
 }

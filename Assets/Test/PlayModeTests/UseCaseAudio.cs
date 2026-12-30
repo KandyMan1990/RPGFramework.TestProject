@@ -7,7 +7,7 @@ namespace Test.PlayModeTests
     /// <summary>
     /// What the music and sound players play, read as Unity plays it: each player keeps its sources under an object of
     /// its own, `MusicPlayer` and `SfxPlayer`, each source's clip held by the stem generator it plays, a source's volume
-    /// its stem's level times the song's fade, or a sound's volume times every sound's; the PS1 reverb is two of the
+    /// its stem's level times the song's fade, or its sound's volume; the PS1 reverb is two of the
     /// mixer's exposed parameters.
     /// </summary>
     internal static class UseCaseAudio
@@ -44,6 +44,30 @@ namespace Test.PlayModeTests
             for (int i = 0; i < sources.Length; i++)
             {
                 if (IsPlaying(sources[i], clip))
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+
+        /// <summary>How many of the sound player's sources are playing the clip at the volume.</summary>
+        internal static int SoundCountAt(string clip, float volume)
+        {
+            GameObject playerObject = GameObject.Find("SfxPlayer");
+
+            if (playerObject == null)
+            {
+                return 0;
+            }
+
+            AudioSource[] sources = playerObject.GetComponentsInChildren<AudioSource>(true);
+            int           count   = 0;
+
+            for (int i = 0; i < sources.Length; i++)
+            {
+                if (IsPlaying(sources[i], clip) && IsNear(sources[i].volume, volume))
                 {
                     count++;
                 }
