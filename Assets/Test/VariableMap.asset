@@ -33,7 +33,7 @@ MonoBehaviour:
     m_LastFieldId: 0
     m_Offset: 8
     m_Description: The field the player is in. Its default is the field a new game begins in
-    m_DefaultValue: 10519967275879140533
+    m_DefaultValue: 10519963977344255900
     m_ElementDefaults: []
   - m_Id: 3
     m_Name: CurrentSpawn
