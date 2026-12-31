@@ -95,7 +95,9 @@ MonoBehaviour:
       EntryTransition: 
       SharedBundles: 5030fe5dc423feab615e434d771f6203q
     - Prefab: {fileID: 4226698957846357039, guid: 0a53318bc67d649dea2406c3263c1092, type: 3}
-      LocalisationSheets: []
+      LocalisationSheets:
+      - {fileID: 11400000, guid: 1a87267160cf7441b80a5c8f78e5ecc2, type: 2}
+      - {fileID: 11400000, guid: 42b0ae73d3bf54acb89118dcc0adaf26, type: 2}
       LocationName: 
       ExitTransition: 
       EntryTransition: 
@@ -134,6 +136,6 @@ MonoBehaviour:
       Assets:
       - 933532a4fcc9baf4fa0491de14d08ed7
     m_ExportedLayoutHash: 11612736576809171514
-    m_ExportedOpCodeHash: 2087856006250391983
+    m_ExportedOpCodeHash: 6776138144576632630
     m_ExportedCodexHash: 1793120997400355110
     m_ExportedSharedHash: 17835745185243519843
