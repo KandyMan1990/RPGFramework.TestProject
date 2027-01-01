@@ -6,7 +6,7 @@ namespace Test.PlayModeTests.SystemAndModules
 {
     /// <summary>
     /// UseCaseStatuses: talked to, the leader at 50 HP and poisoned, the second member knocked out; talked to again,
-    /// `REST_PARTY`.
+    /// `REST Everyone`.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]
     internal sealed class WhenThePartyRests
