@@ -7,8 +7,8 @@ using UnityEngine.TestTools;
 namespace Test.PlayModeTests.Movement
 {
     /// <summary>
-    /// UseCaseParty with the party hidden inside the leader, by a follower driver the game binds globally, and then
-    /// reordered behind the menu, the second member leading: on the menu closing, they step out where the leader stood.
+    /// UseCaseParty with the party hidden inside the leader, by a follower driver the game binds globally, and then, nobody
+    /// named as the leader, reordered behind the menu, the second member leading: on the menu closing, they step out where the leader stood.
     /// </summary>
     [PrebuildSetup("Test.PlayModeTests.Editor.UseCaseBundles")]
     internal sealed class WhenThePartyIsInsideTheLeader
@@ -39,7 +39,10 @@ namespace Test.PlayModeTests.Movement
 
             Assert.That(UseCaseMovement.IsShown(first) || UseCaseMovement.IsShown(second), Is.False, "the members hidden inside the leader");
 
-            UseCaseGame.Resolve<IPartyStore>().SetParty(new[] { UseCaseParty.Second, UseCaseParty.First });
+            IPartyStore party = UseCaseGame.Resolve<IPartyStore>();
+
+            party.SetLeader(0UL);
+            party.SetParty(new[] { UseCaseParty.Second, UseCaseParty.First });
 
             yield return m_Input.Tap(m_Input.Keyboard.qKey);
             yield return Wait.Until(() => UseCaseGame.IsMenuOpen, 5f, "the menu opened over the field");

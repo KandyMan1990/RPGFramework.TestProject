@@ -873,7 +873,7 @@ MonoBehaviour:
     m_Fields: []
     m_LastFieldId: 0
     m_Offset: 7720
-    m_Description: 'Who is in the party, in order: each a Roster record''s index, 255 for an empty slot, slot 0 the leader. Its count is the game''s party size, and its defaults a new game''s party'
+    m_Description: 'Who is in the party, in order: each a Roster record''s index, 255 for an empty slot. The first leads unless Leader names somebody in it. Its count is the game''s party size, and its defaults a new game''s party'
     m_DefaultValue: 255
     m_ElementDefaults:
     - m_Index: 0
@@ -1470,4 +1470,15 @@ MonoBehaviour:
     m_Description: 'Where each party waits while another is played, as many as Parties has: the field, 0 for none, the spawn point they came in by, and whether they have stood there yet. Set by scripts and as the player switches; leave its defaults at 0'
     m_DefaultValue: 0
     m_ElementDefaults: []
-  m_LastVariableId: 96
+  - m_Id: 97
+    m_Name: Leader
+    m_Bank: 0
+    m_Width: 8
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 5408
+    m_Description: 'Who leads, as their name''s hash: the one the player walks as in the field, whatever place in the party they are in. None, and whoever is first leads, as they do in a party without the one named. Set by scripts; its default is a new game''s'
+    m_DefaultValue: 7817269627541989330
+    m_ElementDefaults: []
+  m_LastVariableId: 97

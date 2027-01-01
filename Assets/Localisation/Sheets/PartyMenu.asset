@@ -34,3 +34,5 @@ MonoBehaviour:
   - PartyMenu/PartySelectHelp
   - PartyMenu/Codex
   - PartyMenu/CodexHelp
+  - PartyMenu/Order
+  - PartyMenu/OrderHelp
