@@ -914,7 +914,7 @@ MonoBehaviour:
     m_Name: PartyPoses
     m_Bank: 0
     m_Width: 0
-    m_Count: 3
+    m_Count: 9
     m_Fields:
     - m_Id: 1
       m_Name: X
@@ -969,7 +969,7 @@ MonoBehaviour:
       m_Count: 1
       m_DefaultValue: 0
     m_LastFieldId: 2
-    m_Offset: 7776
+    m_Offset: 7872
     m_Description: 'The party''s items, a slot each in the player''s order: the item, as its name''s hash, zero for an empty slot, and how many. Its count is the game''s, and its defaults a new game''s items'
     m_DefaultValue: 0
     m_ElementDefaults:
@@ -1395,4 +1395,79 @@ MonoBehaviour:
     m_Description: Whether UseCaseSoundWaitedFor's IS_SOUND_PLAYING found its sound still playing
     m_DefaultValue: 0
     m_ElementDefaults: []
-  m_LastVariableId: 91
+  - m_Id: 92
+    m_Name: Parties
+    m_Bank: 0
+    m_Width: 0
+    m_Count: 3
+    m_Fields:
+    - m_Id: 1
+      m_Name: Members
+      m_Width: 2
+      m_Count: 3
+      m_DefaultValue: 255
+    m_LastFieldId: 1
+    m_Offset: 5352
+    m_Description: The parties the game can have at once, a record each by number from 0, each holding who is in it as Party does. Its count is how many, 1 for a game with one party, and its members' count is Party's. The party being played is in Party, and its record here is not read
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  - m_Id: 93
+    m_Name: ActiveParty
+    m_Bank: 0
+    m_Width: 2
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 5361
+    m_Description: The number of the party being played, 0 for a game with one. Set by scripts and the player switching; leave its default at 0
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  - m_Id: 94
+    m_Name: PartySwitchEnabled
+    m_Bank: 0
+    m_Width: 0
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 5362
+    m_Description: Whether the player may switch to another party with the button a game maps for it. Set by scripts as the party splits, and cleared as the parties join again
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  - m_Id: 95
+    m_Name: TestWhoLeads
+    m_Bank: 1
+    m_Width: 8
+    m_Count: 1
+    m_Fields: []
+    m_LastFieldId: 0
+    m_Offset: 104
+    m_Description: Who the parties' use cases found in a slot of the party, by GET_CHARACTER_IN_PARTY_SLOT
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  - m_Id: 96
+    m_Name: PartyPlaces
+    m_Bank: 0
+    m_Width: 0
+    m_Count: 3
+    m_Fields:
+    - m_Id: 1
+      m_Name: Field
+      m_Width: 8
+      m_Count: 1
+      m_DefaultValue: 0
+    - m_Id: 2
+      m_Name: Spawn
+      m_Width: 5
+      m_Count: 1
+      m_DefaultValue: 0
+    - m_Id: 3
+      m_Name: Arrived
+      m_Width: 0
+      m_Count: 1
+      m_DefaultValue: 0
+    m_LastFieldId: 3
+    m_Offset: 5368
+    m_Description: 'Where each party waits while another is played, as many as Parties has: the field, 0 for none, the spawn point they came in by, and whether they have stood there yet. Set by scripts and as the player switches; leave its defaults at 0'
+    m_DefaultValue: 0
+    m_ElementDefaults: []
+  m_LastVariableId: 96

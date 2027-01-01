@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using NUnit.Framework;
 using RPGFramework.Menu.UI;
 using UnityEngine.UIElements;
@@ -65,6 +66,26 @@ namespace Test.PlayModeTests
             yield return UseCaseMenu.SubmitUntil(() => !IsPicked(pickedReserve, picked), $"place {place} of the {Side(reserve)} changed with the one picked");
         }
 
+        /// <summary>A place of one of the parties shown picked, and then a place of another, the two changing places.</summary>
+        internal static IEnumerator ChangeBetween(int party, int place, int otherParty, int otherPlace)
+        {
+            yield return Focus(party, place);
+            yield return UseCaseMenu.SubmitUntil(() => FindPlace(party, place).ClassListContains(MARKED_CLASS), $"place {place} of party {party} picked");
+            yield return Focus(otherParty, otherPlace);
+            yield return UseCaseMenu.SubmitUntil(() => !FindPlace(party, place).ClassListContains(MARKED_CLASS), $"place {otherPlace} of party {otherParty} changed with the one picked");
+        }
+
+        /// <summary>How many parties are to be seen.</summary>
+        internal static int PartiesShown
+        {
+            get
+            {
+                List<PartyMember> leaders = UseCaseMenu.FindAll<PartyMember>(LAYOUT).FindAll(member => !member.Reserve && member.Place == 0);
+
+                return leaders.FindAll(leader => leader.worldBound.width > 0f).Count;
+            }
+        }
+
         /// <summary>A place chosen once, the cursor moved to it first, as a player tries a place the menu may refuse.</summary>
         internal static IEnumerator ChooseOnce(bool reserve, int place)
         {
@@ -95,6 +116,18 @@ namespace Test.PlayModeTests
             yield return UseCaseMenu.MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedPlace?.Place == place, $"the cursor on place {place} of the {Side(reserve)}");
         }
 
+        // Across to the party's column, a column at a time, then down it.
+        private static IEnumerator Focus(int party, int place)
+        {
+            NavigationMoveEvent.Direction across = party > ColumnOf(FocusedPlace) ? NavigationMoveEvent.Direction.Right : NavigationMoveEvent.Direction.Left;
+
+            yield return UseCaseMenu.MoveUntil(across, () => ColumnOf(FocusedPlace) == party, $"the cursor on party {party}");
+            yield return UseCaseMenu.MoveUntil(NavigationMoveEvent.Direction.Down, () => FocusedPlace?.Place == place, $"the cursor on place {place} of party {party}");
+        }
+
+        // The reserve's is after every party's.
+        private static int ColumnOf(PartyMember member) => member == null ? -1 : member.Reserve ? int.MaxValue : member.Party;
+
         private static string Side(bool reserve) => reserve ? "reserve" : "party";
 
         private static PartyMember FocusedPlace
@@ -113,6 +146,11 @@ namespace Test.PlayModeTests
 
                 return null;
             }
+        }
+
+        private static PartyMember FindPlace(int party, int place)
+        {
+            return UseCaseMenu.FindAll<PartyMember>(LAYOUT).Find(candidate => !candidate.Reserve && candidate.Party == party && candidate.Place == place);
         }
 
         private static PartyMember FindPlace(bool reserve, int place)

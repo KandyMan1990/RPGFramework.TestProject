@@ -27,6 +27,7 @@ namespace Test.PlayModeTests
         internal const string CHARACTER_JOINED   = "TestCharacterJoined";
         internal const string FIRST_CHARACTER    = "TestCharacterSquall";
         internal const string SECOND_CHARACTER   = "TestCharacterQuistis";
+        internal const string THIRD_CHARACTER    = "TestCharacterZell";
         internal const string UNJOINED_CHARACTER = "TestCharacterSelphie";
         internal const string ITEM_COUNT         = "TestItemCount";
 

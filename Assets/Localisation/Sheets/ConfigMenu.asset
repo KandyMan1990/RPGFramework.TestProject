@@ -56,3 +56,4 @@ MonoBehaviour:
   - ConfigMenu/Graphics_Help
   - ConfigMenu/Performance
   - ConfigMenu/Quality
+  - ConfigMenu/Control_SwitchParty

@@ -449,6 +449,44 @@
     width: 40%;
 }
 
+/*
+ * Opened for several parties, the root is classed with how many, a column each: the rest are hidden, and the first is
+ * captioned as the first of them.
+ */
+.rpg-party-select-party-2,
+.rpg-party-select-party-3,
+.rpg-party-select-several,
+.rpg-parties-2 .rpg-party-select-alone,
+.rpg-parties-3 .rpg-party-select-alone {
+    display: none;
+}
+
+.rpg-parties-2 .rpg-party-select-party-2,
+.rpg-parties-3 .rpg-party-select-party-2,
+.rpg-parties-3 .rpg-party-select-party-3,
+.rpg-parties-2 .rpg-party-select-several,
+.rpg-parties-3 .rpg-party-select-several {
+    display: flex;
+}
+
+.rpg-parties-2 .rpg-party-select-side {
+    width: 31%;
+}
+
+.rpg-parties-3 .rpg-party-select-side {
+    width: 24%;
+}
+
+/* Four columns leave room for a portrait and a name, and for the cursor between them. */
+.rpg-parties-3 .rpg-party-select-place .rpg-party-caption,
+.rpg-parties-3 .rpg-party-select-place .rpg-party-number {
+    display: none;
+}
+
+.rpg-parties-3 .rpg-party-select-place .rpg-party-name {
+    font-size: 40px;
+}
+
 .rpg-party-select-caption {
     margin-bottom: 24px;
     margin-left: 72px;
@@ -484,6 +522,7 @@
 }
 
 .rpg-party-select .rpg-party-portrait {
+    flex-shrink: 0;
     width: 64px;
     height: 64px;
 }

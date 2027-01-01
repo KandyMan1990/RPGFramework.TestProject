@@ -20,3 +20,6 @@ MonoBehaviour:
   - PartySelectMenu/Help
   - PartySelectMenu/Party
   - PartySelectMenu/Reserve
+  - PartySelectMenu/FirstParty
+  - PartySelectMenu/SecondParty
+  - PartySelectMenu/ThirdParty

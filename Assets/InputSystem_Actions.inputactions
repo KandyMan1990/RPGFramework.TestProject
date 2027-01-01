@@ -640,6 +640,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "SwitchParty",
+                    "type": "Button",
+                    "id": "cd3d2999-3b79-42c5-ad7d-3f5aea4a7e17",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Select",
                     "type": "Button",
                     "id": "897c05c9-b78d-473e-820e-54e01d9ce401",
@@ -1000,6 +1010,28 @@
                     "processors": "",
                     "groups": ";Gamepad",
                     "action": "Run",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "69f23095-1b2d-4860-aa3f-2b3367b55a60",
+                    "path": "<Keyboard>/x",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "SwitchParty",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "186531c2-3c6c-4732-bd0e-bf4de09920c1",
+                    "path": "<Gamepad>/rightStickPress",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Gamepad",
+                    "action": "SwitchParty",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
